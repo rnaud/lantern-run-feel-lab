@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "both complete identical course with five sparks and no falls",
+    "equal maximum speed and full-jump apex",
+    "tap/hold jump distinction",
+    "stopping distance",
+    "checkpoint restore and spark retention",
+    "pause freezes simulation",
+    "30/60/144 Hz rendering yields identical simulation",
+    "ledge-grace eligibility",
+    "pre-landing buffer eligibility"
+  ],
+  "measurements": [
+    {
+      "controller": 1,
+      "fullJumpHeight": 121.56,
+      "tapJumpHeight": 121.56,
+      "stoppingDistance": 0,
+      "scriptedCompletionSeconds": 10.28,
+      "falls": 0
+    },
+    {
+      "controller": 2,
+      "fullJumpHeight": 121.56,
+      "tapJumpHeight": 57.9,
+      "stoppingDistance": 11.18,
+      "scriptedCompletionSeconds": 10.33,
+      "falls": 0
+    }
+  ],
+  "limitation": "Scripted simulation, not human preference or end-to-end display latency."
+}

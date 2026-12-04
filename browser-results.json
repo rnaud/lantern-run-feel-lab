@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "A and B keyboard movement and jump",
+    "pause freezes timer",
+    "A/B mapping stable across reload",
+    "ratings persist",
+    "identities hidden before reveal",
+    "desktop and mobile no horizontal overflow",
+    "mobile touch movement",
+    "reveal works",
+    "no JavaScript runtime exceptions"
+  ],
+  "screenshots": [
+    "screenshots/desktop.png",
+    "screenshots/mobile.png"
+  ]
+}
