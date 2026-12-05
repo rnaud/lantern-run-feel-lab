@@ -1,6 +1,6 @@
 // All demos consume Rainbell's original source art. No copied sprite sheets.
 import {createAtlas,sprite,PALETTES} from '../dungeon/tiles.mjs';
-export const ART_REVISION='rainbell-shared-1';
+export const ART_REVISION='rainbell-material-color-1';
 export {PALETTES};
 const atlases=new Map(),sprites=new Map();
 function remember(cache,key,build){

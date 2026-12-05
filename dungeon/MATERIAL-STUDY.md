@@ -1,5 +1,13 @@
 # From a verified ROM to original procedural materials
 
+## Color follow-up
+
+The initial adaptation used a subdued room-wide ramp too broadly. The extracted reference palette data includes strongly separated greens, violets, reds, warm wood colors and blues within the same dungeon palette group. The original game resolves those palettes through tile attributes; the neutral extracted sheets alone do not show their final colors.
+
+`palettes.mjs` now defines separate color roles for ground, masonry, foliage, water, wood, metal, clay and paths. Green leaves retain their identity in the lavender district; brown roots stand apart from teal walls; blue water has its own shadows and highlights; warm pots, gold objects and pink flowers provide local accents. Ground detail remains lower-contrast than object silhouettes. The Tile Garden and Conservatory display the material palette rows.
+
+These are independently authored color assignments informed by the reference. This update does **not** claim that every original tile-to-palette assignment has been reconstructed. The five material grammars, sixteen tile entries and eighteen sprite types remain the current scope; this is a color pass, not additional source-graphics coverage. Every shared-art demo receives it. A/B presentations are versioned separately from earlier muted-pixel records.
+
 **[Try the Tile Garden](https://rnaud.github.io/lantern-run-feel-lab/dungeon/materials.html)** · **[Play updated Rainbell](https://rnaud.github.io/lantern-run-feel-lab/dungeon/)**
 
 The supplied English v1.2 reference rebuilt byte for byte from [LADX-Disassembly at commit 2a5c2c0](https://github.com/zladx/LADX-Disassembly/tree/2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03), using RGBDS 1.0.4. The rebuilt image was run in CGB mode using PyBoy 2.9.0, through the intro, file creation, dialogue and movement in the starting house. This validates the build and sampled early runtime, not the entire game.
@@ -26,7 +34,7 @@ These are design interpretations from the visual/source study, not recovered art
 
 Floors use two small clusters with at least 75% base pixels in the tested cases. Wall variants share boundary bands. Foliage uses overlapping stepped masses. Water has a three-frame cycle. The tile preview shows the 8×8 construction grid and exports a native 256×80 PNG containing all five palettes.
 
-Seeds vary the floor clusters. Structural wall families, foliage and animation cycles stay stable; the preview is not an unlimited generator of new material types. Gameplay, collision and progression are unchanged by this art update. The previous frozen A/B experiments are also unchanged.
+Seeds vary the floor clusters. Structural wall families, foliage and animation cycles stay stable; the preview is not an unlimited generator of new material types. Gameplay, collision and progression use independent simulation modules. The same art is now shared across the demos, with separate versioned A/B records for the material-color presentation.
 
 ## Checks
 

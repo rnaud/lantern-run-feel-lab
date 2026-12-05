@@ -3,7 +3,7 @@ import {ART_REVISION} from '../shared/art.mjs';
 import {STUDIES,byId,REVISION,qualifies} from './catalog.mjs';
 import {create,step,DT,orderUnits,progress,skillOn} from './core.mjs';
 import {render} from './draw.mjs';
-const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),KEY='little-feel-lab-pixel-v1';
+const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),KEY='little-feel-lab-color-v1';
 const coin=()=>crypto.getRandomValues(new Uint8Array(1))[0]%2===0;
 let data;try{data=JSON.parse(localStorage.getItem(KEY));}catch{}
 if(!data||data.revision!==REVISION)data={revision:REVISION,participant:crypto.randomUUID(),studies:{},runs:[],sound:false,reducedEffects:matchMedia('(prefers-reduced-motion: reduce)').matches};

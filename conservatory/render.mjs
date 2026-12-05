@@ -7,7 +7,7 @@ export function makeRenderer(world){
   for(let y=0;y<11;y++)for(let x=0;x<16;x++){
    let t=tileAt(world,s,id,x,y);if(t.startsWith('water'))t='water'+Math.floor(time/350)%3;
    blit(c,a,t,x*16,y*16);
-   if(t.startsWith('water')){c.fillStyle=p.dark;if(!tileAt(world,s,id,x,y-1).startsWith('water'))c.fillRect(x*16,y*16,16,2);if(!tileAt(world,s,id,x-1,y).startsWith('water'))c.fillRect(x*16,y*16,1,16);c.fillStyle=p.shine;if(!tileAt(world,s,id,x,y+1).startsWith('water'))c.fillRect(x*16,y*16+15,16,1);}
+   if(t.startsWith('water')){c.fillStyle=p.waterDark;if(!tileAt(world,s,id,x,y-1).startsWith('water'))c.fillRect(x*16,y*16,16,2);if(!tileAt(world,s,id,x-1,y).startsWith('water'))c.fillRect(x*16,y*16,1,16);c.fillStyle=p.shine;if(!tileAt(world,s,id,x,y+1).startsWith('water'))c.fillRect(x*16,y*16+15,16,1);}
   }
   const objects=r.objects.filter(o=>o.type!=='stone'&&!(o.type==='amber'&&s.pigments.includes(o.pigment))).map(o=>({...o}));
   if(id===11)objects.push({type:'stone',...s.stone});

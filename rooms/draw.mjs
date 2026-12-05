@@ -13,7 +13,7 @@ export function draw(ctx,r,s,{time=0,lens=false,player=s.player,route=[],reduced
   }
   // Keep causal links and the striped exit legible over the shared tile art.
   if(r.seal){
-    ctx.strokeStyle=s.open?'#e8bd64':p.dark;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(r.seal.x*C+8,r.seal.y*C+8);ctx.lineTo(r.gate.x*C+8,r.seal.y*C+8);ctx.lineTo(r.gate.x*C+8,r.gate.y*C+8);ctx.stroke();
+    ctx.strokeStyle=s.open?p.foliage.dark:p.dark;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(r.seal.x*C+8,r.seal.y*C+8);ctx.lineTo(r.gate.x*C+8,r.seal.y*C+8);ctx.lineTo(r.gate.x*C+8,r.gate.y*C+8);ctx.stroke();
     prop('socket',r.seal.x,r.seal.y,{on:s.open});
   }
   tile(ctx,'door',r.exit.x*C,r.exit.y*C,C,theme,r.seed);

@@ -53,5 +53,5 @@ export function material(family,seed='rain',variant=0,frame=0,theme='stone'){
   return data;
 }
 export function colorsFor(family,p){
-  return {floor:[p.floor,p.fleck,p.light,p.dark],wall:[p.ink,p.dark,p.mid,p.light],hedge:[p.floor,p.light,p.dark,p.ink],water:[p.water,p.dark,p.shine,p.light],roots:[p.floor,p.ink,p.dark,p.light]}[family];
+  return {floor:[p.floor,p.fleck,p.floorLight,p.floorDark],wall:[p.ink,p.dark,p.mid,p.light],hedge:[p.floor,p.foliage.light,p.foliage.mid,p.foliage.ink],water:[p.water,p.waterDark,p.shine,p.waterLight],roots:[p.floor,p.wood.ink,p.wood.mid,p.wood.light]}[family];
 }

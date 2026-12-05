@@ -2,7 +2,7 @@ import {installControlGuards} from './shared/controls.mjs';
 import {ART_REVISION} from './shared/art.mjs';
 import {createGame,step,DT} from './engine.mjs';
 import {render} from './render.mjs';
-const $=s=>document.querySelector(s), KEY='lantern-feel-ab-pixel-v1';
+const $=s=>document.querySelector(s), KEY='lantern-feel-ab-color-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch{return {};}}
 const saved=load();
 const order=saved.mapping?.A===1||saved.mapping?.A===2?saved.mapping:(crypto.getRandomValues(new Uint8Array(1))[0]%2?{A:1,B:2}:{A:2,B:1});

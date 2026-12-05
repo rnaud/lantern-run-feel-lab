@@ -4,10 +4,10 @@
     "All fifteen rooms render through gallery controls, atlas selection works, inspection identifies materials, map freezes game input",
     "394 real keyboard inputs complete every room, all five pigments and the final bell through normal gameplay",
     "Pause blocks game input",
+    "Foundry reset button restores a displaced stone; M toggles atlas even with a button focused",
     "320/390px mobile layouts fit, integer canvas scale, real held-touch movement and contextmenu cancellation, control selection disabled",
     "Reduced motion stops ambient animation while idle",
-    "No JavaScript runtime exceptions",
-    "Final UI check: foundry reset button restores a displaced stone; M toggles atlas with a button focused; 320px layout remains within the viewport"
+    "No JavaScript runtime exceptions"
   ],
   "limitations": [
     "Headless desktop Chrome and emulated touch; native iOS Safari not tested",

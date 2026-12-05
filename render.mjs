@@ -3,10 +3,10 @@ import {actor,platform,PALETTES} from './shared/art.mjs';
 const W=960,H=540,palette=PALETTES.garden;
 export function render(c,g,now){
   const t=now/1000,cam=g.camera.x,p=g.p;
-  c.imageSmoothingEnabled=false;c.fillStyle=palette.ink;c.fillRect(0,0,W,H);
+  c.imageSmoothingEnabled=false;c.fillStyle=palette.foliage.ink;c.fillRect(0,0,W,H);
   c.fillStyle=palette.light;c.fillRect(Math.round(754-cam*.07),90,54,54);
   for(let layer=0;layer<3;layer++){
-    c.fillStyle=[palette.dark,'#547c58',palette.mid][layer];
+    c.fillStyle=[palette.foliage.dark,'#497c68',palette.foliage.mid][layer];
     for(let i=-1;i<12;i++){const x=Math.round(i*144-(cam*(.1+layer*.08)%144)),y=285+layer*47+Math.round(Math.sin(i*1.9+layer)*9)*3;c.fillRect(x,y,144,H-y);c.fillRect(x+24,y-24,96,24);}
   }
   c.save();c.translate(-Math.round(cam),0);

@@ -1,6 +1,6 @@
 # Little Experiments: study plan
 
-The shared Rainbell pixel-art release is `feel-lab-2.1-pixel`. All eight comparisons use the common sprite/tile source through `shared/art.mjs`. Simulations and layouts retain their behavior; art and its animation adapters have changed. Fresh local ratings keep these observations separate from the earlier presentation. [Art mappings and record handling](shared/README.md).
+The current material-color release is `feel-lab-2.2-color`. All eight comparisons use the common sprite/tile source through `shared/art.mjs`. Simulations and layouts retain their behavior; art and its animation adapters have changed. Fresh local ratings keep these observations separate from earlier vector and muted-pixel presentations; earlier local stores remain intact. [Art mappings and record handling](shared/README.md).
 
 [Play the new lab](https://rnaud.github.io/lantern-run-feel-lab/lab/). The original Lantern Run comparison remains available at the site root with its original controller implementations and skill snapshot.
 

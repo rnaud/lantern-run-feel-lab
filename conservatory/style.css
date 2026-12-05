@@ -3,3 +3,5 @@
 @media(max-width:360px){.console{padding:10px}.console-top{font-size:7px}.console-controls{gap:8px}.small-controls{gap:4px;flex-direction:column}.small-controls button{padding:7px}header a:last-child{max-width:130px;text-align:right}}
 
 #reset-stone{margin-top:8px;width:100%;font-size:11px}
+
+#palette{display:grid;gap:5px}#palette>div{display:flex;align-items:center;gap:4px}#palette span{width:60px;font-size:10px;color:var(--muted)}#palette i{width:24px;height:12px}

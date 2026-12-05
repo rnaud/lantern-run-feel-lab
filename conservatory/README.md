@@ -12,13 +12,13 @@ Find one pigment in each southern collection, then ring the bell in Lavender Bel
 | --- | --- |
 | Five indexed material grammars | Floor, wall, hedge, water, roots |
 | Sixteen atlas entries | Four floors, three walls, hedge, pillar, three water frames, roots, grate, door, path |
-| Five authored palettes | Garden, stone, root, water, bell |
+| Five authored palette groups | Garden, stone, root, water, bell; each separates ground, masonry, foliage, water, wood and path colors |
 | Tile/palette combinations | All 80 present, counting the three water frames across time; these are not 80 independent designs |
 | Eighteen code-drawn sprite types | Hero, amber, skiff, stone, socket, lantern, chest, hearth, bell, sign, keeper, spring, moth, fern, urn, lily, eye, mossling |
 
 We have **not** procedurally recreated every extracted original texture. The reference study extracted 247 active graphics blocks containing 25,324 stored 8×8 tile instances, including sprites, UI, scenes, photos and repeated patterns. Only a small set of material principles informed this independently authored generator. There is no one-to-one mapping or coverage percentage between extracted graphics and our five material grammars. No extracted pixels or ROM data are loaded by the showcase.
 
-`dungeon/materials.mjs` and `dungeon/tiles.mjs` remain the single source of art. This showcase adds compositions and interactions, not additional material families. Most shapes are stable code-drawn rules; seeds vary floor clusters. The full 16×16 tiles are built on 8×8 subdivisions. The showcase uses a 256×192 canvas and is not hardware emulation.
+`dungeon/palettes.mjs`, `dungeon/materials.mjs` and `dungeon/tiles.mjs` remain the single source of art. Ground and masonry colors vary by district, while plants, wood, metal and water retain material-specific palettes. The inspector displays these separate color rows. These are original color assignments, not a complete reconstruction of the source game’s tile-to-palette mapping. This showcase adds compositions and interactions, not additional material families. Most shapes are stable code-drawn rules; seeds vary floor clusters. The full 16×16 tiles are built on 8×8 subdivisions. The showcase uses a 256×192 canvas and is not hardware emulation.
 
 ## Controls and ways to explore
 

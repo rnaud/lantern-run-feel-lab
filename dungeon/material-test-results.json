@@ -2,6 +2,7 @@
   "passed": true,
   "cases": 3200,
   "checks": [
+    "All 25 material/theme assignments resolve to four valid colors; foliage, wood and water retain separate color roles",
     "Four-index material limit and deterministic generation",
     "Quiet-floor occupancy >=75% across 640 floor cases",
     "Consistent wall boundary bands across variants",

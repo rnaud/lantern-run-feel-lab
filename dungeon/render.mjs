@@ -13,7 +13,7 @@ export function makeRenderer(world){
       if(s.room===0&&tile==='floor'&&x===4)name='path';
       blit(c,a,name,x*16,y*16);
       if(tile==='water'){
-        c.fillStyle=p.dark;
+        c.fillStyle=p.waterDark;
         if(tileAt(world,s,x,y-1)!=='water')c.fillRect(x*16,y*16,16,2);
         if(tileAt(world,s,x-1,y)!=='water')c.fillRect(x*16,y*16,1,16);
         c.fillStyle=p.shine;if(tileAt(world,s,x,y+1)!=='water')c.fillRect(x*16,y*16+14,16,1);

@@ -1,6 +1,6 @@
 import {W,H,platforms,lights,buoys,docks,seals,arch,skillOn} from './core.mjs';
 import {actor,field,platform as terrain,PALETTES} from '../shared/art.mjs';
-const ink=PALETTES.garden.ink,cream='#fff1c9',gold='#e8bd64',mint='#b9dfcb',red='#de7763';
+const ink=PALETTES.garden.foliage.ink,cream='#fff1c9',gold='#e8bd64',mint='#b9dfcb',red='#de7763';
 function round(c,x,y,w,h,r,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
 function line(c,points,color,width=2){c.strokeStyle=color;c.lineWidth=width;c.lineCap='square';c.lineJoin='miter';c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 function text(c,s,x,y,size=14,color=cream,align='left'){c.fillStyle=color;c.font=`${size>=22?'600':'500'} ${size}px system-ui`;c.textAlign=align;c.fillText(s,x,y);}
@@ -23,7 +23,7 @@ function character(c,g){
  actor(c,'hero',0,0,{scale:3,facing:p.facing<0?'left':'right',on:true,feet:false});c.restore();
 }
 function platform(c,g){c.save();c.translate(-Math.round(g.camera.x),0);
- for(let n=0;n<12;n++){const x=n*310;c.fillStyle=PALETTES.garden.dark;c.fillRect(x,270,192,270);c.fillRect(x+48,222,96,48);}
+ for(let n=0;n<12;n++){const x=n*310;c.fillStyle=PALETTES.garden.foliage.dark;c.fillRect(x,270,192,270);c.fillRect(x+48,222,96,48);}
  for(const s of platforms){terrain(c,s);for(let x=s.x+50;x<s.x+s.w-20;x+=144)actor(c,'fern',x,s.y,{scale:2});}
  for(const [n,l] of lights.entries())if(!g.collected[n])actor(c,'moth',l.x,l.y+14,{scale:2,frame:Math.floor(g.time*4)});
  for(const [n,x,y] of [[1,1200,380],[2,1950,410]])actor(c,'hearth',x,y,{scale:3,on:g.checkpoint>=n,frame:Math.floor(g.time*4)});

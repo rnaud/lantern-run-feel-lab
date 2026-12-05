@@ -10,6 +10,7 @@ Every demo also loads `controls.css` and `controls.mjs`. Game buttons and play s
 
 Every demo uses the same original source pixels, not a separate imitation or downloaded game assets:
 
+- `../dungeon/palettes.mjs`: material-specific ground, masonry, foliage, water, wood, metal, clay and path colors. Room themes combine several palettes; foliage no longer inherits purple or gray masonry colors.
 - `../dungeon/tiles.mjs`: palettes, 16×16 environment atlas, hero, creatures and props. Amber and a skiff extend the set for the other games. Existing Rainbell sprite defaults are preserved.
 - `../dungeon/materials.mjs`: seeded four-index floor, wall, foliage, root and animated-water generators.
 - `art.mjs`: bounded atlas/sprite caches, nearest-neighbor drawing, clipped tile fields and platform surfaces. Actors are anchored at their feet; collision geometry stays in each simulation.
@@ -28,7 +29,7 @@ Room Workshop draws 16-pixel cells at 4× into an 832×704 backing canvas. Respo
 
 ## Comparison records
 
-New runs identify the art as `rainbell-shared-1`. Little Experiments is now `feel-lab-2.1-pixel`, with local key `little-feel-lab-pixel-v1`. Lantern Run uses `lantern-feel-ab-pixel-v1` and export version 2. Previous keys `little-feel-lab-v2` and `lantern-feel-ab-v1` are left untouched. Fresh mappings and ratings apply to the new presentation. The lab analyzer accepts the current study revision; keep older exports separate.
+New runs identify the art as `rainbell-material-color-1`. Little Experiments is now `feel-lab-2.2-color`, with local key `little-feel-lab-color-v1`. Lantern Run uses `lantern-feel-ab-color-v1` and export version 2. Previous vector and muted-pixel records (`little-feel-lab-v2`, `lantern-feel-ab-v1`, `little-feel-lab-pixel-v1`, `lantern-feel-ab-pixel-v1`) are left untouched. Fresh mappings and ratings apply to the new presentation. The lab analyzer accepts the current study revision; keep older exports separate.
 
 Both sides of each A/B comparison share this renderer and art. Documented animation, feedback and wayfinding differences still depend on the selected experiment. Art changes do not establish that players prefer either version.
 

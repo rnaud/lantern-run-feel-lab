@@ -1,3 +1,4 @@
+import {paletteRows} from '../dungeon/palettes.mjs';
 import {makeWorld,fresh,advance,arrive,coverage,DIRS,tileAt,objectAt} from './world.mjs';
 import {makeRenderer} from './render.mjs';
 import {installControlGuards} from '../shared/controls.mjs';
@@ -8,7 +9,7 @@ function release(){held=null;pending=null;}
 function resize(){const surround=$('.screen-surround'),style=getComputedStyle(surround),space=surround.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),scale=Math.max(1,Math.min(3,Math.floor(space/256)));canvas.style.setProperty('--screen-width',256*scale+'px');}
 function sync(){
  const r=world.rooms[state.room],a=renderer.atlases[state.room];$('#room-title').textContent=r.name;$('#purpose').textContent=r.purpose;$('#message').textContent=state.message;$('#message').hidden=state.message===r.purpose;$('#room-count').textContent=String(state.room+1).padStart(2,'0')+' / 15';$('#biome').textContent=r.theme.toUpperCase()+' / '+(state.won?'THE BELL IS AWAKE':'FIVEFOLD COLLECTION');$('#visited').textContent=state.visited.length+' / 15 rooms visited';$('#pigments').textContent=state.pigments.length+' / 5 pigments';$('#room-select').value=state.room;$('#reset-stone').hidden=state.room!==11;
- $('#palette').replaceChildren(...['ink','dark','mid','light','floor','water','shine'].map(key=>{const i=document.createElement('i');i.style.background=a.p[key];i.title=key;return i;}));
+ $('#palette').replaceChildren(...paletteRows(a.p).map(([label,colors])=>{const row=document.createElement('div'),name=document.createElement('span');name.textContent=label;row.append(name,...colors.map(color=>{const i=document.createElement('i');i.style.background=color;i.title=label+' '+color;return i;}));return row;}));
  const ac=$('#room-atlas').getContext('2d');ac.imageSmoothingEnabled=false;ac.clearRect(0,0,256,16);ac.drawImage(a.canvas,0,0);
  $('#inspection').hidden=!inspect;$('#inspect').setAttribute('aria-pressed',inspect);$('#inspect').textContent=inspect?'Inspection on · I':'Inspect materials · I';
  const [dx,dy]=DIRS[state.facing],o=objectAt(world,state,state.room,state.x+dx,state.y+dy);$('#tile-info').textContent=`Underfoot: ${tileAt(world,state,state.room,state.x,state.y)}. Ahead: ${o?.type||tileAt(world,state,state.room,state.x+dx,state.y+dy)}.`;

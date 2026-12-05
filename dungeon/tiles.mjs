@@ -1,11 +1,6 @@
 import {material,colorsFor} from './materials.mjs';
-export const PALETTES={
-  garden:{ink:'#20382e',dark:'#3f7050',mid:'#7eaa5d',light:'#e4e3a1',floor:'#bed18b',fleck:'#8fad6d',water:'#4c85a1',shine:'#b9dfcb'},
-  stone:{ink:'#292f38',dark:'#515d54',mid:'#8f9e77',light:'#eee0a6',floor:'#cbbc89',fleck:'#aa9e77',water:'#4c85a1',shine:'#b9dfcb'},
-  root:{ink:'#203731',dark:'#3f7253',mid:'#78a36c',light:'#dedf99',floor:'#b9c889',fleck:'#8fa974',water:'#40858c',shine:'#b9dfc3'},
-  water:{ink:'#25354a',dark:'#3f637c',mid:'#7fa9ad',light:'#d9e2b1',floor:'#bacbb2',fleck:'#95b19f',water:'#467eaf',shine:'#b4d8db'},
-  bell:{ink:'#302d44',dark:'#625775',mid:'#a68dba',light:'#f0dbac',floor:'#d6c49e',fleck:'#b5a38e',water:'#5d80aa',shine:'#bdcde1'}
-};
+import {PALETTES} from './palettes.mjs';
+export {PALETTES} from './palettes.mjs';
 export function createAtlas(seed,theme){
   const p=PALETTES[theme],canvas=document.createElement('canvas');canvas.width=16*16;canvas.height=16;
   const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
@@ -17,9 +12,9 @@ export function createAtlas(seed,theme){
   add('pillar',f=>{f(0,0,16,16,p.floor);f(2,3,12,12,p.ink);f(3,2,10,12,p.dark);f(2,1,12,4,p.light);f(3,5,10,2,p.mid);f(4,7,2,5,p.light);f(8,7,3,5,p.mid);f(2,13,12,2,p.mid);});
   for(let n=0;n<3;n++)indexed('water'+n,'water',0,n);
   indexed('roots','roots');
-  add('grate',f=>{f(0,0,16,16,p.floor);f(0,1,16,2,p.ink);for(let x=1;x<16;x+=4){f(x,3,2,12,p.ink);f(x,3,1,11,p.mid);}f(0,13,16,2,p.dark);});
+  add('grate',f=>{const m=p.metal;f(0,0,16,16,p.floor);f(0,1,16,2,m.ink);for(let x=1;x<16;x+=4){f(x,3,2,12,m.dark);f(x,3,1,11,m.light);}f(0,13,16,2,m.ink);});
   add('door',f=>{f(0,0,16,16,p.ink);f(2,2,12,14,p.floor);f(0,0,2,16,p.mid);f(14,0,2,16,p.mid);for(let y=2;y<16;y+=4){f(0,y,2,1,p.light);f(14,y,2,1,p.light);}f(3,14,10,1,p.fleck);});
-  add('path',f=>{f(0,0,16,16,p.floor);f(2,2,12,12,p.light);f(3,3,10,10,p.floor);f(3,12,10,1,p.fleck);});
+  add('path',f=>{f(0,0,16,16,p.floor);f(2,2,12,12,p.path.light);f(3,3,10,10,p.path.mid);f(3,12,10,1,p.path.dark);});
   return {canvas,names,p,index:Object.fromEntries(names.map((name,i)=>[name,i]))};
 }
 export function blit(c,atlas,name,x,y){c.drawImage(atlas.canvas,atlas.index[name]*16,0,16,16,x,y,16,16);}
@@ -28,7 +23,7 @@ export function text(c,str,x,y,color='#e6dfb5',scale=1){c.fillStyle=color;for(co
 export function sprite(c,type,x,y,{frame=0,facing='down',on=false,palette=PALETTES.stone,feet=true}={}){
   x=Math.round(x);y=Math.round(y);const p=palette;
   const f=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(x+dx,y+dy,w,h);};
-  const ink='#303842',cream='#f0d6a0',orange='#c96e4c',red='#98484a',gold='#e8bd64';
+  const ink='#303842',cream='#ffe0a0',orange='#ed7940',red='#b84057',gold='#ffd05d';
   if(type==='hero'){
     if(feet){f(4,13,9,2,p.dark);f(4,11+(frame%2),3,3,ink);f(9,12-(frame%2),3,3,ink);}
     f(4,7,8,6,ink);f(5,7,6,5,red);f(facing==='left'?2:12,8,2,3,cream);
@@ -40,7 +35,7 @@ export function sprite(c,type,x,y,{frame=0,facing='down',on=false,palette=PALETT
     f(6,3,4,10,orange);f(5,5,6,6,gold);f(6,4,2,5,cream);f(8,10,2,2,orange);
   } else if(type==='skiff'){
     f(1,4,9,8,ink);f(3,3,7,10,ink);f(10,5,3,6,ink);f(13,7,2,2,ink);
-    f(3,4,6,8,'#9f704c');f(9,6,3,4,gold);f(3,4,7,2,cream);f(3,10,7,2,gold);
+    f(3,4,6,8,p.wood.mid);f(9,6,3,4,gold);f(3,4,7,2,cream);f(3,10,7,2,gold);
     f(5,6,4,4,p.dark);f(6,6,2,3,orange);f(6,6,2,1,cream);
     if(on){f(0,6,3,4,orange);f(0,7,2,2,cream);}
   } else if(type==='stone'){
@@ -50,30 +45,30 @@ export function sprite(c,type,x,y,{frame=0,facing='down',on=false,palette=PALETT
   } else if(type==='lantern'){
     f(3,11,10,4,p.dark);f(4,10,8,2,p.light);f(5,3,6,8,ink);f(6,4,4,5,gold);f(7,1,2,2,ink);f(7,5,1,3,cream);
   } else if(type==='chest'){
-    f(2,4,12,11,ink);f(3,3,10,11,'#9f704c');f(3,3,10,2,gold);f(3,7,10,2,ink);f(7,6,2,5,gold);f(3,12,10,2,'#c19158');if(on){f(3,3,10,5,ink);f(3,2,10,2,'#9f704c');}
+    f(2,4,12,11,ink);f(3,3,10,11,p.wood.mid);f(3,3,10,2,gold);f(3,7,10,2,ink);f(7,6,2,5,gold);f(3,12,10,2,p.wood.light);if(on){f(3,3,10,5,ink);f(3,2,10,2,p.wood.mid);}
   } else if(type==='hearth'){
     f(2,10,12,5,p.ink);f(3,10,10,3,p.mid);f(5,7,6,4,p.dark);f(6,8,4,2,p.ink);
     if(on){f(5,4,6,6,orange);f(6,2+frame%2,4,7,gold);f(7,1,2,7,cream);f(6,8,3,2,cream);}
     else{f(6,6,5,2,p.ink);f(5,8,4,1,p.light);}
   } else if(type==='bell'){
-    f(2,1,12,2,p.ink);f(2,1,2,14,p.dark);f(12,1,2,14,p.dark);f(7,2,2,2,ink);f(5,4,6,7,'#a77746');f(6,4,4,6,gold);f(4,10,8,2,gold);f(7,12,2,2,on?cream:ink);f(6,5,1,3,cream);
+    f(2,1,12,2,p.ink);f(2,1,2,14,p.wood.mid);f(12,1,2,14,p.wood.mid);f(7,2,2,2,ink);f(5,4,6,7,p.wood.dark);f(6,4,4,6,gold);f(4,10,8,2,gold);f(7,12,2,2,on?cream:ink);f(6,5,1,3,cream);
   } else if(type==='sign'){
-    f(7,9,2,6,'#6e6048');f(2,3,12,8,p.ink);f(3,4,10,6,'#c2ae78');f(4,5,7,1,'#6e6048');f(4,7,5,1,'#6e6048');
+    f(7,9,2,6,p.wood.ink);f(2,3,12,8,p.ink);f(3,4,10,6,p.wood.light);f(4,5,7,1,p.wood.ink);f(4,7,5,1,p.wood.ink);
   } else if(type==='keeper'){
-    f(3,12,10,2,p.dark);f(4,5,8,8,'#677c87');f(3,9,10,4,'#677c87');f(4,3,8,5,ink);f(5,4,6,4,cream);f(3,2,10,3,'#b4c5af');f(5,1,6,2,'#b4c5af');f(6,5,1,1,ink);f(9,5,1,1,ink);f(12,6,1,8,'#b78c5d');
+    f(3,12,10,2,p.dark);f(4,5,8,8,'#397eaa');f(3,9,10,4,'#397eaa');f(4,3,8,5,ink);f(5,4,6,4,cream);f(3,2,10,3,'#d9ecb6');f(5,1,6,2,'#d9ecb6');f(6,5,1,1,ink);f(9,5,1,1,ink);f(12,6,1,8,p.wood.mid);
   } else if(type==='spring'){
     f(1,8,14,6,p.ink);f(2,9,12,3,p.mid);f(4,9,8,2,p.water);f(6,2,4,7,p.mid);f(5,2,6,2,p.light);f(7,4,2,7,p.shine);f(7,5+frame%2*2,1,2,'#e4e6be');
   } else if(type==='moth'){
-    const d=frame%2?1:0;f(7,5,2,7,ink);f(3-d,5,4,4,cream);f(9,5,4+d,4,cream);f(4,9,3,2,'#c9b8d2');f(9,9,3,2,'#c9b8d2');f(7,4,2,2,gold);
+    const d=frame%2?1:0;f(7,5,2,7,ink);f(3-d,5,4,4,cream);f(9,5,4+d,4,cream);f(4,9,3,2,'#ce87c9');f(9,9,3,2,'#ce87c9');f(7,4,2,2,gold);
   } else if(type==='fern'){
-    f(7,5,2,9,p.ink);for(let j=0;j<3;j++){f(3+j,4+j*3,4,2,p.dark);f(9,3+j*3,4-j,2,p.dark);f(4+j,4+j*3,2,1,p.mid);}f(5,13,6,1,p.dark);
+    f(7,5,2,9,p.foliage.ink);for(let j=0;j<3;j++){f(3+j,4+j*3,4,2,p.foliage.dark);f(9,3+j*3,4-j,2,p.foliage.dark);f(4+j,4+j*3,2,1,p.foliage.mid);}f(5,13,6,1,p.foliage.dark);
   } else if(type==='urn'){
-    f(4,7,8,7,p.ink);f(5,5,6,8,'#9f805f');f(5,5,6,2,p.light);f(6,8,1,3,'#c2aa7a');f(5,13,6,1,p.mid);
+    f(4,7,8,7,p.clay.ink);f(5,5,6,8,p.clay.mid);f(5,5,6,2,p.clay.light);f(6,8,1,3,p.clay.light);f(5,13,6,1,p.clay.dark);
   } else if(type==='lily'){
-    f(3,7,10,5,'#3e675a');f(4,6,8,4,'#839d70');f(7,4,3,4,'#e0b7b0');f(8,4,1,2,cream);f(5,8,3,1,'#c1c991');
+    f(3,7,10,5,p.foliage.dark);f(4,6,8,4,p.foliage.mid);f(7,4,3,4,'#f478b5');f(8,4,1,2,cream);f(5,8,3,1,p.foliage.light);
   } else if(type==='eye'){
-    f(2,4,12,9,p.ink);f(3,3,10,9,p.mid);f(4,5,8,5,p.ink);f(5,6,6,3,on?'#e8bd64':'#b4c5af');f(7,5,2,5,on?'#98484a':p.ink);f(4,3,8,1,p.light);
+    f(2,4,12,9,p.ink);f(3,3,10,9,p.mid);f(4,5,8,5,p.ink);f(5,6,6,3,on?'#e8bd64':'#d9ecb6');f(7,5,2,5,on?'#98484a':p.ink);f(4,3,8,1,p.light);
   } else if(type==='mossling'){
-    f(4,12,8,2,p.dark);f(3,7,10,6,p.ink);f(4,5,8,7,'#759264');f(5,4,6,3,'#acc17e');f(5,8,2,2,cream);f(9,8,2,2,cream);f(5,10,1,1,p.ink);f(10,10,1,1,p.ink);f(frame%2?4:10,13,2,1,p.ink);
+    f(4,12,8,2,p.dark);f(3,7,10,6,p.ink);f(4,5,8,7,p.foliage.mid);f(5,4,6,3,p.foliage.light);f(5,8,2,2,cream);f(9,8,2,2,cream);f(5,10,1,1,p.ink);f(10,10,1,1,p.ink);f(frame%2?4:10,13,2,1,p.ink);
   }
 }

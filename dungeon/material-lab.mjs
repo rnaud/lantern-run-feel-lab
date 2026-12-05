@@ -1,8 +1,10 @@
+import {paletteRows} from './palettes.mjs';
 import {installControlGuards} from '../shared/controls.mjs';
 import {createAtlas,blit,PALETTES} from './tiles.mjs';
 const $=s=>document.querySelector(s);let atlas,seed,theme;
 function draw(){
   seed=$('#seed').value.trim().slice(0,48)||'rain-01';theme=$('#theme').value;atlas=createAtlas(seed,theme);
+  $('#material-palettes').replaceChildren(...paletteRows(PALETTES[theme]).map(([label,colors])=>{const row=document.createElement('div'),name=document.createElement('span');name.textContent=label;row.append(name,...colors.map(color=>{const i=document.createElement('i');i.style.background=color;i.title=color;return i;}));return row;}));
   const a=$('#atlas').getContext('2d');a.imageSmoothingEnabled=false;a.clearRect(0,0,256,16);a.drawImage(atlas.canvas,0,0);
   const p=$('#patch').getContext('2d');p.imageSmoothingEnabled=false;
   for(let y=0;y<6;y++)for(let x=0;x<10;x++){
