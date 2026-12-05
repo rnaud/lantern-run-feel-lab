@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Atlas changes with seed and reproduces identically when the seed is restored",
+    "All 16 atlas tiles are fully opaque",
+    "Actual download is a valid 256×80 PNG with all five palettes",
+    "Mobile page does not overflow",
+    "No JavaScript runtime exceptions"
+  ]
+}

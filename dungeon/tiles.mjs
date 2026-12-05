@@ -1,24 +1,22 @@
-import {random} from './world.mjs';
+import {material,colorsFor} from './materials.mjs';
 export const PALETTES={
-  garden:{ink:'#263e35',dark:'#496849',mid:'#829856',light:'#c7ce81',floor:'#a9b872',fleck:'#95a966',water:'#527e83',shine:'#8db4a6'},
-  stone:{ink:'#383b42',dark:'#626357',mid:'#999879',light:'#d7c99a',floor:'#beb58b',fleck:'#aaa481',water:'#527e83',shine:'#8db4a6'},
-  root:{ink:'#2c3d3b',dark:'#4d6752',mid:'#81935f',light:'#c1c784',floor:'#a8b07d',fleck:'#96a071',water:'#4f7d80',shine:'#9ab9a2'},
-  water:{ink:'#303e50',dark:'#52697b',mid:'#869e9c',light:'#c3d1a6',floor:'#aabbb0',fleck:'#99aca3',water:'#567c9c',shine:'#a1c5c1'},
-  bell:{ink:'#37384b',dark:'#686077',mid:'#a397a0',light:'#e3d1ad',floor:'#c7b99e',fleck:'#b3a590',water:'#647f9a',shine:'#b2c7bc'}
+  garden:{ink:'#20382e',dark:'#3f7050',mid:'#7eaa5d',light:'#e4e3a1',floor:'#bed18b',fleck:'#8fad6d',water:'#4c85a1',shine:'#b9dfcb'},
+  stone:{ink:'#292f38',dark:'#515d54',mid:'#8f9e77',light:'#eee0a6',floor:'#cbbc89',fleck:'#aa9e77',water:'#4c85a1',shine:'#b9dfcb'},
+  root:{ink:'#203731',dark:'#3f7253',mid:'#78a36c',light:'#dedf99',floor:'#b9c889',fleck:'#8fa974',water:'#40858c',shine:'#b9dfc3'},
+  water:{ink:'#25354a',dark:'#3f637c',mid:'#7fa9ad',light:'#d9e2b1',floor:'#bacbb2',fleck:'#95b19f',water:'#467eaf',shine:'#b4d8db'},
+  bell:{ink:'#302d44',dark:'#625775',mid:'#a68dba',light:'#f0dbac',floor:'#d6c49e',fleck:'#b5a38e',water:'#5d80aa',shine:'#bdcde1'}
 };
 export function createAtlas(seed,theme){
-  const p=PALETTES[theme],rand=random(seed+theme),canvas=document.createElement('canvas');canvas.width=16*24;canvas.height=16;
+  const p=PALETTES[theme],canvas=document.createElement('canvas');canvas.width=16*16;canvas.height=16;
   const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
   const names=[],add=(name,paint)=>{const index=names.length;names.push(name);c.save();c.translate(index*16,0);paint((x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);});c.restore();};
-  for(let n=0;n<4;n++)add('floor'+n,f=>{f(0,0,16,16,p.floor);for(let k=0;k<6;k++)f(1+Math.floor(rand()*14),1+Math.floor(rand()*14),rand()<.6?1:2,1,p.fleck);if(n===0){f(0,15,16,1,p.fleck);f(15,0,1,16,p.fleck);}});
-  for(let n=0;n<3;n++)add('wall'+n,f=>{
-    f(0,0,16,16,p.ink);f(1,1,14,10,p.dark);f(1,1,14,2,p.light);f(2,3,12,2,p.mid);f(1,7,14,1,p.ink);f(n%2?5:10,3,1,4,p.ink);f(n%2?11:4,8,1,3,p.ink);f(2,11,12,2,p.dark);f(1,14,14,1,p.dark);
-    if(n===1){f(1,1,4,2,'#718653');f(3,3,2,2,'#96aa64');f(2,5,1,2,'#718653');}
-  });
-  add('hedge',f=>{f(0,0,16,16,p.floor);f(1,4,14,11,p.ink);f(2,2,12,11,p.dark);f(4,1,8,12,p.mid);for(let y=3;y<12;y+=4)for(let x=3;x<14;x+=5){f(x,y,3,2,p.light);f(x+1,y+2,2,2,p.dark);}f(4,14,8,1,p.fleck);});
+  const indexed=(name,family,variant=0,frame=0)=>add(name,f=>{const pixels=material(family,seed,variant,frame,theme),colors=colorsFor(family,p);for(let y=0;y<16;y++)for(let x=0;x<16;x++)f(x,y,1,1,colors[pixels[y*16+x]]);});
+  for(let n=0;n<4;n++)indexed('floor'+n,'floor',n);
+  for(let n=0;n<3;n++)indexed('wall'+n,'wall',n);
+  indexed('hedge','hedge');
   add('pillar',f=>{f(0,0,16,16,p.floor);f(2,3,12,12,p.ink);f(3,2,10,12,p.dark);f(2,1,12,4,p.light);f(3,5,10,2,p.mid);f(4,7,2,5,p.light);f(8,7,3,5,p.mid);f(2,13,12,2,p.mid);});
-  for(let n=0;n<3;n++)add('water'+n,f=>{f(0,0,16,16,p.water);for(let y=3;y<16;y+=7){const x=(y+n*3)%10;f(x,y,4,1,p.shine);f(x+4,y-1,2,1,p.shine);f((x+8)%13,y+2,2,1,p.dark);}});
-  add('roots',f=>{f(0,0,16,16,p.floor);for(let n=0;n<4;n++){const x=n*4;f(x,0,2,16,p.ink);f(x+1,2,3,5,p.dark);f(x+2,7,2,5,p.mid);f(x,12,3,2,p.dark);f(x+1,3,1,3,p.light);}});
+  for(let n=0;n<3;n++)indexed('water'+n,'water',0,n);
+  indexed('roots','roots');
   add('grate',f=>{f(0,0,16,16,p.floor);f(0,1,16,2,p.ink);for(let x=1;x<16;x+=4){f(x,3,2,12,p.ink);f(x,3,1,11,p.mid);}f(0,13,16,2,p.dark);});
   add('door',f=>{f(0,0,16,16,p.ink);f(2,2,12,14,p.floor);f(0,0,2,16,p.mid);f(14,0,2,16,p.mid);for(let y=2;y<16;y+=4){f(0,y,2,1,p.light);f(14,y,2,1,p.light);}f(3,14,10,1,p.fleck);});
   add('path',f=>{f(0,0,16,16,p.floor);f(2,2,12,12,p.light);f(3,3,10,10,p.floor);f(3,12,10,1,p.fleck);});

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 3200,
+  "checks": [
+    "Four-index material limit and deterministic generation",
+    "Quiet-floor occupancy >=75% across 640 floor cases",
+    "Consistent wall boundary bands across variants",
+    "Water animation returns exactly after three frames, changing fewer than 80/256 pixels per tested transition",
+    "Different floor seeds change cluster placement"
+  ],
+  "limitations": [
+    "Checks are structural, not evidence of player preference",
+    "No assertion of full Game Boy Color hardware compliance"
+  ]
+}

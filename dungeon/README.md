@@ -4,6 +4,8 @@
 
 An original nine-screen dungeon with a Game Boy Color–inspired presentation. Find the ember lantern, kindle the Fern and Tide hearths, retrieve the brass key and ring the rain bell. Three optional moon moths reward exploration. Either hearth can come first; the key can be collected before the lantern.
 
+The [Tile Garden](materials.html) previews and exports the original procedural materials. A [ROM-backed visual study](MATERIAL-STUDY.md) informed their clustered detail, matching wall edges, regional palettes and water animation. Extracted reference art remains local and is not served here.
+
 All art is drawn in code: a seeded atlas of 16×16 pixel tiles, five regional palettes, animated water, plants, small creatures, objects and character poses. The game renders to a 160×144 canvas, including its status strip, and scales by whole integers with smoothing disabled. It uses no downloaded sprites, Nintendo layouts, ROM data or external fonts. The page around the game is ordinary responsive HTML/CSS. This is era-inspired art, not hardware-accurate emulation.
 
 The dungeon topology and interaction groups are deliberately authored. The seed varies tile texture and corner decoration; it does **not** generate a new progression graph. This choice preserves the rooms' purposes while exploring procedural tile art.
@@ -59,6 +61,8 @@ This applies the level-design and progression skills to room roles, landmarks, p
 | --- | --- |
 | `world.mjs` | Nine-room layout, collision, puzzle and inventory transitions, hazards, gate checks, save validation |
 | `tiles.mjs` | Seeded tile atlas, regional palettes, procedural sprite drawing, small pixel font |
+| `materials.mjs` | Original four-index floor, wall, foliage, water and root grammars |
+| `materials.html`, `material-lab.mjs` | Tiling preview, 8×8 construction overlay and generated PNG download |
 | `render.mjs` | Tile composition, animated objects, player poses, HUD, map and screen scrolling |
 | `app.mjs` | Keyboard/touch input, short input queue, interpolation, pause, persistence, responsive scaling |
 | `audio.mjs` | Bounded Web Audio voices, event cues, optional melody, pause/resume |
