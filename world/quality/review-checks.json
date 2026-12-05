@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "All comparison images loaded",
+    "Desktop, 390px and 320px layouts fit without horizontal overflow",
+    "Original, before and after scenes displayed at matching native dimensions",
+    "All five default atlas views inspected after final road reservation",
+    "Original-world quality judgment stated as an assessment, not a measured preference result"
+  ],
+  "limitations": [
+    "Selected reference views are debug captures, not first-time arrivals",
+    "Generated before/after worlds have different terrain revisions; paired by scene role, not identical geometry"
+  ]
+}

@@ -1,5 +1,5 @@
-import {VERSION,DIRS,occupants,key} from './generate.mjs';
-export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three tuning stones in the shrines, then ring your village bell.',event:'',waypoint:null};}
+import {VERSION,DIRS,occupants,key} from './generate.mjs?v=terrain-2';
+export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
 export function solved(area,s){return area.role==='lamps'?area.required.every(id=>s.lit.includes(id)):area.role==='stone'?s.solved.includes(area.id):true;}
 export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=a.tiles[y]?.[x];if(a.role==='crossing'&&y===4&&x>=3&&x<=6&&s.levers.includes(a.id))t='bridge';return t;}
 export function objectsAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];return occupants(a,x,y).filter(o=>o.type!=='stone'&&!(o.type==='seal'&&s.seals.includes(o.seal))).concat(a.stone&&s.stones[a.id]?.x===x&&s.stones[a.id]?.y===y?[{...a.objects.find(o=>o.type==='stone'),...s.stones[a.id]}]:[]);}
@@ -30,29 +30,29 @@ export function step(world,old,action){
  if(action!=='act')return s;
  const [dx,dy]=DIRS[s.facing],x=s.x+dx,y=s.y+dy;
  let o=objectsAt(world,s,x,y).find(o=>o.type!=='rug'&&o.type!=='flowers'&&o.type!=='moth'&&o.type!=='inlay');
- if(!o){s.message='Face a doorway, villager, brazier, lever, chest, or bell and press Action.';return s;}
+ if(!o){s.message='Face a doorway, villager, brazier, switch, chest, or bell and press Action.';return s;}
  if(o.to){if(x!==o.doorX||y!==o.doorY){s.message='The entrance is on the front of the building.';return s;}return enter(world,s,o.to,5,6);}
  if(o.type==='brazier'){
   if(!s.lit.includes(o.id)){s.lit.push(o.id);s.event='light';s.message=solved(a,s)?'Both lights answer. The barred exit opens.':'One brazier wakes. Find its partner.';if(solved(a,s))s.event='solve';}else s.message='The flame stays lit, even when you leave.';
  }else if(o.type==='lever'){if(!s.levers.includes(a.id)){s.levers.push(a.id);s.event='solve';}s.message='The bridge unfolds across the pool. The chest is within reach.';
  }else if(o.type==='seal'){
-  if(!s.seals.includes(o.seal)){s.seals.push(o.seal);s.event='seal';s.message=`Tuning stone ${s.seals.length}/3. ${s.seals.length===3?'Return to your home village and ring its bell.':'The return arch is awake. Two steps back, then Action beside it.'}`;}
+  if(!s.seals.includes(o.seal)){s.seals.push(o.seal);s.event='seal';s.message=`Shrine relic ${s.seals.length}/3. ${s.seals.length===3?'Return to your home village and ring its bell.':'The return arch is awake. Two steps back, then Action beside it.'}`;}
  }else if(o.type==='return'){
-  if(s.seals.includes(a.dungeon)){const d=world.dungeons[a.dungeon];enter(world,s,'world',d.outside.x,d.outside.y);s.message='The shrine carries you back to its entrance. Your changes remain.';}else s.message='The arch wakes when you take this shrine’s tuning stone.';
+  if(s.seals.includes(a.dungeon)){const d=world.dungeons[a.dungeon];enter(world,s,'world',d.outside.x,d.outside.y);s.message='The shrine carries you back to its entrance. Your changes remain.';}else s.message='The arch wakes when you take this shrine’s shrine relic.';
  }else if(o.type==='chest'){
   if(!s.opened.includes(o.id)){s.opened.push(o.id);s.event='chest';s.message='A little keepsake for the journey. The opened chest stays empty.';}else s.message='You already found this keepsake.';
  }else if(o.type==='bell'){
   if(o.home&&s.seals.length===3){s.won=true;s.event='win';s.message='Three notes become one. The valley is awake. Keep exploring, or grow another world.';}
-  else{s.event='bell';s.message=o.home?`${3-s.seals.length} tuning stone${s.seals.length===2?'':'s'} still missing. The shrines are marked on your atlas.`:'A little village bell answers. Bring the tuning stones to the bell in your home village.';}
+  else{s.event='bell';s.message=o.home?`${3-s.seals.length} shrine relic${s.seals.length===2?'':'s'} still missing. The shrines are marked on your atlas.`:'A little village bell answers. Bring the shrine relics to the bell in your home village.';}
  }else if(o.type==='keeper'){
-  const shrine=world.landmarks.find(p=>p.kind==='shrine'&&p.index===o.village);s.message=s.seals.length===3?`The three stones are singing. Your home bell is in ${world.home.name}.`:`Welcome. ${shrine.name} lies ${shrine.y>(a.id==='world'?s.y:world.landmarks[o.village].y)?'south':'north'} of here. Your lantern lights braziers; walking into a stone pushes it. Mark the shrine on your atlas.`;s.event='talk';
+  const shrine=world.landmarks.find(p=>p.kind==='shrine'&&p.index===o.village);s.message=s.seals.length===3?`The three relics are singing. Your home bell is in ${world.home.name}.`:`Welcome. ${shrine.name} lies ${shrine.y>(a.id==='world'?s.y:world.landmarks[o.village].y)?'south':'north'} of here. Your lantern lights braziers; walking into a stone pushes it. Mark the shrine on your atlas.`;s.event='talk';
  }else if(o.type==='sign'){s.message=o.text;s.event='talk';}
- else if(o.type==='bed'||o.type==='well'){s.message='A quiet pause. Nothing here is chasing you. Your journey is saved on this device.';s.event='rest';}
- else if(o.type==='cat'){s.message='The cat blinks slowly. This seems like a good place to stay awhile.';s.event='talk';}
+ else if(o.type==='bed'||o.type==='well'){s.message='A quiet pause. Nothing here is chasing you.';s.event='rest';}
+ else if(o.type==='cat'){s.message='The little companion blinks slowly. This seems like a good place to stay awhile.';s.event='talk';}
  else if(o.type==='stone')s.message='Push by walking into the stone. R resets it if you need another try.';
  return s;
 }
-export function objective(world,s){if(s.won)return 'The valley is awake. There are still roads to wander.';if(s.seals.length===3)return `Ring the home bell in ${world.home.name}.`;return `Find the tuning stones · ${s.seals.length} of 3` ;}
+export function objective(world,s){if(s.won)return 'The valley is awake. There are still roads to wander.';if(s.seals.length===3)return `Ring the home bell in ${world.home.name}.`;return `Find the shrine relics · ${s.seals.length} of 3` ;}
 export function validateSave(world,value){
  if(!value||value.version!==VERSION||value.seed!==world.seed||value.preset!==world.preset||!world.areas[value.area])return false;
  for(const k of ['seals','lit','opened','levers','solved','visited','seen'])if(!Array.isArray(value[k]))return false;

@@ -1,6 +1,6 @@
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
-import {hash,DIRS} from './generate.mjs';
-import {tileAt,solved,objectsAt} from './game.mjs';
+import {hash,DIRS} from './generate.mjs?v=terrain-2';
+import {tileAt,solved,objectsAt} from './game.mjs?v=terrain-2';
 const INK='#293d42',CREAM='#fff0be';
 const palettes={green:['#254f3b','#33754b','#5ba451','#a6ce69'],teal:['#224b49','#287966','#53a987','#b1d99b'],gold:['#62442c','#a47035','#d7a746','#f5d57a']};
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
@@ -20,8 +20,10 @@ export function paintTile(c,a,s,world,x,y,time=0){
   f(0,0,16,16,p.ink);f(1,1,14,13,p.mid);f(1,1,14,2,p.light);f(1,4,14,8,p.dark);f(2,4,12,1,p.mid);f(1,12,14,2,p.ink);f(7,4,1,8,p.ink);
   if(at(0,1)!=='wall'){f(0,11,16,3,p.light);f(0,14,16,2,p.ink);}if(at(1,0)!=='wall')f(14,0,2,16,p.light);if(at(-1,0)!=='wall')f(0,0,2,16,p.light);
  }else if(t==='cliff'){
-  f(0,0,16,16,'#78563d');f(0,3,16,10,'#aa7a4a');f(0,0,16,3,grass);f(0,3,16,2,'#e2c185');f(0,13,16,3,'#503f35');
+  f(0,0,16,16,'#78563d');f(0,3,16,10,'#aa7a4a');if(![0x39,0x3a,0x3b].includes(a.cliffParts?.[x+','+y])){f(0,0,16,3,grass);f(0,3,16,2,'#e2c185');}f(0,13,16,3,'#503f35');
   f(n%7+2,7,5,1,'#634c38');f(3,11,4,1,'#c3935c');if(at(-1,0)!=='cliff'){f(0,3,2,10,'#e2c185');f(0,13,3,2,'#503f35');}if(at(1,0)!=='cliff')f(14,4,2,10,'#503f35');
+ }else if(t==='stairs'){
+  f(0,0,16,16,'#5c4937');for(let yy=0;yy<16;yy+=4){f(0,yy,16,2,'#e3cca0');f(0,yy+2,16,1,'#a78051');}
  }else if(t==='bridge'){
   f(0,0,16,16,'#88603e');for(let y=1;y<16;y+=4){f(1,y,14,2,'#d4a765');f(2,y,12,1,'#efd196');}
   if(at(-1,0)!=='bridge'&&at(1,0)!=='bridge'){f(0,0,2,16,'#5a4436');f(14,0,2,16,'#5a4436');}else{f(0,0,16,2,'#5a4436');f(0,14,16,2,'#5a4436');}
@@ -34,7 +36,8 @@ export function paintTile(c,a,s,world,x,y,time=0){
   if(a.role!=='house'&&(x+y)%2===0){f(7,6,2,1,p.fleck);f(6,7,1,2,p.fleck);f(9,7,1,2,p.fleck);f(7,9,2,1,p.fleck);}
   if(a.role==='house'){f(0,7,16,1,p.fleck);f((y%2)*8,0,1,7,p.fleck);f((y%2?0:8),8,1,7,p.fleck);}
  }else{
-  f(0,0,16,16,t==='meadow'?'#a4cb73':grass);
+  f(0,0,16,16,t==='lush'?'#679b46':t==='meadow'?'#a4cb73':grass);
+  if(t==='tallgrass'){for(let dy=2;dy<16;dy+=5)for(let dx=2;dx<16;dx+=5){f(dx,dy,1,4,'#3b7441');f(dx-1,dy+2,3,1,'#b2d16c');}}
   if(n%5===0){f(4,6,1,2,'#5d944b');f(5,7,2,2,'#6b9c50');f(8,5,1,3,'#5d944b');}
   if(n%13===0){f(11,11,2,1,'#bedb8b');f(12,10,1,3,'#bedb8b');}
  }
@@ -114,8 +117,8 @@ export function createRenderer(world,skin=null){
   if(opts.effect&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,CREAM);}}
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}
   if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
-  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false),verb=target&&({house:'ENTER',shrine:'ENTER',keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PULL',chest:'OPEN',seal:'TAKE',return:'RETURN',stone:'PUSH',well:'REST',bed:'REST'}[target.type]);
-  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.won?'VALLEY AWAKE':verb?`A: ${verb}`:'LANTERN',4,133,'#f1d999');text(c,`STONES ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
+  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false),verb=target&&({house:'ENTER',shrine:'ENTER',keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',stone:'PUSH',well:'REST',bed:'REST'}[target.type]);
+  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.won?'VALLEY AWAKE':verb?`A: ${verb}`:'LANTERN',4,133,'#f1d999');text(c,`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
  }
  function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of a.objects.filter(o=>['tree','house','shrine','well'].includes(o.type)))drawObject(c,o,a,s,0,true);c.restore();
   const sx=c.canvas.width/world.w,sy=c.canvas.height/world.h;

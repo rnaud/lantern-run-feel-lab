@@ -1,6 +1,6 @@
 # Wayfarer · procedural worlds
 
-**[Play Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/)** — a connected island with a world map, three villages, six house interiors and three five-room shrines. Explore, light braziers, push stones onto sockets, extend bridges, find three rewards and return to your home bell.
+**[Play Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/)** — a connected island with a world map, three villages, six house interiors and three five-room shrines. Explore, light braziers, push stones onto sockets, extend bridges, find three shrine relics and return to your home bell.
 
 All five main demo pages now use the same world system with different seeds and terrain presets:
 
@@ -11,6 +11,8 @@ All five main demo pages now use the same world system with different seeds and 
 | [Rooms](https://rnaud.github.io/lantern-run-feel-lab/rooms/) | Hearthwood |
 | [Dungeon](https://rnaud.github.io/lantern-run-feel-lab/dungeon/) | Rainbell Isles |
 | [Conservatory](https://rnaud.github.io/lantern-run-feel-lab/conservatory/) | The Fivefold Wilds |
+
+**[Read the visual quality review](https://rnaud.github.io/lantern-run-feel-lab/world/quality/)** for original/before/after views and a candid comparison. Terrain revision 2 fixes grass overlays, replaces detached cliff strips with stair-accessed terraces, and constrains bridges to real crossings. The original still has richer landmark and spatial variety.
 
 The default **Zelda original art** renderer uses color tiles and sprites extracted from the supplied Link’s Awakening DX reference. Select **Procedural art** above the game to compare exactly the same layout, camera, collisions, player position and progression. Switching art does not regenerate or reset anything. The selected renderer is included in the share URL. These are generated worlds using reference graphics, not the original game's maps, mechanics or emulator.
 

@@ -1,6 +1,6 @@
 // Original world grammar: global terrain → connected routes → settlements →
 // assemblies. Pixel detail never decides a route or a puzzle dependency.
-export const VERSION='wayfarer-1', WIDTH=60, HEIGHT=48, RW=10, RH=8;
+export const VERSION='wayfarer-2', WIDTH=60, HEIGHT=48, RW=10, RH=8;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const PRESETS={
  lantern:{name:'Lantern Vale',seed:'lantern-valley',mood:'meadow',subtitle:'Little roads. Long afternoons.'},
@@ -29,8 +29,8 @@ function makeDungeon(index,seed,theme,name){
  const job=['entry',...roles,'crossing','reward'];
  for(let i=0;i<5;i++){
   const a=room(`d${index}-${i}`,theme,job[i]);a.dungeon=index;a.mapX=path[i][0];a.mapY=path[i][1];a.name=[`${name} · Threshold`,`${name} · ${job[i]==='stone'?'Counterweight':'Twin Lights'}`,`${name} · ${job[i]==='stone'?'Counterweight':'Twin Lights'}`,`${name} · Water Gallery`,`${name} · Resonance`][i];
-  a.contract={entry:'A safe arrival. Read the inscription, see the route ahead, and learn what the shrine asks.',lamps:'Two unlit braziers flank a quiet space. Lighting both changes the barred exit.',stone:'A stone and matching socket form one visible relationship. Push the stone onto the socket to open the exit; reset is always available.',crossing:'A single lever extends a bridge across water. The destination remains visible from the near bank.',reward:'A tuning stone rewards the completed sequence. The return arch becomes a shortcut to the outdoor entrance.'}[job[i]];
-  if(job[i]==='entry'){object(a,'sign',3,2,{text:'The lantern wakes braziers. Stones answer sockets. A lever calls the bridge. Stand beside a thing and face it, then press Action.'});object(a,'urn',7,2);object(a,'banner',2,1);object(a,'banner',7,1);}
+  a.contract={entry:'A safe arrival. Read the inscription, see the route ahead, and learn what the shrine asks.',lamps:'Two unlit braziers flank a quiet space. Lighting both changes the barred exit.',stone:'A stone and matching socket form one visible relationship. Push the stone onto the socket to open the exit; reset is always available.',crossing:'A single switch extends a bridge across water. The destination remains visible from the near bank.',reward:'A shrine relic rewards the completed sequence. The return arch becomes a shortcut to the outdoor entrance.'}[job[i]];
+  if(job[i]==='entry'){object(a,'sign',3,2,{text:'Your light wakes braziers. Stones answer sockets. A switch calls the bridge. Stand beside a thing and face it, then press Action.'});object(a,'urn',7,2);object(a,'banner',2,1);object(a,'banner',7,1);}
   if(job[i]==='lamps'){
    const y=r()<.5?2:5;object(a,'brazier',2,y);object(a,'brazier',7,y);object(a,'inlay',4,3);object(a,'inlay',5,3);a.required=a.objects.filter(o=>o.type==='brazier').map(o=>o.id);
    a.hint='Light both braziers. The lantern is already in your hand.';
@@ -41,10 +41,10 @@ function makeDungeon(index,seed,theme,name){
   }
   if(job[i]==='crossing'){
    for(let y=2;y<=5;y++)for(let x=3;x<=6;x++)put(a,x,y,'water');
-   object(a,'lever',2,4);object(a,'chest',6,3,{optional:true});a.hint='The lever extends a bridge to the chest. Walk around the gallery to continue.';
+   object(a,'lever',2,4);object(a,'chest',6,3,{optional:true});a.hint='The switch extends a bridge to the chest. Walk around the gallery to continue.';
    // Crossing is optional relief after two required puzzles; the chest is reached by the bridge.
   }
-  if(job[i]==='reward'){object(a,'seal',5,3,{seal:index});object(a,'return',3,5);object(a,'brazier',2,2,{always:true});object(a,'brazier',7,2,{always:true});a.hint='Take the tuning stone. The return arch leads straight outside.';}
+  if(job[i]==='reward'){object(a,'seal',5,3,{seal:index});object(a,'return',3,5);object(a,'brazier',2,2,{always:true});object(a,'brazier',7,2,{always:true});a.hint='Take the shrine relic. The return arch leads straight outside.';}
   areas.push(a);
  }
  for(let i=0;i<4;i++){const dx=path[i+1][0]-path[i][0],dy=path[i+1][1]-path[i][1],d=Object.keys(DIRS).find(k=>DIRS[k][0]===dx&&DIRS[k][1]===dy);connect(areas[i],areas[i+1],d,['lamps','stone'].includes(areas[i].role));}
@@ -56,33 +56,63 @@ export function generate(seed='lantern-valley',preset='lantern'){
  const config=PRESETS[preset]||PRESETS.lantern,r=rng(seed+':'+preset),pick=n=>Math.floor(r()*n),jitter=n=>pick(n*2+1)-n;
  const w={version:VERSION,seed:String(seed).slice(0,48),preset,config,w:WIDTH,h:HEIGHT,areas:{},landmarks:[],routes:[],dungeons:[]};
  const a={id:'world',name:config.name,w:WIDTH,h:HEIGHT,theme:'garden',role:'overworld',objects:[],links:[],tiles:[],contract:'Continuous terrain joins three villages and three shrines. Roads, bridges, clearings and coastal landmarks guide exploration.'};w.areas.world=a;
- const phase=r()*6.28,river=27+jitter(5),coast=config.mood==='coast';
+ const phase=r()*6.28,river=22.5,coast=config.mood==='coast';
+ jitter(5); // Keep the earlier seed stream for place identities.
  for(let y=0;y<HEIGHT;y++){a.tiles[y]=[];for(let x=0;x<WIDTH;x++){
   const dx=(x-29.5)/29,dy=(y-23.5)/23,edge=dx*dx+dy*dy+.08*Math.sin(x*.41+phase)+.06*Math.cos(y*.62-phase);
-  const channel=Math.abs(x-(river+Math.sin(y*.16+phase)*5))<(coast?2.5:1.3);
+  const channel=Math.abs(x-(river+Math.sin(y*.15+phase)*.5-Math.max(0,y-22)*.12))<(coast?2.6:2.2);
   let t=edge>(coast?.87:1.02)||x<2||y<2||x>57||y>45||channel?'water':'grass';
   if(t==='grass'&&Math.sin(x*.19+phase)+Math.cos(y*.23-phase)>1.2)t='meadow';
   a.tiles[y][x]=t;
  }}
  const townNames=shuffled(['Alderwick','Honeymead','Willow Quay','Fernhollow','Brindle','Mossmere'],r).slice(0,3);
  const shrineNames=shuffled(['Ember Shrine','Tide Archive','Violet Vault'],r);
- const bases=shuffled([[13,13],[45,13],[29,36]],r);
- const towns=bases.map(([x,y],i)=>({id:`v${i}`,kind:'village',name:townNames[i],x:x+jitter(2),y:y+jitter(2),index:i}));
- const shrines=shuffled([[12,35],[46,34],[30,8]],r).map(([x,y],i)=>({id:`s${i}`,kind:'shrine',name:shrineNames[i],x:x+jitter(2),y:y+jitter(2),index:i}));
+ const bases=shuffled([[11,15],[47,14],[31,37]],r);
+ const towns=bases.map(([x,y],i)=>({id:`v${i}`,kind:'village',name:townNames[i],x:x+jitter(1),y:y+jitter(1),index:i}));
+ const shrines=shuffled([[11,35],[46,33],[32,7]],r).map(([x,y],i)=>({id:`s${i}`,kind:'shrine',name:shrineNames[i],x:x+jitter(1),y:y+jitter(1),index:i}));
  w.landmarks=[...towns,...shrines];
  const reserved=new Set();
  function clear(cx,cy,rx,ry){for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++)if(a.tiles[y]?.[x]!==undefined){put(a,x,y,'grass');reserved.add(key(x,y));}}
- for(const p of w.landmarks)clear(p.x,p.y,p.kind==='village'?6:4,p.kind==='village'?5:4);
+ for(const p of towns)clear(p.x,p.y,6,5);
+ for(const p of shrines)clear(p.x,p.y-1,5,6);
+ // A shrine stands on a grove-backed terrace, reached from the south. Roads
+ // target its stair apron, never tunnel through its cliff or building.
+ const anchor=p=>({x:p.x,y:p.y+(p.kind==='shrine'?5:1)});
+ a.water=a.tiles.map(row=>row.map(t=>t==='water'));a.terraces=[];a.cliffParts={};
+ for(const p of shrines){const x=p.x-5,y=p.y-5;
+  for(let yy=y;yy<=p.y+4;yy++)for(let xx=x;xx<=x+10;xx++){put(a,xx,yy,'grass');a.water[yy][xx]=false;reserved.add(key(xx,yy));}
+  const trees=[];for(let xx=x;xx<x+10;xx+=2)trees.push([xx,y]);for(const yy of [y+2,y+4,y+6])trees.push([x,yy],[x+9,yy]);
+  for(const [xx,yy]of trees)object(a,'tree',xx,yy,{w:2,h:2,tint:'green',terrace:p.id});
+  for(let xx=x;xx<=x+10;xx++){put(a,xx,p.y+2,'cliff');put(a,xx,p.y+3,'cliff');a.cliffParts[key(xx,p.y+2)]=xx===x?0x2e:xx===x+10?0x4e:0x2f;a.cliffParts[key(xx,p.y+3)]=xx===x?0x39:xx===x+10?0x3b:0x3a;}
+  for(const yy of [p.y+2,p.y+3])put(a,p.x,yy,'stairs');put(a,p.x-1,p.y+2,'cliff');a.cliffParts[key(p.x-1,p.y+2)]=0x48;a.cliffParts[key(p.x+1,p.y+2)]=0x49;
+  for(let yy=p.y+1;yy<=p.y+5;yy++)if(!['stairs'].includes(a.tiles[yy][p.x]))put(a,p.x,yy,'path');
+  a.terraces.push({id:p.id,x,y,w:11,h:9,stairX:p.x,faceY:p.y+2,apron:anchor(p)});
+ }
+ // Clearings can leave one-cell water notches at the coastline. Resolve the
+ // material mask before routing; never draw two opposing banks into one cell.
+ let changed=true;while(changed){changed=false;const fill=[];for(let y=1;y<HEIGHT-1;y++)for(let x=1;x<WIDTH-1;x++)if(a.water[y][x]&&((!a.water[y-1][x]&&!a.water[y+1][x])||(!a.water[y][x-1]&&!a.water[y][x+1])))fill.push([x,y]);for(const [x,y]of fill){a.water[y][x]=false;put(a,x,y,'grass');changed=true;}}
  // Minimum spanning tree provides connectivity; two extra edges create return loops.
  const reached=[w.landmarks[0]],remaining=w.landmarks.slice(1),edges=[];
  while(remaining.length){let best;for(const from of reached)for(const to of remaining){const cost=distance(from,to);if(!best||cost<best.cost)best={from,to,cost};}edges.push(best);reached.push(best.to);remaining.splice(remaining.indexOf(best.to),1);}
  const extras=shuffled(w.landmarks.flatMap((p,i)=>w.landmarks.slice(i+1).map(q=>({from:p,to:q}))).filter(e=>!edges.some(k=>(k.from===e.from&&k.to===e.to)||(k.to===e.from&&k.from===e.to))),r).slice(0,2);edges.push(...extras);
- for(const {from,to} of edges){let x=from.x,y=from.y,points=[[x,y]];const horizontal=r()<.5,mid=Math.round((horizontal?from.x+to.x:from.y+to.y)/2)+jitter(3);
-  const bends=horizontal?[[mid,from.y],[mid,to.y],[to.x,to.y]]:[[from.x,mid],[to.x,mid],[to.x,to.y]];
-  for(const [tx,ty]of bends)while(x!==tx||y!==ty){if(x!==tx)x+=Math.sign(tx-x);else y+=Math.sign(ty-y);points.push([x,y]);}
-  for(const [xx,yy] of points){put(a,xx,yy,a.tiles[yy][xx]==='water'?'bridge':'path');for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)reserved.add(key(xx+dx,yy+dy));}
-  w.routes.push({from:from.id,to:to.id,points});
+ // Route planning charges water crossings heavily and permits only straight,
+ // east-west bridges across the river. This prevents roads running along water.
+ function route(start,end){
+  const occupied=new Set(a.objects.filter(o=>o.type==='tree').flatMap(o=>Array.from({length:4},(_,i)=>key(o.x+i%2,o.y+(i>>1))))),dist=new Map([[key(start.x,start.y),0]]),prev=new Map(),queue=[{...start,cost:0}];
+  while(queue.length){queue.sort((a,b)=>b.cost-a.cost);const p=queue.pop(),k=key(p.x,p.y);if(p.cost!==dist.get(k))continue;if(p.x===end.x&&p.y===end.y){const points=[[p.x,p.y]];let at=k;while(prev.has(at)){const before=prev.get(at);points.push(before);at=key(...before);}return points.reverse();}
+   for(const [dx,dy]of Object.values(DIRS)){const x=p.x+dx,y=p.y+dy,t=a.tiles[y]?.[x],nk=key(x,y);if(!t||x<2||y<2||x>57||y>45||occupied.has(nk)||t==='cliff'||t==='stairs')continue;
+    if(shrines.some(v=>Math.abs(x-v.x)<=5&&y>=v.y-5&&y<=v.y+3))continue;
+    // Houses are assembled after roads. Reserve their whole northern yard now,
+    // plus known solid plaza props, so a valid road cannot end in a side wall.
+    if(towns.some(v=>(Math.abs(x-v.x)<=6&&y>=v.y-5&&y<v.y)||(x===v.x&&y===v.y)||(x===v.x-1&&y===v.y+2)||(x===v.x+4&&y===v.y+3)||(x===v.x+5&&y===v.y+1)))continue;
+    if(dy&&(a.water[y][x]||a.water[p.y][p.x]))continue;
+    if(a.water[y][x]&&t!=='bridge'&&[a.tiles[y-1]?.[x],a.tiles[y+1]?.[x]].includes('bridge'))continue;
+    const cost=p.cost+(t==='bridge'?.6:a.water[y][x]?12:t==='path'?.8:1)+((x*7+y*11)%13)*.012;
+    if(cost<(dist.get(nk)??Infinity)){dist.set(nk,cost);prev.set(nk,[p.x,p.y]);queue.push({x,y,cost});}
+   }
+  }throw Error('No route between landmarks');
  }
+ for(const {from,to}of edges){const points=route(anchor(from),anchor(to));for(const [xx,yy]of points){put(a,xx,yy,a.water[yy][xx]?'bridge':'path');for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)reserved.add(key(xx+dx,yy+dy));}w.routes.push({from:from.id,to:to.id,points});}
  for(const p of towns){
   // A plaza, two different roofs, a yard and a well form a settlement assembly.
   for(let y=p.y-1;y<=p.y+1;y++)for(let x=p.x-2;x<=p.x+2;x++)put(a,x,y,'paving');
@@ -108,17 +138,35 @@ export function generate(seed='lantern-valley',preset='lantern'){
   // Starting map node is on the bottom edge, so its first neighbor cannot be down.
   object(a,'shrine',p.x-1,p.y-3,{w:3,h:4,theme:d.theme,to:entry.id,doorX:p.x,doorY:p.y});
   for(let y=p.y-3;y<=p.y;y++)for(let x=p.x-1;x<=p.x+1;x++)put(a,x,y,'foundation');
-  put(a,p.x,p.y+1,'path');object(a,'sign',p.x+3,p.y+2,{text:`${p.name}. Two rooms ask for light and balance. A tuning stone waits beyond. Your lantern works on braziers; push stones by walking into them.`});
+  put(a,p.x,p.y+1,'path');object(a,'sign',p.x+3,p.y+2,{text:`${p.name}. Two rooms ask for light and balance. A shrine relic waits beyond. Your lantern works on braziers; push stones by walking into them.`});
  }
- // Rock terraces are coherent short ledges, never a frame around a camera view.
- for(let n=0;n<12;n++){const x=4+pick(50),y=5+pick(36),length=3+pick(5);for(let dx=0;dx<length;dx++){if(!reserved.has(key(x+dx,y))&&['grass','meadow'].includes(a.tiles[y]?.[x+dx]))put(a,x+dx,y,'cliff');}}
+ // Fork signs refer to real destinations and sit on the shoulder of a junction.
+ let signs=0;for(let yy=4;yy<44&&signs<4;yy++)for(let xx=4;xx<56&&signs<4;xx++){
+  if(a.tiles[yy][xx]!=='path'||Object.values(DIRS).filter(([dx,dy])=>['path','bridge','paving'].includes(a.tiles[yy+dy]?.[xx+dx])).length<3)continue;
+  if(a.objects.some(o=>Math.abs(o.x-xx)+Math.abs(o.y-yy)<5))continue;
+  for(const [dx,dy]of [[-1,-1],[1,-1],[-1,1],[1,1]]){const sx=xx+dx,sy=yy+dy;if(!['grass','meadow'].includes(a.tiles[sy]?.[sx]))continue;
+   const near=[...w.landmarks].sort((l,r)=>distance(l,{x:xx,y:yy})-distance(r,{x:xx,y:yy})).slice(0,2),direction=p=>(p.y<yy-3?'north':p.y>yy+3?'south':'')+(p.x<xx-3?'west':p.x>xx+3?'east':'');
+   object(a,'sign',sx,sy,{text:near.map(p=>p.name+' lies '+(direction(p)||'nearby')+'.').join(' ')+' Mark your destination on the atlas.',waypost:true});reserved.add(key(sx,sy));signs++;break;
+  }
+ }
+ // Ground variation belongs to regions and edges, not independent tile noise.
+ // The worn paths remain clear; gardens cluster near homes and woodland margins.
+ const surface=rng(seed+':surface:'+preset),roadShoulder=new Set();
+ for(const route of w.routes)for(const [px,py]of route.points)for(const [dx,dy]of [[0,0],...Object.values(DIRS)])roadShoulder.add(key(px+dx,py+dy));
+ for(let n=0;n<85;n++){const cx=3+Math.floor(surface()*54),cy=3+Math.floor(surface()*42),rx=2+Math.floor(surface()*3),ry=1+Math.floor(surface()*3),kind=n%4===0?'tallgrass':'lush';
+  for(let yy=cy-ry;yy<=cy+ry;yy++)for(let xx=cx-rx;xx<=cx+rx;xx++)if(['grass','meadow'].includes(a.tiles[yy]?.[xx])&&!roadShoulder.has(key(xx,yy))&&((xx-cx)**2/(rx*rx)+(yy-cy)**2/(ry*ry)<1.2))put(a,xx,yy,kind);
+ }
+ for(const p of towns){for(let yy=p.y-4;yy<=p.y-2;yy++)for(let xx=p.x+3;xx<=p.x+5;xx++)if(['grass','meadow','lush'].includes(a.tiles[yy]?.[xx]))put(a,xx,yy,'tallgrass');}
  // Canopies are 2×2 assemblies; their placement is clustered and avoids reserved routes.
- for(let y=3;y<44;y+=2)for(let x=3;x<56;x+=2){const density=config.mood==='forest'?.96:.84;
+ for(let y=3;y<44;y+=2)for(let x=3+(Math.floor(y/2)%2);x<56;x+=2){const density=config.mood==='forest'?.96:.84;
   if(r()>density||Math.sin(x*.21+phase)+Math.cos(y*.18-phase)<-1.05)continue;
   const cells=[[x,y],[x+1,y],[x,y+1],[x+1,y+1]];
-  if(cells.every(([xx,yy])=>!reserved.has(key(xx,yy))&&['grass','meadow'].includes(a.tiles[yy][xx]))){object(a,'tree',x,y,{w:2,h:2,tint:config.mood==='autumn'?'gold':((x+y)%7===0?'teal':'green')});for(const [xx,yy]of cells)reserved.add(key(xx,yy));}
+  if(cells.every(([xx,yy])=>!reserved.has(key(xx,yy))&&['grass','meadow','lush','tallgrass'].includes(a.tiles[yy][xx]))){object(a,'tree',x,y,{w:2,h:2,tint:config.mood==='autumn'?'gold':((x+y)%7===0?'teal':'green')});for(const [xx,yy]of cells)reserved.add(key(xx,yy));}
  }
- for(let n=0;n<95;n++){const x=3+pick(54),y=3+pick(42);if(!reserved.has(key(x,y))&&['grass','meadow'].includes(a.tiles[y][x]))object(a,n%5===0?'moth':'flowers',x,y,{solid:false});}
+ for(const tree of a.objects.filter(o=>o.type==='tree'))for(let yy=tree.y;yy<tree.y+2;yy++)for(let xx=tree.x;xx<tree.x+2;xx++)if(['lush','tallgrass','meadow'].includes(a.tiles[yy]?.[xx]))put(a,xx,yy,'grass');
+ // Clipping a field around buildings and trees can leave misleading lone tufts.
+ const fieldsSeen=new Set();for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){const kind=a.tiles[y][x],k=key(x,y);if(!['lush','tallgrass'].includes(kind)||fieldsSeen.has(k))continue;const cells=[[x,y]];fieldsSeen.add(k);for(let i=0;i<cells.length;i++){const [xx,yy]=cells[i];for(const [dx,dy]of Object.values(DIRS)){const nx=xx+dx,ny=yy+dy,nk=key(nx,ny);if(a.tiles[ny]?.[nx]===kind&&!fieldsSeen.has(nk)){fieldsSeen.add(nk);cells.push([nx,ny]);}}}if(cells.length<(kind==='lush'?4:3))for(const [xx,yy]of cells)put(a,xx,yy,'grass');}
+ for(let n=0;n<65;n++){const x=3+pick(54),y=3+pick(42);if(!reserved.has(key(x,y))&&['grass','meadow','lush','tallgrass'].includes(a.tiles[y][x])){object(a,n%5===0?'moth':'flowers',x,y,{solid:false});reserved.add(key(x,y));}}
  for(const p of towns)object(a,'cat',p.x-3,p.y+3,{solid:false});
  w.start={x:towns[0].x,y:towns[0].y-1};w.home=towns[0];
  return w;

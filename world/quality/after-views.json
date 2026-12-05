@@ -1,0 +1,22 @@
+{
+  "version": "wayfarer-2",
+  "seed": "lantern-valley",
+  "points": {
+    "village": {
+      "x": 10,
+      "y": 14
+    },
+    "forest": {
+      "x": 39,
+      "y": 23
+    },
+    "cliff": {
+      "x": 46,
+      "y": 33
+    },
+    "crossing": {
+      "x": 21,
+      "y": 38
+    }
+  }
+}

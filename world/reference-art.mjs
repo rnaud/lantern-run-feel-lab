@@ -1,13 +1,14 @@
 // Original color pixels, assembled for the generated world's existing footprints.
 // Object IDs are context dependent: never choose randomly from the atlas.
-import {tileAt,solved} from './game.mjs';
-const OUT='ow-00-a1',WATER='ow-00-81',BANK='ow-00-53',HOUSE='in-10-a3';
+import {tileAt,solved} from './game.mjs?v=terrain-2';
+import {bankObject,grassQuarters} from './terrain.mjs?v=terrain-2';
+const OUT='ow-00-a1',WATER='ow-00-81',BANK='ow-00-a1',HOUSE='in-10-a3';
 const rooms={root:'in-01-36',water:'in-03-7a',bell:'in-05-d4'};
 export const REFERENCE_ROLES=['tree','house','shrine','keeper','cat','moth','flowers','well','bell','sign','bed','rug','table','urn','banner','inlay','brazier','stone','socket','lever','chest','seal','return'];
 export async function loadReferenceArt(){
  const root=new URL('./reference/',import.meta.url);
- const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name,root);});
- const [data,tiles,sprites]=await Promise.all([fetch(new URL('atlas.json',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png')]);
+ const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name+'?v=terrain-2',root);});
+ const [data,tiles,sprites]=await Promise.all([fetch(new URL('atlas.json?v=terrain-2',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png')]);
  function index(c,i,x,y,sx=0,sy=0,w=16,h=16){c.drawImage(tiles,i%32*16+sx,Math.floor(i/32)*16+sy,w,h,Math.round(x),Math.round(y),w,h);}
  function block(c,context,id,x,y,time=0,animated=false){const frames=animated&&data.animations[context]?.[id],i=frames?frames[Math.floor(time/160)%frames.length]:data.contexts[context].objects[id];index(c,i,x,y);}
  function actor(c,id,x,y,trim){const s=data.sprites[id],h=trim??s.h;c.drawImage(sprites,id%16*32,Math.floor(id/16)*32,s.w,h,Math.round(x+(16-s.w)/2),Math.round(y+16-h),s.w,h);}
@@ -28,14 +29,15 @@ export async function loadReferenceArt(){
   }
   if(t==='water'){
    if(!out){draw(0x1b,rooms.water);return;}
-   const land=(dx,dy)=>{const v=at(dx,dy);return v&&v!=='water'&&v!=='bridge';},u=land(0,-1),d=land(0,1),l=land(-1,0),r=land(1,0);
-   const id=u?(l?0x3d:r?0x3c:0x2f):d?(l?0x32:r?0x31:0x2c):l?0x38:r?0x37:null;
+   const id=bankObject(a,x,y);
    if(id!==null)draw(id,BANK);else block(c,WATER,0x0e,xx,yy,time,true);return;
   }
-  if(t==='bridge'){draw(out?0xd8:0x0f,out?WATER:ctx);return;}
-  if(t==='cliff'){draw(at(-1,0)!=='cliff'?0x2e:at(1,0)!=='cliff'?0x4e:0x2f,BANK);return;}
+  if(t==='bridge'){draw(out?0x7a:0x0f,out?'ow-00-04':ctx);return;}
+  if(t==='stairs'){draw(0xe0,BANK);return;}
+  if(t==='cliff'){draw(a.cliffParts[x+','+y],BANK);return;}
   if(!out){draw(0x0d);return;}
-  draw({path:0x03,paving:0x0c,meadow:0x04,grass:0x04,foundation:0x04}[t]??0x04);
+  if(t==='lush'){for(const part of grassQuarters(a,x,y)){const qx=part.q%2*8,qy=Math.floor(part.q/2)*8;index(c,data.contexts[OUT].objects[part.id],xx+qx,yy+qy,qx,qy,8,8);}return;}
+  draw({path:0x0b,paving:0x0c,tallgrass:0x0a,meadow:0x04,grass:0x04,foundation:0x04}[t]??0x04);
  }
  function object(c,o,a,s,time=0,reduced=false){
   const x=o.x*16,y=o.y*16,ctx=a.id==='world'?OUT:context(a),draw=(id,k=ctx)=>block(c,k,id,x,y),animate=reduced?0:time;
@@ -46,9 +48,9 @@ export async function loadReferenceArt(){
    case 'keeper':actor(c,[143,144,146][(o.village||0)%3],x,y);break;
    case 'cat':actor(c,21,x,y,16);break;
    case 'moth':actor(c,22,x,y);break;
-   case 'flowers':block(c,'ow-00-91',0x44,x,y,animate,true);break;
+   case 'flowers':block(c,OUT,0x44,x,y);break;
    case 'well':draw(0x61,OUT);break;
-   case 'bell':actor(c,data.instruments[2],x,y);break;
+   case 'bell':draw(0xa7,rooms.root);actor(c,data.instruments[2],x,y-6);break;
    case 'sign':draw(a.id==='world'?0xd4:0xc0);break;
    case 'bed':assembly(c,HOUSE,[[0xc5],[0xc6]],x,y);break;
    case 'rug':assembly(c,HOUSE,Array.from({length:o.h},()=>Array(o.w).fill(0x0f)),x,y);break;
