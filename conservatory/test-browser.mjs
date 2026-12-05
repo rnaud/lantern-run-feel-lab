@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';import {mkdirSync,writeFileSync} from 'node:fs';
 import {makeWorld,fresh} from './world.mjs';import {tour} from './route-tools.mjs';
-const base=process.env.CONSERVATORY_URL||'http://127.0.0.1:8765/conservatory/',endpoint=process.env.CDP_URL||'http://127.0.0.1:9337';
+const base=process.env.CONSERVATORY_URL||'http://127.0.0.1:8765/conservatory/classic.html',endpoint=process.env.CDP_URL||'http://127.0.0.1:9337';
 const target=(await(await fetch(endpoint+'/json')).json()).find(t=>t.type==='page');const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let id=0;const pending=new Map(),errors=[];
 ws.addEventListener('message',({data})=>{const m=JSON.parse(data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);});
 const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});

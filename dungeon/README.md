@@ -1,6 +1,8 @@
+> These notes describe the archived procedural-art experiments. [Play the new worlds](../README.md); [open this earlier demo](classic.html).
+
 # Rainbell — a pocket dungeon
 
-**[Play Rainbell](https://rnaud.github.io/lantern-run-feel-lab/dungeon/)**
+**[Play Rainbell](https://rnaud.github.io/lantern-run-feel-lab/dungeon/classic.html)**
 
 An original nine-screen dungeon with a Game Boy Color–inspired presentation. Find the ember lantern, kindle the Fern and Tide hearths, retrieve the brass key and ring the rain bell. Three optional moon moths reward exploration. Either hearth can come first; the key can be collected before the lantern.
 

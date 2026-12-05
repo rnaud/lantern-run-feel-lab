@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rooms with a reason · The Room Workshop</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../shared/controls.css"></head>
+<body><main>
+<header><a href="../lab/">◈ LITTLE EXPERIMENTS</a><a href="../dungeon/">Play Rainbell: a connected pixel dungeon ↗</a></header>
+<section class="intro"><div><p class="eyebrow">THE ROOM WORKSHOP</p><h1>Rooms with<br><em>a reason.</em></h1></div><p class="lede">A threshold. A small question.<br> A world that notices your answer.<br><span>Four original room grammars to play, inspect, and reshape.</span></p></section>
+<nav class="roles" aria-label="Room purpose">
+<button data-role="relay" aria-pressed="true"><small>01 / RELATIONSHIP</small><strong>The listening room</strong><span>Something answers.</span></button>
+<button data-role="push" aria-pressed="false"><small>02 / SPATIAL PUZZLE</small><strong>A stone out of place</strong><span>Make a little room.</span></button>
+<button data-role="crossing" aria-pressed="false"><small>03 / REACTIVE HAZARD</small><strong>The watchful causeway</strong><span>Notice. Then cross.</span></button>
+<button data-role="sanctuary" aria-pressed="false"><small>04 / BREATHING ROOM</small><strong>A moment of quiet</strong><span>Not every room is a test.</span></button>
+</nav>
+<section class="workbench">
+<div class="play"><div class="toolbar"><span id="room-name">The listening room</span><button id="inspect" aria-pressed="false">Design lens off</button></div>
+<div class="canvas-wrap"><canvas id="room" width="832" height="704" tabindex="0" aria-label="Top-down room game. Arrow keys or WASD move. Space waits one beat. Z undoes a move. Collect amber and leave through the striped arch."></canvas></div>
+<div class="status"><span id="status" role="status">Collect the amber. Leave through the striped arch.</span><span id="counter">0 beats</span></div>
+<div class="controls"><div class="dpad" aria-label="Movement"><button data-action="up" aria-label="Move up">↑</button><button data-action="left" aria-label="Move left">←</button><button data-action="down" aria-label="Move down">↓</button><button data-action="right" aria-label="Move right">→</button></div><div><button id="wait">Wait a beat</button><button id="undo">Undo</button><button id="reset">Reset room</button></div></div>
+<p class="keys">Arrows / WASD move · Push by walking · Space waits · Z undoes<br>Each step is one beat. The eyes only act when you do.</p></div>
+<aside><p class="eyebrow">YOUR LITTLE EXPEDITION</p><h2 id="side-title">What belongs here?</h2><p id="invitation">Take a moment at the doorway. What catches your eye? What do you think will change?</p>
+<div class="legend"><span><i class="you"></i>You</span><span><i class="amber"></i>Amber</span><span><i class="arch"></i>Exit arch</span></div>
+<div id="design" hidden><div class="note"><small>THE ROOM’S JOB</small><p id="purpose"></p></div><div class="note"><small>ACTION → CONSEQUENCE</small><p id="rule"></p></div><div class="note"><small>WHAT THE WORLD REMEMBERS</small><p id="change"></p></div><p class="lens-key">Dotted area: arrival space.<br>Fine line: cause → consequence.<br>Ring: the main interaction.</p></div>
+<div id="complete" hidden><h3>A little change, left behind.</h3><p>Come back through the doorway. The amber and the latched arch remember what you did.</p><button id="revisit" class="primary">Make a return visit ↗</button></div>
+<div class="seedbox"><label for="seed">ROOM SEED</label><div><input id="seed" value="moss-01" maxlength="64" spellcheck="false"><button id="generate">Grow</button></div><button id="shuffle" class="text">Try another seed ↗</button></div>
+<div class="tools"><button id="route">Show a safe route</button><button id="export">Export blueprint ↓</button></div><p id="validation" class="validation"></p>
+</aside></section>
+<section class="notes"><div><p class="eyebrow">LOOK BEFORE THE LENS</p><h2>Could you read the room?</h2><p id="question"></p><p>Try a second seed. Judge the first glance, the action, and the return visit separately. A room can be solvable and still be confusing.</p></div><div><p class="eyebrow">HOW THESE ROOMS GROW</p><p>A purpose comes first. Geometry reserves arrival space and places the main relationship. Variation changes orientation, alcoves, and bridge position. Decorations stay in edge niches.</p><p>This is a small authored grammar, not an endless dungeon generator. The search checks a safe route through positions, stone pushes, gate state, amber, and trap timing. It does not measure fun. Undo and Reset recover bad pushes.</p><a href="RESEARCH.md">Read the source study and limitations →</a></div></section>
+<footer>ORIGINAL ROOMS, ART & CODE<span>No game ROM or Nintendo assets used.</span></footer>
+</main><script type="module" src="app.mjs"></script></body></html>

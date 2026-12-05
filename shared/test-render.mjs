@@ -5,7 +5,7 @@ const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.addE
 ws.addEventListener('message',({data})=>{const m=JSON.parse(data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}});
 const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
 async function ev(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
-await call('Page.navigate',{url:'http://127.0.0.1:8765/lab/'});for(let n=0;n<100;n++){if(await ev('!!window.feelLabTest'))break;await new Promise(r=>setTimeout(r,50));}
+await call('Page.navigate',{url:'http://127.0.0.1:8765/lab/classic.html'});for(let n=0;n<100;n++){if(await ev('!!window.feelLabTest'))break;await new Promise(r=>setTimeout(r,50));}
 const result=await ev(`(async()=>{
  const {actor,PALETTES}=await import('/shared/art.mjs'),{sprite}=await import('/dungeon/tiles.mjs'),{create,step}=await import('/lab/core.mjs'),{render}=await import('/lab/draw.mjs');
  const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};

@@ -12,10 +12,10 @@ const dispatch=(selector,type)=>ev(`document.querySelector(${JSON.stringify(sele
 const checks=[];
 await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await call('Emulation.setTouchEmulationEnabled',{enabled:true});
 for(const config of [
- {path:'',api:'lanternTest',right:'[data-key=right]',left:'[data-key=left]',position:'lanternTest.snapshot().x',start:true},
- {path:'lab/?study=level',api:'feelLabTest',right:'[data-input=right]',left:'[data-input=left]',position:'feelLabTest.snapshot().x',start:true},
- {path:'rooms/',api:'roomWorkshop',right:'[data-action=right]',left:'[data-action=left]',position:'roomWorkshop.snapshot().state.player.x'},
- {path:'dungeon/?seed=touch-guard-test',api:'rainbell',right:'[data-action=right]',left:'[data-action=left]',position:'rainbell.snapshot().state.x',start:true},
+ {path:'classic.html',api:'lanternTest',right:'[data-key=right]',left:'[data-key=left]',position:'lanternTest.snapshot().x',start:true},
+ {path:'lab/classic.html?study=level',api:'feelLabTest',right:'[data-input=right]',left:'[data-input=left]',position:'feelLabTest.snapshot().x',start:true},
+ {path:'rooms/classic.html',api:'roomWorkshop',right:'[data-action=right]',left:'[data-action=left]',position:'roomWorkshop.snapshot().state.player.x'},
+ {path:'dungeon/classic.html?seed=touch-guard-test',api:'rainbell',right:'[data-action=right]',left:'[data-action=left]',position:'rainbell.snapshot().state.x',start:true},
  {path:'dungeon/materials.html',right:'#generate',static:true}
 ]){
  await call('Page.navigate',{url:base+config.path});let ready=false;

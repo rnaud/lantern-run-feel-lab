@@ -1,3 +1,5 @@
+> These notes describe the archived procedural-art experiments. [Play the new worlds](../README.md); the old entry pages are now named `classic.html`.
+
 # Shared Rainbell art
 
 ## Touch controls

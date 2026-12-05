@@ -10,7 +10,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function ready(){for(let i=0;i<100;i++){if(await evaluate('!!window.lanternTest'))return;await wait(50);}throw Error('App failed to start');}
 async function key(code,key,type){await call('Input.dispatchKeyEvent',{type,code,key});}
 await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
-await call('Page.navigate',{url:'http://127.0.0.1:8765/'});await ready();await evaluate("localStorage.removeItem('lantern-feel-ab-color-v1')");await call('Page.reload');await wait(250);await ready();
+await call('Page.navigate',{url:'http://127.0.0.1:8765/classic.html'});await ready();await evaluate("localStorage.removeItem('lantern-feel-ab-color-v1')");await call('Page.reload');await wait(250);await ready();
 assert(await evaluate("document.querySelector('#overlay').hidden===false"));
 assert(await evaluate("document.querySelector('#reveal-result').hidden"));
 mkdirSync(new URL('./screenshots/',import.meta.url),{recursive:true});

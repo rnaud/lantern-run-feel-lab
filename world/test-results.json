@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "worlds": 250,
+  "distinctGeometries": 250,
+  "distinctDungeonPaths": 10,
+  "checks": [
+    "250 generated worlds: deterministic terrain, settlement placement and dungeon layouts; all nine building entrances reachable from spawn",
+    "Every dungeon connection reciprocal with clear destination aprons; no per-screen outdoor wall frame",
+    "250 complete state-aware tours through houses, both required puzzle types, optional bridges/chests, all three rewards, return shortcuts and home bell",
+    "250 distinct world geometries and varied dungeon map paths",
+    "Locked exit negative checks, trapped-stone reset followed by a real solution, reward deduplication and completed save round-trip",
+    "Malformed and incompatible saves rejected"
+  ],
+  "presets": [
+    {
+      "preset": "lantern",
+      "seed": "lantern-valley",
+      "actions": 422,
+      "landmarks": [
+        {
+          "name": "Brindle",
+          "x": 11,
+          "y": 13
+        },
+        {
+          "name": "Willow Quay",
+          "x": 28,
+          "y": 36
+        },
+        {
+          "name": "Fernhollow",
+          "x": 43,
+          "y": 12
+        },
+        {
+          "name": "Ember Shrine",
+          "x": 46,
+          "y": 32
+        },
+        {
+          "name": "Violet Vault",
+          "x": 31,
+          "y": 9
+        },
+        {
+          "name": "Tide Archive",
+          "x": 11,
+          "y": 36
+        }
+      ],
+      "visitedInteriors": 16
+    },
+    {
+      "preset": "lab",
+      "seed": "far-fields",
+      "actions": 382,
+      "landmarks": [
+        {
+          "name": "Alderwick",
+          "x": 28,
+          "y": 36
+        },
+        {
+          "name": "Fernhollow",
+          "x": 46,
+          "y": 13
+        },
+        {
+          "name": "Willow Quay",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "name": "Violet Vault",
+          "x": 13,
+          "y": 36
+        },
+        {
+          "name": "Tide Archive",
+          "x": 44,
+          "y": 35
+        },
+        {
+          "name": "Ember Shrine",
+          "x": 31,
+          "y": 9
+        }
+      ],
+      "visitedInteriors": 16
+    },
+    {
+      "preset": "rooms",
+      "seed": "hearthwood",
+      "actions": 430,
+      "landmarks": [
+        {
+          "name": "Fernhollow",
+          "x": 12,
+          "y": 12
+        },
+        {
+          "name": "Alderwick",
+          "x": 45,
+          "y": 11
+        },
+        {
+          "name": "Honeymead",
+          "x": 29,
+          "y": 38
+        },
+        {
+          "name": "Tide Archive",
+          "x": 45,
+          "y": 35
+        },
+        {
+          "name": "Ember Shrine",
+          "x": 11,
+          "y": 34
+        },
+        {
+          "name": "Violet Vault",
+          "x": 31,
+          "y": 8
+        }
+      ],
+      "visitedInteriors": 16
+    },
+    {
+      "preset": "dungeon",
+      "seed": "rainbell-isles",
+      "actions": 420,
+      "landmarks": [
+        {
+          "name": "Alderwick",
+          "x": 43,
+          "y": 12
+        },
+        {
+          "name": "Willow Quay",
+          "x": 13,
+          "y": 14
+        },
+        {
+          "name": "Honeymead",
+          "x": 27,
+          "y": 36
+        },
+        {
+          "name": "Violet Vault",
+          "x": 10,
+          "y": 36
+        },
+        {
+          "name": "Ember Shrine",
+          "x": 44,
+          "y": 36
+        },
+        {
+          "name": "Tide Archive",
+          "x": 30,
+          "y": 7
+        }
+      ],
+      "visitedInteriors": 16
+    },
+    {
+      "preset": "conservatory",
+      "seed": "fivefold-wilds",
+      "actions": 420,
+      "landmarks": [
+        {
+          "name": "Mossmere",
+          "x": 47,
+          "y": 12
+        },
+        {
+          "name": "Alderwick",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "name": "Fernhollow",
+          "x": 27,
+          "y": 35
+        },
+        {
+          "name": "Violet Vault",
+          "x": 12,
+          "y": 34
+        },
+        {
+          "name": "Ember Shrine",
+          "x": 28,
+          "y": 6
+        },
+        {
+          "name": "Tide Archive",
+          "x": 48,
+          "y": 36
+        }
+      ],
+      "visitedInteriors": 16
+    }
+  ],
+  "limitations": [
+    "Finite sampled seeds, not a proof for all seeds",
+    "Automated completion establishes a route, not newcomer readability or fun",
+    "Three shrines share two required puzzle families; this is a small adventure grammar, not unlimited authored-level variety"
+  ]
+}

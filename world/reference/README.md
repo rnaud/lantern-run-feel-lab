@@ -1,0 +1,17 @@
+# Original Zelda reference graphics
+
+These are original color pixels from the user-supplied English v1.2 **The Legend of Zelda: Link’s Awakening DX** reference, used at the user's request to separate art quality from generated-world design. Original graphics belong to Nintendo. They are not original procedural artwork, and the source disassembly's availability does not change that attribution. No ROM, save state or emulator is shipped here.
+
+Source analysis: [zladx/LADX-Disassembly](https://github.com/zladx/LADX-Disassembly/tree/2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03), commit `2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03`. The local rebuilt ROM was verified byte-for-byte against the supplied file, SHA-256 `5dee5816ed9b46cfc4a2d94f275e555dd3c5080eca00ded975a41a881a6d4c06`.
+
+## Files and coverage
+
+- `tiles.png`: 5,461 unique 16×16 color tile candidates, stored in 32 columns. Reconstructed from 100 runtime room contexts, original object tables, active VRAM banks, flips and CGB palettes.
+- `sprites.png`: 164 sprite records in 32×32 atlas slots. Metadata gives actual native dimensions. Includes runtime actors, walking hero frames and three original dungeon instruments.
+- `atlas.json`: room contexts, 256 object lookups per context, observed cells, palettes, entity records, hero directions, animation frames and source hashes.
+
+The capture checks cover 8,000 actual screen cells. 7,083 object-table reconstructions exactly matched the native background; 917 contextual substitutions were taken directly from that screen's native background. Thus observed cells preserve the original runtime appearance. The unobserved object candidates in a room can contain unloaded graphics or inappropriate context palettes; **5,461 candidates does not mean 5,461 validated game assets, or every texture in the game**. The renderer uses a curated mapping rather than sampling arbitrary candidates.
+
+Original 15-bit colors are expanded directly to RGB, with no display-emulation color filter. Pixel dimensions are preserved; there is no generative redraw or smoothing. The renderer uses whole native assemblies where footprints match, and documents the one-cell door crop and smaller shrine facade in the world README. Actor frames have original transparency; the pet crop removes unused vertical space.
+
+The extraction is reproducible in the parent game-skills workspace with `scripts/export_ladx_reference_skin.py`, the supplied byte-verified ROM, the 100-screen capture ledger and PyBoy/Pillow. Captures use documented debug room loads from an emulated gameplay state; they are not presented as normal-play visits to every room. The exporter and source-study notes remain in that workspace; this public demo contains only the resulting atlases and metadata.

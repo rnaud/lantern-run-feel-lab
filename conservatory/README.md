@@ -1,6 +1,8 @@
+> These notes describe the archived procedural-art experiments. [Play the new worlds](../README.md); [open this earlier demo](classic.html).
+
 # The Fivefold Conservatory
 
-[Explore the public showcase](https://rnaud.github.io/lantern-run-feel-lab/conservatory/).
+[Explore the public showcase](https://rnaud.github.io/lantern-run-feel-lab/conservatory/classic.html).
 
 Fifteen connected rooms exhibit the entire **current original Rainbell material and sprite set**. Five palette districts run north–south, with lateral connections making a network of loops. Each northern/middle room has a focal composition: garden arcade, pillar court, root passage, lily crossing, harbor, archive, or quiet watchers. The southern collection rooms intentionally repeat a common material arrangement so their palettes can be compared directly. The foundry adds a stone/socket treasury.
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {itinerary} from './route-tools.mjs';
-const endpoint=process.env.CDP_URL||'http://127.0.0.1:9337',base=process.env.DUNGEON_URL||'http://127.0.0.1:8765/dungeon/';
+const endpoint=process.env.CDP_URL||'http://127.0.0.1:9337',base=process.env.DUNGEON_URL||'http://127.0.0.1:8765/dungeon/classic.html';
 const target=(await(await fetch(endpoint+'/json')).json()).find(t=>t.type==='page');
 const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
 let id=0;const pending=new Map(),errors=[];ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);});
