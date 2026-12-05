@@ -3,14 +3,12 @@
   "checks": [
     "Original art is default; art switch changes pixels only, preserves exact world and state, restores identical reference image, and updates share URL; optional audio toggles without exceptions",
     "Start by keyboard; pause and atlas stop input; map landmark selection sets a waypoint",
-    "Completed the actual adventure with 460 keyboard inputs: enter/leave a house, all 15 shrine rooms, lamps, stone pushes, bridges/chests, 3 stones, shortcuts and final home bell",
+    "Completed the actual adventure with 518 keyboard inputs: enter/leave a house, all main and side shrine rooms, lamps, stone pushes, bridges/chests, 3 stones, shortcuts and final home bell",
     "Reload restores completed progression, opened chests, puzzle states and location",
     "390px and 320px layouts fit at integer pixel scale; actual held touch moves; contextmenu cancels and releases movement; controls cannot select text, seed remains editable",
     "Reduced-motion idle image stays still",
-    "Seed form changes the actual world and share URL; starts a new journey while preserving the previous seed\u2019s save",
-    "All five existing demo entry points load their own generated world; each supports real keyboard house entry and interaction; no runtime exceptions",
-    "Final release graph uses one terrain-2b cache key for world modules and reference assets; movement and art switching verified after packaging",
-    "Final shrine sign moved off the cliff face onto upper ground; reached and read using 45 actual keyboard inputs"
+    "Seed form changes the actual world and share URL; starts a new journey while preserving the previous seed’s save",
+    "All five existing demo entry points load their own generated world; each supports real keyboard house entry and interaction; no runtime exceptions"
   ],
   "limitations": [
     "Headless Chrome with mobile emulation; native iOS Safari not exercised",

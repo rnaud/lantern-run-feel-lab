@@ -1,44 +1,51 @@
-# Generated worlds and an art comparison
+# Seeded worlds and an art comparison
 
-Each seed creates one continuous 60×48-tile island, three villages with two enterable houses each, and three five-room shrines. The same shared engine powers all five main demo pages. A world atlas marks buildings and player position; shrine maps show the actual connected room graph.
+Each seed generates an 80×64 world with two to four villages, two enterable houses per village, and three shrines containing five to seven rooms each. All five main demo pages share the engine; the same seed means the same geography. A seed changes the geographic family and its continuous parameters, landmark relationships, routes, vegetation and dungeon arrangement. The world atlas and shrine chart show the actual generated spaces.
 
-The design starts with destinations and connected roads, reserves their approaches, then places terrain and building assemblies. Trees occupy staggered coherent patches. Grass uses connected light-ground, lush and tall-grass fields; the reference renderer retains the original CGB grass overlay IDs. Every cliff face belongs to a grove-backed terrace with stairs. Roads reserve future house yards and village props, target stair aprons, prefer land, and cross water in short straight spans with two banks. Shoreline selection includes diagonal joins; one-cell water notches are resolved before routing. Outdoor camera boundaries do not add walls. Indoor rooms have explicit roles: safe threshold, light puzzle, push puzzle, optional bridge/chest gallery, reward and return shortcut. Puzzle state survives leaving, returning and reloading. A reset recovers a badly pushed stone.
+[Compare seeds](seeds/) · [Research, generation rules and limits](generation.md)
 
 ## Main files
 
 | File | Contents |
 | --- | --- |
-| `terrain.mjs` | Shared material-neighborhood rules, shoreline joins and original grass-overlay quarter selection. |
-| `generate.mjs` | Seeded terrain, connected roads and shared crossings, settlement assemblies, room layouts, object footprints, reciprocal exits and five presets. |
-| `game.mjs` | Pure state transitions, collision, pushing, gates, rewards, dialogue, return shortcuts, objectives and save validation. |
-| `art.mjs` | Procedural tile/object drawing plus shared camera, depth order, cached terrain, effects, HUD and atlas. Accepts either art renderer without changing simulation. |
-| `reference-art.mjs` | Curated original Zelda tile/sprite mappings, matching color contexts, native-size assemblies, directional hero frames and animated water/flowers. |
-| `reference/` | Color tile atlas, actor atlas and context/provenance metadata. See its README for the distinction between extracted candidates and used assets. |
-| `app.mjs` | Keyboard/touch input, 135ms grid steps with interpolation, bounded queued turns, art switch, map, seed URLs, local saves, pause, optional sound and read-only diagnostics. |
-| `style.css` | Responsive page, integer-scaled game canvas, atlas, controls and selection guards. |
-| `route-tools.mjs` | Test-only pathfinding, state-aware push solver and complete adventure route. Never loaded by the player app. |
-| `test-quality.mjs` | Multi-seed terrace ownership, stair access, bridge geometry, river continuity, grass variation and fork-sign reachability. |
-| `quality/`, `capture-quality.mjs` | Original/before/after visual review, native scene views, coordinates and source provenance. |
-| `test.mjs` | 250 seeded worlds, connectivity, full progression, recovery and negative cases. Results in `test-results.json`. |
-| `test-reference.mjs` | Reference coverage and visible open/closed/lit state checks in all three dungeon palettes. Results in `reference-results.json`. |
-| `browser-tools.mjs`, `test-browser.mjs` | Actual browser keyboard/touch checks, art-toggle invariance, reload, all entry points, responsive layouts and screenshots. Results in `browser-results.json`. |
+| `seed.mjs` | Stable hashing and deterministic named random streams. |
+| `plan.mjs` | Four geography families, coast/channel/lake parameters, water-distance field, dry-footprint candidate search and relative landmark placement. |
+| `routes.mjs` | Heap-based weighted pathfinding, spanning connections, alternative roads and atomic straight bridges between two banks. |
+| `generate.mjs` | Settlement/terrace assemblies, reserved approaches, terrain dressing, puzzle arrangements, main/optional dungeon branches and reciprocal exits. |
+| `terrain.mjs` | Shore joins and original grass-overlay quarter selection. |
+| `game.mjs` | Pure state transitions, collision, pushing, gates, rewards, dialogue, return shortcuts and save validation. |
+| `art.mjs` | Procedural drawing plus shared camera, depth order, cached terrain, effects, HUD and atlas. |
+| `reference-art.mjs`, `reference/` | Curated original color graphics, palette contexts, native assemblies and asset provenance. Vertical bridges rotate the existing span tile. |
+| `app.mjs`, `style.css` | Keyboard/touch input, queued turns, art switch, map, seed URLs, versioned saves, pause, audio, responsive layout and selection guards. |
+| `metrics.mjs` | Structural descriptors; not a quality or fun score. |
+| `seeds/` | Live comparison of eight seeds, custom seed generation, map and play-size previews. |
+| `route-tools.mjs` | Test-only pathfinding, state-aware stone solver and complete adventure route, including optional branches. |
+| `test.mjs` | 250 deterministic worlds, entry reachability, complete progression, recovery and negative cases. |
+| `test-quality.mjs` | 250-world road clearance, terrace ownership, bridge geometry, ground variation and sign-access checks. |
+| `test-diversity.mjs` | 1,000-seed structural range, relative placement, cross-page consistency and bridge reward dependency. |
+| `test-reference.mjs` | Reference graphics coverage and visible open/closed/lit states. |
+| `browser-tools.mjs`, `test-browser.mjs` | Real keyboard/touch browser checks, renderer invariance, reload, all entry points and screenshots. |
+| `test-gallery.mjs` | Live seed-gallery maps, custom generation, play links and responsive layout. |
+| `quality/`, `capture-quality.mjs` | Frozen terrain-revision-2 comparison. Capture only against its historical generator versions. |
 
-## Art comparison
+## Run and verify
 
-Original Zelda art is the default. The procedural renderer remains available above the game. A switch replaces only the renderer and its terrain cache. It leaves the world object, state, camera rules, input and save data alone. URL `art=reference` or `art=procedural` selects presentation; `seed` fixes layout.
+No dependencies or build step. Serve this directory with `python3 -m http.server 8765 --bind 127.0.0.1`.
 
-The reference art includes original palettes and multi-tile trees, roofs, house furniture, dungeon walls, props and actors. Some semantic roles use the closest source asset: the pet is a fox, bridge controls use switches, and shrine relics use instrument sprites. Our doors crop the inner halves of the original two-cell door macros to fit the existing one-cell collision. The 3×4 shrine facade is newly assembled from original facade tiles. These adaptations are documented so art and layout can be judged separately without claiming a pixel-identical recreation of the original game's assembly rules.
+From the repository root:
 
-## Validation and limits
+```sh
+node world/test.mjs
+node world/test-quality.mjs
+node world/test-diversity.mjs
+```
 
-Run `node world/test.mjs` from the repository root. For UI checks, run the local server and isolated Chrome with remote debugging on port 9337, then `node world/test-browser.mjs` and `node world/test-reference.mjs`. The browser test clears only this demo's world saves in that test profile. Do not use a browser profile containing journeys you want to keep.
+For browser checks, launch isolated Chrome with remote debugging, then run `test-browser.mjs`, `test-reference.mjs` and `test-gallery.mjs` sequentially. `CDP_URL` selects the browser endpoint (default port 9337); `WORLD_URL` selects the game (default port 8765). The browser test clears world saves in that test profile; use a dedicated profile. Desktop and mobile emulation are covered; native iOS Safari is not.
 
-The 250-seed sample has 250 distinct overworld geometries and all 10 possible five-node shrine path shapes in the current grammar. It proves routes through all shrine puzzles and the final bell in that sample. The browser test completes the default seed’s full journey and enters a house in each of the other four worlds. Desktop and mobile-emulated views are inspected; native iOS Safari is not covered.
+## Art, saves and limits
 
-This is a small exploration prototype, not an unlimited dungeon generator. Shrine puzzles share a few templates. Long roads and repeated settlements remain visible layout hypotheses for human playtesting; terrain revision 2 makes their ground and elevation relationships more coherent. The art comparison does not establish which renderer players prefer, nor does automated completion establish fun. Local saves use `wayfarer:wayfarer-2:<preset>:<seed>`; archived A/B study ratings stay separate.
+Original Zelda graphics are the default; procedural art is an alternate renderer. Switching art leaves the generated world, camera rules, collision and progression intact. Some roles use adapted source assemblies: instrument sprites represent relics, switches control bridges, and one-cell portals crop the original two-cell doorway. See [asset provenance](reference/README.md). No ROM is included.
 
-Terrain revision 2 changes geometry and starts a separate journey for each seed. Old revision-1 saves remain in local storage and are not loaded into incompatible terrain. The original art/procedural art switch still preserves state within the same revision. The source art is shared, but the original world remains the stronger reference for distinctive places; see the [visual quality review](quality/).
+Saves use `wayfarer:wayfarer-3:<preset>:<seed>`. Older version keys and archived A/B study ratings remain untouched. Runtime imports and asset requests use `gen-3`; bump all together on a runtime release.
 
-Runtime imports and atlas requests carry the same `terrain-2b` release key. Bump that key together when publishing runtime changes so cached modules cannot mix old geometry with a new renderer.
-
-`capture-quality.mjs --before` requires a server running the earlier `8bee21c` commit (set `QUALITY_URL`); it rejects the wrong generator version. The committed before captures are frozen evidence. Run without `--before` against the current local server for revised views.
+The generator has a finite mission and building vocabulary. Three relics, two required puzzle families, optional bridge rewards and optional side caches support a small exploration prototype. Successful completion proves a route through the sampled worlds, not newcomer readability or fun. The [research and limitations](generation.md) identify the next design work.

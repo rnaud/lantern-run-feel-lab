@@ -20,12 +20,14 @@ export function tour(world,start,{houses=true,optional=true}={}){
  if(houses){const house=world.areas.world.objects.find(o=>o.type==='house');use({x:house.doorX,y:house.doorY});use(world.areas[s.area].objects.find(o=>o.type==='keeper'));if(optional)use(world.areas[s.area].objects.find(o=>o.type==='chest'));milestones.push({at:actions.length,label:'house',area:s.area});leave(world.areas[s.area].links[0]);}
  const shrines=world.landmarks.filter(p=>p.kind==='shrine').sort((a,b)=>(Math.abs(a.x-s.x)+Math.abs(a.y-s.y))-(Math.abs(b.x-s.x)+Math.abs(b.y-s.y)));
  for(const p of shrines){const d=world.dungeons[p.index],building=world.areas.world.objects.find(o=>o.to===d.areas[0].id);use({x:building.doorX,y:building.doorY});
-  for(let i=0;i<d.areas.length;i++){
+  for(let i=0;i<d.spine.length;i++){
    const a=world.areas[s.area];if(a.role==='lamps')for(const o of a.objects.filter(o=>o.type==='brazier'))use(o);
    if(a.role==='stone')run(solveStone(world,s));
    if(a.role==='crossing'&&optional){use(a.objects.find(o=>o.type==='lever'));use(a.objects.find(o=>o.type==='chest'));}
    if(a.role==='reward'){use(a.objects.find(o=>o.type==='seal'));milestones.push({at:actions.length,label:'seal',area:s.area});use(a.objects.find(o=>o.type==='return'));}
-   else{milestones.push({at:actions.length,label:a.role,area:s.area});leave(a.links.find(l=>l.to===d.areas[i+1].id));}
+   else{
+    if(optional)for(const link of a.links.filter(l=>world.areas[l.to]?.role==='alcove')){leave(link);use(world.areas[s.area].objects.find(o=>o.type==='chest'));milestones.push({at:actions.length,label:'alcove',area:s.area});leave(world.areas[s.area].links.find(l=>l.to===a.id));}
+    milestones.push({at:actions.length,label:a.role,area:s.area});leave(a.links.find(l=>l.to===d.spine[i+1]));}
   }
  }
  use(world.areas.world.objects.find(o=>o.type==='bell'&&o.home));milestones.push({at:actions.length,label:'win',area:s.area});return {actions,milestones,state:s};

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "100 source contexts reconstruct all 8,000 observed cells exactly; short grass and all 11 overlay variants remain distinct",
+    "Every generated object role has a reference rendering",
+    "Lit/unlit braziers and open/closed chests produce distinct images in every generated interior",
+    "Closed/open shutter changes visible pixels in all three dungeon palettes"
+  ],
+  "limitations": [
+    "Pixel difference confirms visible state change, not human recognition",
+    "Curated mappings require visual review; unobserved atlas candidates are not all valid graphics"
+  ]
+}

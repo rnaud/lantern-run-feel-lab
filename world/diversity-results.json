@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "seeds": 1000,
+  "kinds": {
+    "riverlands": 239,
+    "woodlands": 268,
+    "straits": 251,
+    "lakecountry": 242
+  },
+  "villages": {
+    "2": 347,
+    "3": 332,
+    "4": 321
+  },
+  "distinctRelativeLayouts": 1000,
+  "distinctDungeonMaps": 50,
+  "landmasses": [
+    1,
+    2,
+    4
+  ],
+  "maxPlacementAttempt": 108,
+  "ranges": {
+    "waterPercent": {
+      "min": 28,
+      "max": 47
+    },
+    "trees": {
+      "min": 125,
+      "max": 458
+    },
+    "roadTiles": {
+      "min": 132,
+      "max": 306
+    },
+    "nearShrineDistance": {
+      "min": 21,
+      "max": 34
+    },
+    "frontierDistance": {
+      "min": 38,
+      "max": 75
+    },
+    "nearShrineWalk": {
+      "min": 19,
+      "max": 55
+    },
+    "frontierWalk": {
+      "min": 37,
+      "max": 120
+    },
+    "shrineRooms": {
+      "min": 15,
+      "max": 21
+    },
+    "sideRooms": {
+      "min": 0,
+      "max": 6
+    },
+    "alternateRoutes": {
+      "min": 1,
+      "max": 2
+    }
+  },
+  "checks": [
+    "Relative landmark arrangement differs, even after ignoring rotation and translation",
+    "Near-home and frontier relationships hold; footprints never overlap",
+    "All four geographic characters, both channel directions, and two to four villages occur",
+    "Same seed has the same geography across all demo entry points",
+    "Optional dungeon branches cannot bypass gates",
+    "300 optional water rewards require activating the bridge"
+  ],
+  "limitations": [
+    "Finite sample, not proof for every seed",
+    "Metrics describe variation; they do not grade fun or visual composition",
+    "Fixed three-relic mission and a small building/puzzle vocabulary remain"
+  ]
+}

@@ -1,7 +1,7 @@
-import {VERSION,DIRS,occupants,key} from './generate.mjs?v=terrain-2b';
+import {VERSION,DIRS,occupants,key} from './generate.mjs?v=gen-3';
 export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
 export function solved(area,s){return area.role==='lamps'?area.required.every(id=>s.lit.includes(id)):area.role==='stone'?s.solved.includes(area.id):true;}
-export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=a.tiles[y]?.[x];if(a.role==='crossing'&&y===4&&x>=3&&x<=6&&s.levers.includes(a.id))t='bridge';return t;}
+export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=a.tiles[y]?.[x];if(a.role==='crossing'&&a.bridgeCells.some(p=>p[0]===x&&p[1]===y)&&s.levers.includes(a.id))t='bridge';return t;}
 export function objectsAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];return occupants(a,x,y).filter(o=>o.type!=='stone'&&!(o.type==='seal'&&s.seals.includes(o.seal))).concat(a.stone&&s.stones[a.id]?.x===x&&s.stones[a.id]?.y===y?[{...a.objects.find(o=>o.type==='stone'),...s.stones[a.id]}]:[]);}
 export function walkable(world,s,x,y,areaId=s.area,ignoreStone=false){
  const a=world.areas[areaId],t=tileAt(world,s,x,y,areaId);if(!t||['wall','water','cliff','foundation'].includes(t))return false;
@@ -45,7 +45,7 @@ export function step(world,old,action){
   if(o.home&&s.seals.length===3){s.won=true;s.event='win';s.message='Three notes become one. The valley is awake. Keep exploring, or grow another world.';}
   else{s.event='bell';s.message=o.home?`${3-s.seals.length} shrine relic${s.seals.length===2?'':'s'} still missing. The shrines are marked on your atlas.`:'A little village bell answers. Bring the shrine relics to the bell in your home village.';}
  }else if(o.type==='keeper'){
-  const shrine=world.landmarks.find(p=>p.kind==='shrine'&&p.index===o.village);s.message=s.seals.length===3?`The three relics are singing. Your home bell is in ${world.home.name}.`:`Welcome. ${shrine.name} lies ${shrine.y>(a.id==='world'?s.y:world.landmarks[o.village].y)?'south':'north'} of here. Your lantern lights braziers; walking into a stone pushes it. Mark the shrine on your atlas.`;s.event='talk';
+  const shrine=world.landmarks.find(p=>p.kind==='shrine'&&p.index===(o.shrine??o.village)),village=world.landmarks.find(p=>p.kind==='village'&&p.index===o.village),direction=(shrine.y<village.y?'north':shrine.y>village.y?'south':'')+(shrine.x<village.x?'west':shrine.x>village.x?'east':'');s.message=s.seals.length===3?`The three relics are singing. Your home bell is in ${world.home.name}.`:`Welcome. ${shrine.name} lies ${direction} of here. Your lantern lights braziers; walking into a stone pushes it. Mark the shrine on your atlas.`;s.event='talk';
  }else if(o.type==='sign'){s.message=o.text;s.event='talk';}
  else if(o.type==='bed'||o.type==='well'){s.message='A quiet pause. Nothing here is chasing you.';s.event='rest';}
  else if(o.type==='cat'){s.message='The little companion blinks slowly. This seems like a good place to stay awhile.';s.event='talk';}

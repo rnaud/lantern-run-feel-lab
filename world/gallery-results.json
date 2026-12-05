@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Eight seeds render eight different atlas images, covering all four geographic characters",
+    "Custom seed creates a new card and a working play link to the same world",
+    "390px gallery and game have no horizontal overflow",
+    "No runtime exceptions"
+  ],
+  "limitations": [
+    "Mobile emulation, not native Safari",
+    "Visual composition still requires human judgment"
+  ]
+}

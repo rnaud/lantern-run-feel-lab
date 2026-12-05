@@ -1,6 +1,6 @@
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
-import {hash,DIRS} from './generate.mjs?v=terrain-2b';
-import {tileAt,solved,objectsAt} from './game.mjs?v=terrain-2b';
+import {hash,DIRS} from './generate.mjs?v=gen-3';
+import {tileAt,solved,objectsAt} from './game.mjs?v=gen-3';
 const INK='#293d42',CREAM='#fff0be';
 const palettes={green:['#254f3b','#33754b','#5ba451','#a6ce69'],teal:['#224b49','#287966','#53a987','#b1d99b'],gold:['#62442c','#a47035','#d7a746','#f5d57a']};
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
