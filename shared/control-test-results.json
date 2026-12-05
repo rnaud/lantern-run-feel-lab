@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Lantern Run: selection/menu guards, editable text preserved, long touch/release and interrupted-input cleanup",
+    "lab/?study=level: selection/menu guards, editable text preserved, long touch/release and interrupted-input cleanup",
+    "rooms/: selection/menu guards, editable text preserved, long touch/release and interrupted-input cleanup",
+    "dungeon/?seed=touch-guard-test: selection/menu guards, editable text preserved, long touch/release and interrupted-input cleanup",
+    "dungeon/materials.html: selection/menu guards, editable text preserved"
+  ],
+  "limitations": [
+    "Touch input exercised in mobile-emulated desktop Chrome, not a physical iPhone or iPad",
+    "Synthetic contextmenu/selectstart/cancellation events verify handlers; native iOS callout suppression depends on the Safari CSS rules"
+  ]
+}

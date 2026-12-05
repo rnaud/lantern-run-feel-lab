@@ -1,3 +1,4 @@
+import {installControlGuards} from '../shared/controls.mjs';
 import {generate,initial,step,revisit,validate,solve,ROLES,VERSION} from './room-grammar.mjs';
 import {draw} from './draw.mjs';
 const $=s=>document.querySelector(s), canvas=$('#room'),ctx=canvas.getContext('2d'),params=new URLSearchParams(location.search);
@@ -60,3 +61,5 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 requestAnimationFrame(frame);
 // Read-only inspection for reproducible browser tests; input tests use actual key/touch events.
 window.roomWorkshop={snapshot:()=>structuredClone({room,state,lens,validation}),solution:()=>solve(room,state).actions};
+
+installControlGuards(()=>{held=null;});

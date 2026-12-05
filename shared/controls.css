@@ -1,0 +1,8 @@
+/* Keep native editing/selection in notes and seed fields, not on game controls. */
+button, canvas, .touch, .dpad, .controls, .console-controls, .stage, .screen, .hud {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button { touch-action: manipulation; }
+canvas, [data-key], [data-input], [data-action], #action { touch-action: none; }

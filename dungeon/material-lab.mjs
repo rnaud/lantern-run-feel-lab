@@ -1,3 +1,4 @@
+import {installControlGuards} from '../shared/controls.mjs';
 import {createAtlas,blit,PALETTES} from './tiles.mjs';
 const $=s=>document.querySelector(s);let atlas,seed,theme;
 function draw(){
@@ -18,3 +19,5 @@ $('#download').onclick=()=>{
   Object.keys(PALETTES).forEach((p,i)=>c.drawImage(createAtlas(seed,p).canvas,0,i*16));
   output.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rainbell-original-tiles.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 };draw();
+
+installControlGuards();

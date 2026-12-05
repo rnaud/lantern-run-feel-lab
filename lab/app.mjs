@@ -1,3 +1,4 @@
+import {installControlGuards} from '../shared/controls.mjs';
 import {ART_REVISION} from '../shared/art.mjs';
 import {STUDIES,byId,REVISION,qualifies} from './catalog.mjs';
 import {create,step,DT,orderUnits,progress,skillOn} from './core.mjs';
@@ -61,3 +62,5 @@ function frame(now){if(!last)last=now;const dt=Math.min(.1,(now-last)/1000);last
 newRun();drawUI();save();requestAnimationFrame(frame);
 // Read-only diagnostics. The export includes mappings, as documented in the UI.
 window.feelLabTest={snapshot:()=>({study:current.id,label,kind:g.kind,x:g.p.x,y:g.p.y,time:g.time,started:g.started,paused:g.paused,won:g.won,metrics:{...g.metrics},sound:data.sound,reducedEffects:data.reducedEffects,units:g.units.map(u=>({x:u.x,y:u.y})),order:g.order}),export:()=>structuredClone(data)};
+
+installControlGuards(inputClear);

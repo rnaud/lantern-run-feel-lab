@@ -1,3 +1,4 @@
+import {installControlGuards} from '../shared/controls.mjs';
 import {makeWorld,fresh,advance,saveState,loadState,ROOM_INFO,VERSION} from './world.mjs';
 import {makeRenderer} from './render.mjs';
 import {makeAudio} from './audio.mjs';
@@ -75,3 +76,5 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 window.rainbell={snapshot:()=>structuredClone({state,world,paused,mapOpen,audio:audio.status(),screenWidth:canvas.clientWidth}),version:VERSION};
+
+installControlGuards(release);

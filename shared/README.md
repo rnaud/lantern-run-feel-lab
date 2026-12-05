@@ -1,5 +1,13 @@
 # Shared Rainbell art
 
+## Touch controls
+
+Every demo also loads `controls.css` and `controls.mjs`. Game buttons and play surfaces disable text selection, iOS touch callouts and native dragging. Movement buttons use `touch-action: none`; ordinary buttons retain normal taps. Context menus, pointer cancellation and page hiding clear held inputs so a system gesture cannot leave movement repeating. Notes, seed fields and ordinary page links keep their native editing and selection behavior.
+
+`node shared/test-controls.mjs` checks all five pages with mobile-emulated touch: long holds, release, interrupted input, selection/menu prevention, and editable text. `control-test-results.json` records the results. These are desktop Chrome checks; native Safari callouts still require a physical iPhone/iPad check.
+
+## Art sources
+
 Every demo uses the same original source pixels, not a separate imitation or downloaded game assets:
 
 - `../dungeon/tiles.mjs`: palettes, 16×16 environment atlas, hero, creatures and props. Amber and a skiff extend the set for the other games. Existing Rainbell sprite defaults are preserved.

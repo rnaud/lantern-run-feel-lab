@@ -1,3 +1,4 @@
+import {installControlGuards} from './shared/controls.mjs';
 import {ART_REVISION} from './shared/art.mjs';
 import {createGame,step,DT} from './engine.mjs';
 import {render} from './render.mjs';
@@ -42,3 +43,5 @@ fetch('./PROMPT.txt').then(r=>r.text()).then(t=>$('#prompt').textContent=t).catc
 persist();switchGame(active);if(data.revealed)reveal();requestAnimationFrame(frame);
 // Read-only inspection for deterministic browser smoke tests. It does not expose identities.
 window.lanternTest={snapshot:()=>{const g=games[active];return {active,started:g.started,paused:g.paused,won:g.won,x:g.p.x,y:g.p.y,vx:g.p.vx,vy:g.p.vy,grounded:g.p.grounded,falls:g.falls,time:g.time,sparks:g.collected.filter(Boolean).length};}};
+
+installControlGuards(clearInput);
