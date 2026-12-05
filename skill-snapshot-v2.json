@@ -1,0 +1,205 @@
+{
+  "revision": "feel-lab-2.0",
+  "created_at": "2026-12-05T12:59:38.765393+00:00",
+  "scope": "Ten generalized skills; representative applications, not full coverage of every technique",
+  "skills": [
+    {
+      "name": "game-animation-feel",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1c8c9e6193d1af730dd93629e8e121791b87bb208507754735fdc26eb759192c"
+        },
+        {
+          "path": "references/motion-checks.md",
+          "sha256": "aa48635b8a5da0a6922d49d5d1d243fb9a4cb97858f51811726cc35dedae1062"
+        },
+        {
+          "path": "references/rig-checks.md",
+          "sha256": "b715687626a00a08d34bf5db1c9b07304f506bd5cb3371436638a40c65504efe"
+        }
+      ]
+    },
+    {
+      "name": "game-audio-feedback",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7e8536db7228a154cdef33902df9cc58cc1be7cb0a572d6eab99b54038d49dca"
+        }
+      ]
+    },
+    {
+      "name": "game-camera-feel",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "62df46349c5b23b5429196907ded93a1ccb4e889e2cbedfe89d1ec87da359c91"
+        },
+        {
+          "path": "references/camera-review.md",
+          "sha256": "f8761fb93232fbd117c863006cdb3f8d6386785dece6f8a90c38314410a8e291"
+        },
+        {
+          "path": "references/source-studies.md",
+          "sha256": "3a20ac2d7862c54e3bb8789d762c1e19211f7eaea1fd275b8568cd3d09f61684"
+        },
+        {
+          "path": "references/target-stability-studies.md",
+          "sha256": "283a5d8ae14a8a4849768be4012e392f8e8da8390c26a9150bfb786ddb84eebb"
+        }
+      ]
+    },
+    {
+      "name": "game-combat-feedback",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8d15583e8a4fae50145ffbea7fbca513bc308a0cd1c26d5ba6d20620999c7603"
+        },
+        {
+          "path": "references/encounter-review.md",
+          "sha256": "f5842c4087a3ca32610d6a322393527a071dc4caf9c3af215df74a5e04d327a5"
+        },
+        {
+          "path": "references/presentation-study.md",
+          "sha256": "ae3e67ef78656d9fc7327a22f40501cf6de95d066b248fd4d14ecfaaefec4935"
+        },
+        {
+          "path": "references/recovery-feedback-studies.md",
+          "sha256": "cdd35b928e95802b238d1c693c05e9ed6cba43188e2a78a541e11af130b35fcd"
+        },
+        {
+          "path": "references/source-studies.md",
+          "sha256": "c7dcf0af27a618387a054c46ce8144de60b36cf234545b46aeb46f3fd421ef91"
+        }
+      ]
+    },
+    {
+      "name": "game-command-feel",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a4a2211944bbfd97c81ecbdf1ad100881ada3bbd454552980e54b894e0a3cf6e"
+        },
+        {
+          "path": "references/pikmin-studies.md",
+          "sha256": "1229809d668da45e33b705fd52f0445c0194cd6b85efe9a48b6cbd041ac32fc1"
+        }
+      ]
+    },
+    {
+      "name": "game-feel-lab",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c8c0cfbdb58239dcb262424450c2d2b241204825f9109c9dacf592d6211a2ad8"
+        },
+        {
+          "path": "references/design-review.md",
+          "sha256": "88a6413bf1fcee22d109010fb186d40cbbcf38dacfc211b342546c4c64e0a47f"
+        },
+        {
+          "path": "references/experiments.md",
+          "sha256": "77f7e209984fada881212924fc7942dc92bedaa3ae96660a8123cccc4f70819d"
+        },
+        {
+          "path": "references/player-observation.md",
+          "sha256": "1d40e0b7aa59a5d79535b7cd934ee5182e3b5f5d701471105a6dd577d52e4a37"
+        },
+        {
+          "path": "references/runtime-review.md",
+          "sha256": "065b726972360f4bcbf0b0c4b029a4ad0f97927aef4db62000871fd986c5e2ad"
+        },
+        {
+          "path": "references/source-confidence.md",
+          "sha256": "e3f547c511bcc676c561fb70930c529d7c675f20680b1e0d066c2a03254a9a67"
+        }
+      ]
+    },
+    {
+      "name": "game-level-design",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1b0ce5e786d51809ae9f132e5b8ca0f03e8b5f6316be4fbae8e731d2f340e02d"
+        },
+        {
+          "path": "references/puzzle-spaces.md",
+          "sha256": "5f33e0974978b2cb9145c1a20396b079cf0c4ee6b800e20d51c7bf73f0789572"
+        }
+      ]
+    },
+    {
+      "name": "game-movement-feel",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a608db50810cbd00d12262e60b5f0d4e7064843e15259ea7aa1e0a3496e12ac3"
+        },
+        {
+          "path": "references/asynkimo-studies.md",
+          "sha256": "7e19651429af19d1b4a1cbfe558eee4038bb4068f3fa591d7eee88a15e0a8494"
+        },
+        {
+          "path": "references/jump-forgiveness.md",
+          "sha256": "8f91cd4837a94a9f027c085beef440d37d1b181cb24f7e81b5cd4cc227f69877"
+        },
+        {
+          "path": "references/landing-recovery-studies.md",
+          "sha256": "c7a46d8454b03f5aa81576ec87b9d8ab1167b4a063e96a3f42b784fff77df5a9"
+        },
+        {
+          "path": "references/source-studies.md",
+          "sha256": "8bcef5ca4559ac3e94fb21ba647b8f7fd8a51db5749a5f537a195ff629abdaa7"
+        },
+        {
+          "path": "references/surface-assists.md",
+          "sha256": "3ec5113213687df0425c0fbee1cdbaa56b561c97e5e5497b01c41894d8d41c3f"
+        }
+      ]
+    },
+    {
+      "name": "game-progression",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9bc1b16313a9670a7d1e455f78228d3d3b4ce81e8148d0e8c6237939f8a7102f"
+        },
+        {
+          "path": "references/pacing-study.md",
+          "sha256": "c120272d43bb1df59c96e393bde0189a45d96e3fef82bc0a2a9ed09aadd07ac1"
+        },
+        {
+          "path": "references/quest-state-review.md",
+          "sha256": "0b46ce10cda7a5f312da04e21c4b5c0f7b3eee9106f5b08bb0cf60a7c20be2b1"
+        },
+        {
+          "path": "references/reward-delivery-studies.md",
+          "sha256": "cb072f03d73b3181e1ad9a1cbdf46bdf32349cdf1536d59fcd460f97eb81bf95"
+        },
+        {
+          "path": "references/source-studies.md",
+          "sha256": "5a3b2c0abd4560a9833817b59ef585c6b9d47e5004fd67bbf8f73562b349d1f2"
+        }
+      ]
+    },
+    {
+      "name": "game-vehicle-feel",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f088b697f18152dec02d640ddbd9b21d107f5895a90c706a6e312287325eadda"
+        },
+        {
+          "path": "references/contact-feedback-studies.md",
+          "sha256": "beed8f35796715a6c4a029d50df0c0a18a1f45e4af5588a13676bb53a25a55c9"
+        },
+        {
+          "path": "references/source-studies.md",
+          "sha256": "d55da80df7f9ab83ddaf4f67a16aba90c63e303e927d5a5cab0ee8d1fc88e2ba"
+        }
+      ]
+    }
+  ]
+}

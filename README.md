@@ -1,4 +1,10 @@
-# Lantern Run: a blind-label A/B playtest
+# Game Feel Lab
+
+**[Play Little Experiments: the new eight-comparison lab](https://rnaud.github.io/lantern-run-feel-lab/lab/).** Five small games apply all ten generalized skills through focused A/B trials. Read the [study plan](STUDY.md) for coverage, fixed variables, measurements and how to analyze exported player results.
+
+The new implementation lives in `lab/`: `catalog.mjs` defines experiments, `core.mjs` runs the deterministic simulations, `draw.mjs` renders procedural art, and `app.mjs` handles input, sound, randomized labels and local ratings. `analyze-results.mjs` summarizes paired exports. Tests and their results are beside these files. No dependencies or build step are required.
+
+## Original Lantern Run comparison
 
 Two separate playable builds of a small platformer use the same [prompt](PROMPT.txt), level, art and objective. A comparison page lets you switch between them or open either in its own tab. Identities are randomly assigned A/B once per browser and stay hidden until Reveal. Ratings, notes and run metrics stay in local storage and can be exported as JSON.
 

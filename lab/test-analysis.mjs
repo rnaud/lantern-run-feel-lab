@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {analyze} from './analyze-results.mjs';
+import {REVISION} from './catalog.mjs';
+const participant={revision:REVISION,participant:'synthetic-test-fixture',exportedAt:'2026-12-05T00:00:00Z',studies:{audio:{mapping:{A:false,B:true},ratings:{A:{control:3,clarity:3,fun:4},B:{control:4,clarity:6,fun:4}},ratingExposure:{A:{control:false,clarity:false,fun:false},B:{control:false,clarity:false,fun:false}},preference:'B',preferenceAfterReveal:false}},runs:['A','B'].map(label=>({study:'audio',label,seconds:6,inputs:['keyboard'],metrics:{hits:1},soundThroughout:true,exposureAfterReveal:false}))};
+let report=analyze([participant,participant]);let audio=report.studies.find(s=>s.study==='audio');assert.equal(report.participants,1);assert.equal(audio.pairedParticipants,1);assert.deepEqual(audio.medianPairedDifference,{control:1,clarity:3,fun:0});assert.equal(audio.preferences.skillInformed,1);
+for(const mutate of [p=>p.runs[0].soundThroughout=false,p=>p.runs[1].exposureAfterReveal=true,p=>p.studies.audio.ratingExposure.B.fun=true,p=>delete p.studies.audio.ratings.A.fun,p=>p.runs[0].inputs=[],p=>p.runs[0].metrics={hits:0}]){const p=structuredClone(participant);mutate(p);assert.equal(analyze([p]).studies.find(s=>s.study==='audio').pairedParticipants,0);}
+assert.equal(analyze([]).participants,0);assert.equal(analyze([]).studies[0].medianPairedDifference.fun,null);console.log('Analysis checks passed: pairing, deduplication and exposure exclusions (synthetic fixtures only).');
