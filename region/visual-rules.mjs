@@ -16,7 +16,7 @@ export function visualPlan(a,phase=0){
   const arid=ARID.has(a.biomes[y][x]);
   const whole=!arid&&[0,1].every(dy=>[0,1].every(dx=>a.tiles[y+dy]?.[x+dx]==='wall'&&!used.has(key(x+dx,y+dy))&&!ARID.has(a.biomes[y+dy]?.[x+dx])));
   const size=whole?2:1;
-  decorations.push({id:'boundary-'+key(x,y),type:whole?'tree':arid?'rock':'bush',x,y,w:size,h:size,boundary:true});
+  decorations.push({id:'boundary-'+key(x,y),type:whole?'tree':'rock',x,y,w:size,h:size,boundary:true});
   for(let dy=0;dy<size;dy++)for(let dx=0;dx<size;dx++)used.add(key(x+dx,y+dy));
  }
  return {area:{...a,tiles},decorations};

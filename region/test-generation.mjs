@@ -8,8 +8,8 @@ const near=(r,o)=>[[0,1],[0,-1],[1,0],[-1,0]].some(([dx,dy])=>r.has((o.x+dx)+','
 const signatures=new Set();let shortcuts=0,minSaved=Infinity,maxSaved=0;
 for(let i=0;i<200;i++){
  const w=generate('density-'+i),s=initial(w),before=reach(w,s),after=reach(w,s,w.start,true),door=w.areas.shrine.outside;
- assert(near(before,w.feather),'Feather unreachable '+i);assert(!before.has(door.x+','+door.y),'Gate bypass '+i);assert(after.has(door.x+','+door.y),'Shrine unreachable '+i);
- if(w.secret){assert(!near(before,w.secret),'Secret accessible early '+i);assert(near(after,w.secret),'Secret unreachable '+i);}
+ assert(before.has(w.feather.x+','+(w.feather.y+1)),'Feather front unreachable '+i);assert(!before.has(door.x+','+door.y),'Gate bypass '+i);assert(after.has(door.x+','+door.y),'Shrine unreachable '+i);
+ if(w.secret){assert(!near(before,w.secret),'Secret accessible early '+i);assert(after.has(w.secret.x+','+(w.secret.y+1)),'Secret chest front unreachable '+i);}
  for(const c of w.cells)assert(after.has(c.x+','+c.y),'Screen inaccessible '+i+' '+c.id);
  for(const e of w.encounters){assert(walkable(w,s,e.x,e.y),'Enemy blocked');assert(walkable(w,s,e.bypass.x,e.bypass.y),'Bypass blocked');}
  const baseline=structuredClone(w);for(const e of baseline.edges.filter(e=>e.kind==='shortcut')){const {x,y,axis}=e.cross;for(let k=0;k<2;k++)baseline.areas.world.tiles[y+(axis==='x'?k:0)][x+(axis==='y'?k:0)]='wall';}

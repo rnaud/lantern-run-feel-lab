@@ -1,0 +1,515 @@
+{
+  "version": "ladx-interactions-1",
+  "source_commit": "2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03",
+  "rom_sha256": "5dee5816ed9b46cfc4a2d94f275e555dd3c5080eca00ded975a41a881a6d4c06",
+  "sprites": {
+    "death-0": {
+      "index": 0,
+      "bbox": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "pieces": [
+        [
+          4,
+          -4,
+          48,
+          1
+        ],
+        [
+          4,
+          4,
+          48,
+          33
+        ],
+        [
+          -4,
+          4,
+          48,
+          1
+        ],
+        [
+          -4,
+          12,
+          48,
+          33
+        ]
+      ]
+    },
+    "death-1": {
+      "index": 1,
+      "bbox": [
+        20,
+        20,
+        44,
+        44
+      ],
+      "pieces": [
+        [
+          -6,
+          -6,
+          58,
+          1
+        ],
+        [
+          -6,
+          2,
+          58,
+          33
+        ],
+        [
+          6,
+          6,
+          58,
+          1
+        ],
+        [
+          6,
+          14,
+          58,
+          33
+        ]
+      ]
+    },
+    "death-2": {
+      "index": 2,
+      "bbox": [
+        26,
+        26,
+        38,
+        38
+      ],
+      "pieces": [
+        [
+          0,
+          0,
+          58,
+          1
+        ],
+        [
+          0,
+          8,
+          58,
+          33
+        ]
+      ]
+    },
+    "death-3": {
+      "index": 3,
+      "bbox": [
+        24,
+        24,
+        40,
+        40
+      ],
+      "pieces": [
+        [
+          0,
+          0,
+          60,
+          1
+        ],
+        [
+          0,
+          8,
+          60,
+          33
+        ]
+      ]
+    },
+    "leaves-0": {
+      "index": 4,
+      "bbox": [
+        20,
+        26,
+        42,
+        36
+      ],
+      "pieces": [
+        [
+          2,
+          -4,
+          40,
+          0
+        ],
+        [
+          -5,
+          4,
+          40,
+          96
+        ],
+        [
+          5,
+          6,
+          40,
+          0
+        ],
+        [
+          1,
+          10,
+          40,
+          32
+        ]
+      ]
+    },
+    "leaves-1": {
+      "index": 5,
+      "bbox": [
+        23,
+        26,
+        39,
+        39
+      ],
+      "pieces": [
+        [
+          1,
+          -1,
+          40,
+          0
+        ],
+        [
+          -7,
+          4,
+          40,
+          96
+        ],
+        [
+          8,
+          6,
+          40,
+          0
+        ],
+        [
+          2,
+          7,
+          40,
+          32
+        ]
+      ]
+    },
+    "leaves-2": {
+      "index": 6,
+      "bbox": [
+        24,
+        25,
+        39,
+        41
+      ],
+      "pieces": [
+        [
+          0,
+          0,
+          40,
+          32
+        ],
+        [
+          -8,
+          2,
+          40,
+          96
+        ],
+        [
+          4,
+          4,
+          40,
+          32
+        ],
+        [
+          10,
+          7,
+          40,
+          32
+        ]
+      ]
+    },
+    "leaves-3": {
+      "index": 7,
+      "bbox": [
+        25,
+        23,
+        39,
+        43
+      ],
+      "pieces": [
+        [
+          -2,
+          1,
+          40,
+          32
+        ],
+        [
+          4,
+          1,
+          40,
+          96
+        ],
+        [
+          4,
+          5,
+          40,
+          32
+        ],
+        [
+          12,
+          7,
+          40,
+          32
+        ]
+      ]
+    },
+    "leaves-4": {
+      "index": 8,
+      "bbox": [
+        22,
+        22,
+        41,
+        45
+      ],
+      "pieces": [
+        [
+          -3,
+          0,
+          40,
+          32
+        ],
+        [
+          4,
+          -2,
+          40,
+          96
+        ],
+        [
+          8,
+          8,
+          40,
+          32
+        ],
+        [
+          14,
+          9,
+          40,
+          32
+        ]
+      ]
+    },
+    "leaves-5": {
+      "index": 9,
+      "bbox": [
+        18,
+        21,
+        42,
+        46
+      ],
+      "pieces": [
+        [
+          -4,
+          -1,
+          40,
+          0
+        ],
+        [
+          4,
+          -6,
+          40,
+          64
+        ],
+        [
+          8,
+          9,
+          40,
+          32
+        ],
+        [
+          15,
+          10,
+          40,
+          0
+        ]
+      ]
+    },
+    "leaves-6": {
+      "index": 10,
+      "bbox": [
+        17,
+        20,
+        44,
+        48
+      ],
+      "pieces": [
+        [
+          -5,
+          -2,
+          40,
+          0
+        ],
+        [
+          3,
+          -7,
+          40,
+          64
+        ],
+        [
+          8,
+          12,
+          40,
+          0
+        ],
+        [
+          17,
+          11,
+          40,
+          0
+        ]
+      ]
+    },
+    "leaves-7": {
+      "index": 11,
+      "bbox": [
+        15,
+        19,
+        45,
+        46
+      ],
+      "pieces": [
+        [
+          -6,
+          -3,
+          40,
+          0
+        ],
+        [
+          1,
+          -9,
+          40,
+          64
+        ],
+        [
+          9,
+          13,
+          40,
+          0
+        ],
+        [
+          15,
+          12,
+          40,
+          0
+        ]
+      ]
+    },
+    "reward-feather": {
+      "index": 12,
+      "bbox": [
+        29,
+        24,
+        36,
+        40
+      ],
+      "pieces": [
+        [
+          0,
+          4,
+          146,
+          22
+        ]
+      ]
+    },
+    "reward-heart": {
+      "index": 13,
+      "bbox": [
+        25,
+        26,
+        39,
+        38
+      ],
+      "pieces": [
+        [
+          0,
+          0,
+          170,
+          20
+        ],
+        [
+          0,
+          8,
+          170,
+          52
+        ]
+      ]
+    },
+    "pickup-heart": {
+      "index": 14,
+      "bbox": [
+        28,
+        33,
+        35,
+        40
+      ],
+      "pieces": [
+        [
+          0,
+          4,
+          168,
+          20
+        ]
+      ]
+    },
+    "pickup-rupee": {
+      "index": 15,
+      "bbox": [
+        28,
+        25,
+        35,
+        39
+      ],
+      "pieces": [
+        [
+          0,
+          4,
+          166,
+          21
+        ]
+      ]
+    }
+  },
+  "resolved_symbols": {
+    "Data_003_5488": [
+      3,
+      21633
+    ],
+    "CutLeavesSpriteRect": [
+      25,
+      31602
+    ],
+    "ChestItemSpriteTable": [
+      7,
+      31635
+    ],
+    "HeartContainerSpriteVariants": [
+      3,
+      22990
+    ]
+  },
+  "source_tables": {
+    "death": "03:5488, descending countdown groups; 4 x 8 ticks",
+    "leaves": "19:7B50; 8 x 4 ticks (source countdown starts at 31)",
+    "feather": "07:7B57 ChestItemSpriteTable, item 07",
+    "heart": "03:59D8 HeartContainerSpriteVariants",
+    "pickups": "03:5D36 and 03:609C"
+  },
+  "verified_shared_tile_pairs": {
+    "0x28": "b59381e90aaa7c5aec75846e00feb52b9a89b98cda573a3212731304ecf9c4bc",
+    "0x30": "445569d71a2d275dc1591122ffa0e8c37ac49482ddcd0a9bcd20f55482ef37d3",
+    "0x3a": "17308caaa6436e233a43912e92ae6615fe775c0fdd1b1b434568b10a6b97b936",
+    "0x3c": "3c3a98895d84d2caa557341fd9b8213425f6164f4cd981008fbb288ab4c5e155",
+    "0x92": "89f72f88c570124b89eb59aa424f72e83d1ab513dbd8de15a9699c8d77911d04",
+    "0xa6": "1fb23d52f9af7e94ee2d4e833fe322f81c1ccefb273b59254a173c323be26b9b",
+    "0xa8": "8c26eef7fd7fa77f8a18d05a4e4c7c3389bf1bff31c4fedaceed959a652d15e1",
+    "0xaa": "7ce7417cdae98b813c979c9d5eb720625ea3cbc446e9d912456b377e7a1f410a"
+  },
+  "runtime_context": "ow-00-a1",
+  "shared_vram_sha256": "01dc502cdabfa395babcbf39b4eb04d6cbccf226b04a683c79a8616b514d4f62",
+  "method": "Original OAM tables, signed offsets, sprite flips and current CGB object palettes; native transparent pixels in 64x64 slots, body anchor 24,24. No room-specific enemy sheet is read."
+}

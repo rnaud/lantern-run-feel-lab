@@ -12,7 +12,7 @@ export function playCue(context,event,surface='grass',variant=0){
   filter.type='lowpass';filter.frequency.value=cue.frequency;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(event==='walk'?.035:.065,now+.004);gain.gain.exponentialRampToValueAtTime(.001,now+cue.duration);
   source.connect(filter).connect(gain).connect(context.destination);active.set(context,count+1);source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();active.set(context,Math.max(0,(active.get(context)||1)-1));};source.start(now);source.stop(now+cue.duration+.01);return true;
  }
- const notes={light:[523,659],solve:[523,659,784],seal:[392,523,659,784],win:[392,523,659,784,1047],bell:[659,523],enter:[262],chest:[660,880],talk:[330],reset:[196],rest:[392,523],warp:[784,659,523,392]}[event];if(!notes)return false;
+ const notes={light:[523,659],solve:[523,659,784],seal:[392,523,659,784],win:[392,523,659,784,1047],bell:[659,523],enter:[262],chest:[660,880],pickup:[880,1320],talk:[330],reset:[196],rest:[392,523],warp:[784,659,523,392]}[event];if(!notes)return false;
  for(const [i,frequency]of notes.slice(0,12-count).entries()){const source=context.createOscillator(),gain=context.createGain(),t=context.currentTime+i*.075;source.type='sine';source.frequency.value=frequency;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.04,t+.008);gain.gain.exponentialRampToValueAtTime(.001,t+.19);source.connect(gain).connect(context.destination);active.set(context,(active.get(context)||0)+1);source.onended=()=>{source.disconnect();gain.disconnect();active.set(context,Math.max(0,(active.get(context)||1)-1));};source.start(t);source.stop(t+.2);}
  return true;
 }

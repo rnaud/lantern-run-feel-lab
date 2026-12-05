@@ -2,8 +2,8 @@
   "passed": true,
   "seeds": 200,
   "trees": 4858,
-  "shrubs": 21858,
-  "rocks": 29054,
+  "shrubs": 0,
+  "rocks": 50912,
   "checks": [
     "Whole nonoverlapping tree footprints; every wall covered once",
     "No arid tall grass or lush kit selection",

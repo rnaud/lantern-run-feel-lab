@@ -8,7 +8,7 @@ import {pathTo,approach} from './route-tools.mjs';
 const checks=[];
 function moveTo(w,s,p,x,y){let n=0;while(Math.hypot(s.x-x,s.y-y)>.065&&n++<150){const dx=x-s.x,dy=y-s.y;const input=Math.abs(dx)>.05?{[dx>0?'right':'left']:true}:{[dy>0?'down':'up']:true};advance(w,s,p,input);}assert(n<150,`Stuck at ${s.x},${s.y} aiming ${x},${y} in ${s.area}`);}
 function travel(w,s,p,x,y){const path=pathTo(w,s,x,y);assert(path,`No route to ${x},${y}`);for(const target of path){if(target.jump){requestJump(s,p);for(let i=0;i<JUMP_TICKS;i++)advance(w,s,p,{[target.dir]:true});assert.equal(s.health,s.maxHealth,'Designed jump does not fall');}moveTo(w,s,p,target.x,target.y);}}
-function use(w,s,p,o){const at=approach(w,s,o);assert(at);travel(w,s,p,at.x,at.y);s.facing=at.f;return interact(w,s);}
+function use(w,s,p,o){const at=approach(w,s,o);assert(at);travel(w,s,p,at.x,at.y);s.facing=at.f;const event=interact(w,s);if(s.reward){const c=createCombat(w,s);for(let i=0;i<38;i++)tickCombat(w,s,c);interact(w,s);}return event;}
 for(let i=0;i<10;i++){
  const w=generate('controller-tour-'+i),s=initial(w),p=controller(s);use(w,s,p,w.feather);assert(s.abilities.includes('feather'));
  const door=w.areas.shrine.outside;travel(w,s,p,door.x,door.y);for(let n=0;n<25&&s.area==='world';n++)advance(w,s,p,{up:true});assert.equal(s.area,'shrine');

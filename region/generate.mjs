@@ -36,7 +36,7 @@ export function generate(seed='lantern-valley'){
  }
  // Shared edge contracts: both screens agree on the same two-cell opening.
  for(const e of edges){const p=cells[e.a],q=cells[e.b],horizontal=p.cy===q.cy,offset=horizontal?([p.role,q.role].some(role=>['village','summit'].includes(role))?5:3+Math.floor(r()*2)):4+Math.floor(r()*2),points=[];
-  const line=(x1,y1,x2,y2)=>{const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);for(let x=x1,y=y1;;x+=dx,y+=dy){for(let k=0;k<2;k++){const xx=x+(dy?k:0),yy=y+(dx?k:0);put(xx,yy,k?'grass':'path');points.push([xx,yy]);}if(x===x2&&y===y2)break;}};
+  const line=(x1,y1,x2,y2)=>{const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);for(let x=x1,y=y1;;x+=dx,y+=dy){for(let k=0;k<2;k++){const xx=x+(dy?k:0),yy=y+(dx?k:0);if(!k||a.tiles[yy]?.[xx]!=='path')put(xx,yy,k?'grass':'path');points.push([xx,yy]);}if(x===x2&&y===y2)break;}};
   if(horizontal){const yy=p.cy*8+offset;line(p.x,p.y,p.x,yy);line(p.x,yy,q.x,yy);line(q.x,yy,q.x,q.y);e.cross={x:Math.max(p.cx,q.cx)*10,y:yy,axis:'x'};}
   else{const xx=p.cx*10+offset;line(p.x,p.y,xx,p.y);line(xx,p.y,xx,q.y);line(xx,q.y,q.x,q.y);e.cross={x:xx,y:Math.max(p.cy,q.cy)*8,axis:'y'};}
   e.points=points;e.id=pair(e.a,e.b);
@@ -72,5 +72,22 @@ export function generate(seed='lantern-valley'){
   if(c.role==='rest'&&roomFor(ox+2,oy+2))obj('well',ox+2,oy+2);
   if(c.role==='garden')for(const [x,y]of [[ox+2,oy+2],[ox+7,oy+2]])if(roomFor(x,y))obj('flowers',x,y,{solid:false});
  }
+ // Reapply only owned route centerlines. Side-lane grass and later decoration
+ // must never erase a road junction. Buildings, gaps and terrace stairs win.
+ w.routes=edges.map(e=>({id:e.id,cells:e.points.filter((_,i)=>i%2===0)}));
+ for(const route of w.routes)for(const [x,y]of route.cells)if(['grass','lush','sand','tallgrass'].includes(a.tiles[y]?.[x])&&!a.objects.some(o=>o.solid!==false&&x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h))put(x,y,'path');
+ // Cuttable plants are real objects on passable ground. Structural boundaries
+ // use trees/rocks, so clearing vegetation cannot bypass a progression gate.
+ for(const c of cells.filter(c=>!['desert','coast'].includes(c.biome))){let count=0;
+  for(const [dx,dy]of [[3,3],[7,4],[2,5],[7,2],[3,1],[6,1]]){const x=c.cx*10+dx,y=c.cy*8+dy;
+   if(count===2)break;if(reserved.has(x+','+y)||x===c.x||y===c.y||!['grass','lush','tallgrass'].includes(a.tiles[y]?.[x]))continue;
+   if(a.objects.some(o=>x>=o.x-1&&x<o.x+o.w+1&&y>=o.y-1&&y<o.y+o.h+1)||w.encounters.some(e=>Math.hypot(e.x-x,e.y-y)<2))continue;
+   obj('bush',x,y,{id:'bush-'+x+','+y,cuttable:true});count++;
+  }
+ }
+ // A road fragment must belong to a route and have a continuation or purpose.
+ // Remove only unsupported single paving/path cells; never a bridge or gate.
+ const road=t=>['path','paving','bridge','pit','stairs'].includes(t);
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(['path','paving'].includes(a.tiles[y][x])&&![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>road(a.tiles[y+dy][x+dx]))&&!a.objects.some(o=>Math.abs(o.x-x)+Math.abs(o.y-y)<=1))put(x,y,['desert','coast'].includes(a.biomes[y][x])?'sand':'grass');
  a.water=a.tiles.map(row=>row.map(t=>t==='water'));w.signature=edges.map(e=>e.id+':'+e.kind).sort().join('|');return w;
 }

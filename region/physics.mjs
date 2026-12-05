@@ -6,9 +6,11 @@ export function walkable(w,s,x,y,area=s.area,air=false,ignoreStone=false){const 
 export function fits(w,s,x,y,air=false,ignoreStone=false){return [[3,7],[12,7],[3,14],[12,14]].every(([dx,dy])=>walkable(w,s,Math.floor(x+dx/16),Math.floor(y+dy/16),s.area,air,ignoreStone));}
 export function controller(s){return {tick:0,height:0,jump:null,jumpBuffer:0,attackBuffer:0,push:null,pushHold:0,distance:s.steps*16,moving:false,doorCooldown:0,safe:{area:s.area,x:s.x,y:s.y},events:[]};}
 export function resetController(p,s){Object.assign(p,controller(s),{doorCooldown:20});}
-export function requestJump(s,p){if(!s.abilities.includes('feather')){s.message='Find the feather in the Wind Garden to jump.';return false;}p.jumpBuffer=BUFFER_TICKS;return true;}
+export function requestJump(s,p){if(s.reward)return false;if(!s.abilities.includes('feather')){s.message='Find the feather in the Wind Garden to jump.';return false;}p.jumpBuffer=BUFFER_TICKS;return true;}
 export function advance(w,s,p,input={},combat={}){
+ if(s.reward){p.moving=false;p.jumpBuffer=0;p.attackBuffer=0;p.pushHold=0;return;}
  p.tick++;p.doorCooldown=Math.max(0,p.doorCooldown-1);p.moving=false;
+ if(combat.hurt&&combat.recoil&&!p.jump){const [dx,dy]=combat.recoil;if(fits(w,s,s.x+dx/8,s.y))s.x+=dx/8;if(fits(w,s,s.x,s.y+dy/8))s.y+=dy/8;}
  if(p.push){const m=p.push,t=++m.tick/16;s.x=m.x+m.dx*t;s.y=m.y+m.dy*t;s.stones[s.area]={x:m.bx+m.dx*t,y:m.by+m.dy*t};p.moving=true;p.distance+=1;
   if(m.tick>=16){s.x=m.x+m.dx;s.y=m.y+m.dy;s.stones[s.area]={x:m.bx+m.dx,y:m.by+m.dy};p.push=null;p.pushHold=0;const socket=w.areas[s.area].objects.find(o=>o.type==='socket');if(socket&&socket.x===s.stones[s.area].x&&socket.y===s.stones[s.area].y&&!s.solved.includes(s.area)){s.solved.push(s.area);s.message='The counterweight settles. The shrine relic is ready.';p.events.push('solve');}}return;
  }

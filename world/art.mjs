@@ -120,6 +120,7 @@ export function createRenderer(world,skin=null){
   c.imageSmoothingEnabled=false;rect(c,0,0,160,144,INK);c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);c.drawImage(floor(a,s,time),0,0);
   const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+160)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+128)/16));
   for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)if(['water','bridge','door'].includes(a.tiles[y][x]))drawTile(c,a,s,world,x,y,opts.reduced?0:time);
+  if(skin?.pickup)for(const pickup of s.pickups||[])if(pickup.area===a.id)skin.pickup(c,pickup);
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
   const objects=[...visibleObjects(world,s),...(skin?.decorations?.(a,s)||[])].map(o=>({...o,...(o.type==='stone'&&visual?.area===a.id&&visual.stone?visual.stone:{}),...(o.wildlife&&visual?.actors?.[o.id]?visual.actors[o.id]:{})}));
   if(a.id==='world')for(const bloom of a.blooms||[])if(s.seals.includes(bloom.region)&&!['water','shallows','spring'].includes(tileAt(world,s,bloom.x,bloom.y)))drawObject(c,{type:'flowers',w:1,h:1,...bloom},a,s,time,opts.reduced);
@@ -137,7 +138,7 @@ export function createRenderer(world,skin=null){
     if(o.state==='pause'&&o.aimed&&o.timer>=10&&o.timer<32){rect(c,o.x*16+7,o.y*16-5,2,3,'#fff0be');rect(c,o.x*16+7,o.y*16-1,2,1,'#fff0be');}
    }else drawObject(c,o,a,s,time,opts.reduced);
   }
-  if(a.id==='world'&&combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
+  if(a.id==='world'&&combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
   if(opts.lens&&swing){const b=swordBox(combat);c.strokeStyle='#ed718b';c.strokeRect(b.x,b.y,b.w,b.h);}
   if(s.carrying)drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);
   if(opts.effect?.kind==='throw'&&time-opts.effect.at<260&&!opts.reduced){const t=Math.max(0,(time-opts.effect.at)/260),from=opts.effect.from,to=opts.effect.to;drawObject(c,{type:'urn',x:from[0]+(to[0]-from[0])*t,y:from[1]+(to[1]-from[1])*t-Math.sin(t*Math.PI)*.8,w:1,h:1},a,s,time,true);}
@@ -147,7 +148,7 @@ export function createRenderer(world,skin=null){
   const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x,s.y).find(o=>o.type==='waystone')||objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false||o.type==='waystone'||o.type==='cat'),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST',urn:'LIFT',waystone:'TRAVEL',cat:'GREET'}[target.type]);
   c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,opts.hudLeft??(s.carrying?'A: THROW':s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:tileAt(world,s,s.x+dx,s.y+dy)==='tallgrass'?'A: CUT':['water','shallows','spring'].includes(tileAt(world,s,s.x+dx,s.y+dy))?'A: SPLASH':'B: SWORD'),4,133,'#f1d999');text(c,opts.hudRight??`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
  }
- function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of [...a.objects,...(skin?.decorations?.(a,s)||[])].filter(o=>['tree','bush','house','shrine','well','rock','waystone'].includes(o.type)).sort((l,r)=>(l.y+l.h)-(r.y+r.h)))drawObject(c,o,a,s,0,true);c.restore();
+ function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of [...a.objects,...(skin?.decorations?.(a,s)||[])].filter(o=>!s.removed.includes(o.id)&&['tree','bush','house','shrine','well','rock','waystone'].includes(o.type)).sort((l,r)=>(l.y+l.h)-(r.y+r.h)))drawObject(c,o,a,s,0,true);c.restore();
   const sx=c.canvas.width/world.w,sy=c.canvas.height/world.h;
   for(const h of world.habitats||[])rect(c,(h.x+1)*sx-2,(h.y+1)*sy-2,5,5,'#f0c26b');
   for(const p of world.landmarks){rect(c,p.x*sx-3,p.y*sy-3,7,7,p.kind==='village'?'#fff0be':'#f1b4bc');rect(c,p.x*sx-1,p.y*sy-1,3,3,'#3c5046');}

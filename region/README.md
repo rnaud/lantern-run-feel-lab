@@ -1,6 +1,6 @@
 # The Folded Vale
 
-[Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Before/after and eight-seed scenery review](quality/) · [Full atlas](screenshots/atlas.png) · [Eight seed previews](screenshots/seed-gallery.png) · [Previous large worlds and saves](../world/legacy.html)
+[Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Interaction/source audit](logic-study.md) · [Before/after and eight-seed scenery review](quality/) · [Full atlas](screenshots/atlas.png) · [Eight seed previews](screenshots/seed-gallery.png) · [Previous large worlds and saves](../world/legacy.html)
 
 A complete, compact 4×4-screen adventure: leave a village, find a feather, jump broken paths, enter an elevated shrine, push a counterweight onto its socket, take the relic and return to ring the village bell. An optional gated orchard grants an extra heart. All five main pages run this version with different default seeds. The original color assets and three-pose sword are retained.
 
@@ -46,7 +46,7 @@ Combat retains the prior [source-derived timing and artwork](../world/action-stu
 | --- | --- |
 | `generate.mjs` | Mission graph, packing, shared exits, biomes, geometry, buildings, gap gates and encounter contracts |
 | `physics.mjs` | Feet collision, continuous movement, jump buffer/arc/landing, sliding blocks and automatic doors |
-| `model.mjs` | Inventory, interactions, puzzle/relic completion, healing and save validation |
+| `model.mjs`, `interactions.mjs` | Inventory, chest/relic presentation, pickups, healing, saved acknowledgment and migration |
 | `combat.mjs` | Original-sprite sword and enemy simulation adapted to continuous positions, cover and patrol bounds |
 | `art.mjs`, `visual-rules.mjs` | Verified terrain kits, complete foreground assemblies, coherent grass fields, jumping presentation and atlas labels |
 | `app.mjs`, `style.css` | Fixed clock, keyboard/touch controls, saves, map, seed comparison, responsive UI and audio routing |
@@ -64,9 +64,11 @@ Serve the repository root on port 8765, then run:
 node region/test-generation.mjs
 node region/test-controller.mjs
 node region/test-encounters.mjs
+node region/test-interactions.mjs
 node region/test-visual-rules.mjs
 CDP_URL=http://127.0.0.1:9339 node region/capture-quality.mjs
 CDP_URL=http://127.0.0.1:9339 node region/test-browser.mjs
+CDP_URL=http://127.0.0.1:9339 node region/test-interaction-browser.mjs
 ```
 
 Use a dedicated Chrome profile for browser tests: they reset their test-seed save. `WORLD_URL` can select another served entry point. Browser checks share one tab and must run sequentially.
@@ -82,3 +84,9 @@ The previous functional checks missed visible defects. This revision corrects a 
 The review covers all sixteen screens in each of eight fixed seeds (128 rendered screens), plus all directional enemy frames and a matched default atlas. A shoreline fixture verifies that all 933 opaque tree pixels survive the final render. Static render fixtures do not replace the keyboard journey test. Future visual changes must regenerate and **inspect** these images at native/integer-scaled size; successful generation tests alone do not establish art quality.
 
 Remaining design limitations: many clearing outlines and obstacle bands still reveal the coarse screen grid; the two temperate biomes share a color kit; cliffs and buildings use a limited vocabulary. Those are opportunities for further layout/art direction work, not claims of original-game quality.
+
+## Stateful interactions
+
+Cuttable bushes are real objects on clear ground. Z cuts them, plays native leaves and opens their collision footprint; trees and rocks remain permanent barriers. Native death frames replace instantaneous disappearance. Optional dropped hearts and rupees bounce before collection. Every chest has an assigned reward: face upward from below, press A, watch its item rise, then press A to acknowledge. Reopening confirms the item already collected. Pending acknowledgment and loot survive reload. See the [source and coverage audit](logic-study.md) for exact timing, adaptations and systems that are not implemented.
+
+Road centerlines are restored after secondary grass placement; isolated road tiles are rejected. Sand belongs to whole biome areas. Quicksand graphics are excluded from decoration because the corresponding hazard is not implemented.

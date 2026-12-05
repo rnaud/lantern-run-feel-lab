@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "Bushes cut in four directions, emit timed leaves, become walkable, stay removed after reload and cannot drop twice",
+    "Sword cannot destroy permanent rocks or friendly NPCs",
+    "Chest grants exactly once, shows a persistent item sequence, locks actions during acknowledgment and survives reload without a lost or duplicated reward",
+    "Fatal hit retains a 44-tick recoil/poof sequence; dying enemies stop attacking and never respawn from the saved defeat",
+    "Pending loot persists through reload, appears after defeat, bounces before collection and changes health once",
+    "200 seeds: no isolated path tiles, sand confined to its assigned biome, every chest assigned a reward, and all bush cuts preserve the prerequisite gate",
+    "Older saves keep progress when a newly introduced bush overlaps the saved standing spot"
+  ],
+  "seeds": 200,
+  "bushes": 1427,
+  "aridTiles": 78129,
+  "limits": [
+    "Model traces verify contracts; the browser test separately checks rendered effects and real inputs",
+    "Drop balancing and persistent cuts adapt the original rules to this prototype"
+  ]
+}

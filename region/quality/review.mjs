@@ -1,7 +1,7 @@
-import {generate} from '../generate.mjs?v=quality-2';
-import {initial} from '../model.mjs?v=quality-2';
-import {loadSkin,renderer} from '../art.mjs?v=quality-2';
-import {createCombat} from '../combat.mjs?v=quality-2';
+import {generate} from '../generate.mjs?v=logic-3';
+import {initial} from '../model.mjs?v=logic-3';
+import {loadSkin,renderer} from '../art.mjs?v=logic-3';
+import {createCombat} from '../combat.mjs?v=logic-3';
 export const seeds=['lantern-valley','fern-fold','salt-garden','amber-crossing','moss-return','wren-hollow','quiet-reeds','little-frontier'];
 const skin=await loadSkin(),$=id=>document.getElementById(id);
 function atlas(seed,id){const w=generate(seed);renderer(w,skin).atlas($(id).getContext('2d'),initial(w));}
