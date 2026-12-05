@@ -3,7 +3,7 @@
   "checks": [
     "Original art is default; art switch changes pixels only, preserves exact world and state, restores identical reference image, and updates share URL; optional audio toggles without exceptions",
     "Start by keyboard; pause and atlas stop input; map landmark selection sets a waypoint",
-    "Completed the actual adventure with 518 keyboard inputs: enter/leave a house, all main and side shrine rooms, lamps, stone pushes, bridges/chests, 3 stones, shortcuts and final home bell",
+    "Completed the actual adventure with 514 keyboard inputs: enter/leave a house, all main and side shrine rooms, lamps, stone pushes, bridges/chests, 3 stones, shortcuts and final home bell",
     "Reload restores completed progression, opened chests, puzzle states and location",
     "390px and 320px layouts fit at integer pixel scale; actual held touch moves; contextmenu cancels and releases movement; controls cannot select text, seed remains editable",
     "Reduced-motion idle image stays still",

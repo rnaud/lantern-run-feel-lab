@@ -16,10 +16,11 @@ export function tour(world,start,{houses=true,optional=true}={}){
  let s=structuredClone(start);const actions=[],milestones=[];
  const run=seq=>{for(const a of seq){actions.push(a);s=step(world,s,a);}};
  const use=o=>run(approach(world,s,o));
+ const enterBuilding=o=>{const path=pathTo(world,s,o.doorX,o.doorY+1);if(!path)throw Error('Missing building approach '+o.id);run([...path,'up']);};
  const leave=link=>{const route=pathTo(world,s,link.x,link.y);if(!route)throw Error('Missing exit path '+s.area);run([...route,link.dir]);};
- if(houses){const house=world.areas.world.objects.find(o=>o.type==='house');use({x:house.doorX,y:house.doorY});use(world.areas[s.area].objects.find(o=>o.type==='keeper'));if(optional)use(world.areas[s.area].objects.find(o=>o.type==='chest'));milestones.push({at:actions.length,label:'house',area:s.area});leave(world.areas[s.area].links[0]);}
+ if(houses){const house=world.areas.world.objects.find(o=>o.type==='house');enterBuilding(house);use(world.areas[s.area].objects.find(o=>o.type==='keeper'));if(optional)use(world.areas[s.area].objects.find(o=>o.type==='chest'));milestones.push({at:actions.length,label:'house',area:s.area});leave(world.areas[s.area].links[0]);}
  const shrines=world.landmarks.filter(p=>p.kind==='shrine').sort((a,b)=>(Math.abs(a.x-s.x)+Math.abs(a.y-s.y))-(Math.abs(b.x-s.x)+Math.abs(b.y-s.y)));
- for(const p of shrines){const d=world.dungeons[p.index],building=world.areas.world.objects.find(o=>o.to===d.areas[0].id);use({x:building.doorX,y:building.doorY});
+ for(const p of shrines){const d=world.dungeons[p.index],building=world.areas.world.objects.find(o=>o.to===d.areas[0].id);enterBuilding(building);
   for(let i=0;i<d.spine.length;i++){
    const a=world.areas[s.area];if(a.role==='lamps')for(const o of a.objects.filter(o=>o.type==='brazier'))use(o);
    if(a.role==='stone')run(solveStone(world,s));

@@ -16,7 +16,7 @@ All five main demo pages now use the same world system with different default se
 
 The default **Zelda original art** renderer uses color tiles and sprites extracted from the supplied Link’s Awakening DX reference. Select **Procedural art** above the game to compare exactly the same layout, camera, collisions, player position and progression. Switching art does not regenerate or reset anything. The selected renderer is included in the share URL. These are generated worlds using reference graphics, not the original game's maps, mechanics or emulator.
 
-Use arrows/WASD to move, Space/X or the on-screen A button to interact, M for the atlas, R to reset an unsolved stone puzzle, and Escape to pause. Face a building's front doorway to enter. Touch controls prevent text selection and release on cancellation. Journeys save locally by world and seed; no account is required.
+Use arrows/WASD to move, Space/X or the on-screen A button to interact, M for the atlas, R to reset an unsolved stone puzzle, and Escape to pause. Walk up into a building’s front doorway to enter. Pushed blocks slide alongside the player. Touch controls prevent text selection and release on cancellation. Journeys save locally by world and seed; no account is required.
 
 The earlier controlled A/B games and room studies remain at each page's `classic.html`. Their simulations and rating keys are preserved. See [archived experiments](ARCHIVE.md); the world adventure does not replace those controlled tests as evidence of a skill's effect.
 

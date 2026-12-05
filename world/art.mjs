@@ -1,6 +1,6 @@
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
-import {hash,DIRS} from './generate.mjs?v=gen-3';
-import {tileAt,solved,objectsAt} from './game.mjs?v=gen-3';
+import {hash,DIRS} from './generate.mjs?v=feel-3a';
+import {tileAt,solved,objectsAt} from './game.mjs?v=feel-3a';
 const INK='#293d42',CREAM='#fff0be';
 const palettes={green:['#254f3b','#33754b','#5ba451','#a6ce69'],teal:['#224b49','#287966','#53a987','#b1d99b'],gold:['#62442c','#a47035','#d7a746','#f5d57a']};
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
@@ -78,7 +78,7 @@ function character(c,x,y,{facing='down',frame=0,keeper=false}={}){
  if(!keeper){const swing=frame%2;f(12,9-swing,4,6,INK);f(13,10-swing,2,4,'#e8aa4b');f(13,10-swing,1,3,CREAM);f(13,8-swing,2,1,INK);}else{f(13,6,1,9,'#86633d');f(12,5,3,1,'#c99e61');}
 }
 export function paintObject(c,o,a,s,time,reduced=false){
- const x=o.x*16,y=o.y*16,p=PALETTES[a.theme]||PALETTES.garden,f=(dx,dy,w,h,col)=>rect(c,x+dx,y+dy,w,h,col),frame=reduced?0:Math.floor(time/300);
+ const x=Math.round(o.x*16),y=Math.round(o.y*16),p=PALETTES[a.theme]||PALETTES.garden,f=(dx,dy,w,h,col)=>rect(c,x+dx,y+dy,w,h,col),frame=reduced?0:Math.floor(time/300);
  if(o.type==='tree'){tree(c,x,y,o.tint);return;}
  if(o.type==='keeper'){const close=Math.abs(s.x-o.x)+Math.abs(s.y-o.y)<5;character(c,x,y,{keeper:true,facing:close?(s.y<o.y?'up':s.x<o.x?'left':s.x>o.x?'right':'down'):'down'});return;}
  if(o.type==='house'||o.type==='shrine'){building(c,o,time,reduced);return;}
@@ -108,7 +108,7 @@ export function createRenderer(world,skin=null){
   const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+160)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+128)/16));
   for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)if(['water','bridge','door'].includes(a.tiles[y][x]))drawTile(c,a,s,world,x,y,opts.reduced?0:time);
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
-  const objects=a.objects.filter(o=>o.type!=='stone').map(o=>({...o}));if(a.stone)objects.push({...a.objects.find(o=>o.type==='stone'),...s.stones[a.id]});
+  const objects=a.objects.filter(o=>o.type!=='stone').map(o=>({...o}));if(a.stone)objects.push({...a.objects.find(o=>o.type==='stone'),...(visual?.area===a.id&&visual.stone?visual.stone:s.stones[a.id])});
   for(const o of objects.filter(o=>['rug','socket','inlay'].includes(o.type)))drawObject(c,o,a,s,time,opts.reduced);
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
   for(const o of objects){if(['rug','socket','inlay'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
@@ -117,8 +117,8 @@ export function createRenderer(world,skin=null){
   if(opts.effect&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,CREAM);}}
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}
   if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
-  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false),verb=target&&({house:'ENTER',shrine:'ENTER',keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',stone:'PUSH',well:'REST',bed:'REST'}[target.type]);
-  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.won?'VALLEY AWAKE':verb?`A: ${verb}`:'LANTERN',4,133,'#f1d999');text(c,`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
+  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST'}[target.type]);
+  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:'LANTERN',4,133,'#f1d999');text(c,`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
  }
  function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of a.objects.filter(o=>['tree','house','shrine','well'].includes(o.type)))drawObject(c,o,a,s,0,true);c.restore();
   const sx=c.canvas.width/world.w,sy=c.canvas.height/world.h;

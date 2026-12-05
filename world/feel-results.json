@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "stepMs": 135,
+  "checks": [
+    "Walking up enters a building without Action; held entry input is released",
+    "Walking out lands outside facing away from the doorway",
+    "Both renderers show multiple intermediate block positions while maintaining player contact",
+    "Slides finish exactly on the collision cell; map and pause clear transient motion"
+  ],
+  "observations": [
+    {
+      "art": "reference",
+      "intermediateFrames": 9,
+      "first": {
+        "x": 3,
+        "y": 3,
+        "moving": true
+      },
+      "last": {
+        "x": 4,
+        "y": 3,
+        "moving": false
+      }
+    },
+    {
+      "art": "procedural",
+      "intermediateFrames": 8,
+      "first": {
+        "x": 4.09481481516803,
+        "y": 3,
+        "moving": true
+      },
+      "last": {
+        "x": 5,
+        "y": 3,
+        "moving": false
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chrome, not native iOS Safari",
+    "Timing and contact checks are not a human feel preference test"
+  ]
+}

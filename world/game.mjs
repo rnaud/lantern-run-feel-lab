@@ -1,4 +1,4 @@
-import {VERSION,DIRS,occupants,key} from './generate.mjs?v=gen-3';
+import {VERSION,DIRS,occupants,key} from './generate.mjs?v=feel-3a';
 export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
 export function solved(area,s){return area.role==='lamps'?area.required.every(id=>s.lit.includes(id)):area.role==='stone'?s.solved.includes(area.id):true;}
 export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=a.tiles[y]?.[x];if(a.role==='crossing'&&a.bridgeCells.some(p=>p[0]===x&&p[1]===y)&&s.levers.includes(a.id))t='bridge';return t;}
@@ -8,7 +8,7 @@ export function walkable(world,s,x,y,areaId=s.area,ignoreStone=false){
  const door=a.links.find(l=>l.x===x&&l.y===y);if(door?.locked&&!solved(a,s))return false;
  return !objectsAt(world,s,x,y,areaId).some(o=>o.solid!==false&&!['socket','inlay','rug'].includes(o.type)&&!(ignoreStone&&o.type==='stone'));
 }
-export function enter(world,s,id,x,y){s.area=id;s.x=x;s.y=y;s.facing='up';if(!s.visited.includes(id))s.visited.push(id);const a=world.areas[id];s.message=a.hint||a.contract;s.event='enter';return s;}
+export function enter(world,s,id,x,y,facing='up'){s.area=id;s.x=x;s.y=y;s.facing=facing;if(!s.visited.includes(id))s.visited.push(id);const a=world.areas[id];s.message=a.hint||a.contract;s.event='enter';return s;}
 export function step(world,old,action){
  const s=structuredClone(old),a=world.areas[s.area];s.event='';
  if(action==='reset'){
@@ -20,7 +20,10 @@ export function step(world,old,action){
  if(DIRS[action]){
   s.facing=action;const [dx,dy]=DIRS[action],x=s.x+dx,y=s.y+dy;
   const link=a.links.find(l=>l.x===s.x&&l.y===s.y&&l.dir===action);
-  if(link){if(link.locked&&!solved(a,s)){s.message=a.hint;s.event='blocked';return s;}return enter(world,s,link.to,...link.spawn);}
+  if(link){if(link.locked&&!solved(a,s)){s.message=a.hint;s.event='blocked';return s;}return enter(world,s,link.to,...link.spawn,action);}
+  // A facade stays solid; only walking up into its front doorway enters.
+  const building=a.objects.find(o=>o.to&&o.doorX===x&&o.doorY===y);
+  if(building&&action==='up'){s.steps++;return enter(world,s,building.to,5,6);}
   const at=objectsAt(world,s,x,y).find(o=>o.type==='stone');
   if(at){const nx=x+dx,ny=y+dy;if(!walkable(world,s,nx,ny,s.area,true)||a.links.some(l=>l.x===nx&&l.y===ny)){s.event='bump';return s;}s.stones[a.id]={x:nx,y:ny};s.event='push';const socket=a.objects.find(o=>o.type==='socket');if(socket.x===nx&&socket.y===ny&&!s.solved.includes(a.id)){s.solved.push(a.id);s.message='Stone meets socket. The exit stays open.';s.event='solve';}}
   if(walkable(world,s,x,y)){s.x=x;s.y=y;s.steps++;if(s.area==='world'){const cell=key(Math.floor(x/10),Math.floor(y/8));if(!s.seen.includes(cell))s.seen.push(cell);}}
@@ -30,7 +33,7 @@ export function step(world,old,action){
  if(action!=='act')return s;
  const [dx,dy]=DIRS[s.facing],x=s.x+dx,y=s.y+dy;
  let o=objectsAt(world,s,x,y).find(o=>o.type!=='rug'&&o.type!=='flowers'&&o.type!=='moth'&&o.type!=='inlay');
- if(!o){s.message='Face a doorway, villager, brazier, switch, chest, or bell and press Action.';return s;}
+ if(!o){s.message='Walk into front doorways to enter. Face a villager, brazier, switch, chest, or bell and press Action.';return s;}
  if(o.to){if(x!==o.doorX||y!==o.doorY){s.message='The entrance is on the front of the building.';return s;}return enter(world,s,o.to,5,6);}
  if(o.type==='brazier'){
   if(!s.lit.includes(o.id)){s.lit.push(o.id);s.event='light';s.message=solved(a,s)?'Both lights answer. The barred exit opens.':'One brazier wakes. Find its partner.';if(solved(a,s))s.event='solve';}else s.message='The flame stays lit, even when you leave.';

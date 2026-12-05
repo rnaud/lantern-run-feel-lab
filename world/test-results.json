@@ -15,7 +15,7 @@
     {
       "preset": "lantern",
       "seed": "lantern-valley",
-      "actions": 518,
+      "actions": 514,
       "landmarks": [
         {
           "name": "Fernhollow",
@@ -58,7 +58,7 @@
     {
       "preset": "lab",
       "seed": "far-fields",
-      "actions": 464,
+      "actions": 460,
       "landmarks": [
         {
           "name": "Fernhollow",
@@ -96,7 +96,7 @@
     {
       "preset": "rooms",
       "seed": "hearthwood",
-      "actions": 550,
+      "actions": 546,
       "landmarks": [
         {
           "name": "Honeymead",
@@ -139,7 +139,7 @@
     {
       "preset": "dungeon",
       "seed": "rainbell-isles",
-      "actions": 560,
+      "actions": 556,
       "landmarks": [
         {
           "name": "Mossmere",
@@ -172,7 +172,7 @@
     {
       "preset": "conservatory",
       "seed": "fivefold-wilds",
-      "actions": 468,
+      "actions": 464,
       "landmarks": [
         {
           "name": "Honeymead",

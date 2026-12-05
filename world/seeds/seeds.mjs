@@ -1,8 +1,8 @@
-import {generate} from '../generate.mjs?v=gen-3';
-import {initial} from '../game.mjs?v=gen-3';
-import {createRenderer} from '../art.mjs?v=gen-3';
-import {loadReferenceArt} from '../reference-art.mjs?v=gen-3';
-import {describeWorld} from '../metrics.mjs?v=gen-3';
+import {generate} from '../generate.mjs?v=feel-3a';
+import {initial} from '../game.mjs?v=feel-3a';
+import {createRenderer} from '../art.mjs?v=feel-3a';
+import {loadReferenceArt} from '../reference-art.mjs?v=feel-3a';
+import {describeWorld} from '../metrics.mjs?v=feel-3a';
 const grid=document.querySelector('#worlds'),status=document.querySelector('#status');
 const skin=await loadReferenceArt();
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};

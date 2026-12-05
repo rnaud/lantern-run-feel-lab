@@ -1,8 +1,8 @@
 // Original world grammar: global terrain → connected routes → settlements →
 // assemblies. Pixel detail never decides a route or a puzzle dependency.
-import {hash,rng} from './seed.mjs?v=gen-3';
-import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=gen-3';
-import {buildRoutes} from './routes.mjs?v=gen-3';
+import {hash,rng} from './seed.mjs?v=feel-3a';
+import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=feel-3a';
+import {buildRoutes} from './routes.mjs?v=feel-3a';
 export {hash,rng,WIDTH,HEIGHT};
 export const VERSION='wayfarer-3', RW=10, RH=8;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
