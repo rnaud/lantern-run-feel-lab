@@ -1,0 +1,109 @@
+{
+  "tree": {
+    "x": 0,
+    "w": 32,
+    "h": 32,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        37,
+        38
+      ],
+      [
+        39,
+        40
+      ]
+    ],
+    "removed_border_color": [
+      255,
+      255,
+      140,
+      255
+    ]
+  },
+  "bush": {
+    "x": 32,
+    "w": 16,
+    "h": 16,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        92
+      ]
+    ],
+    "removed_border_color": [
+      255,
+      255,
+      140,
+      255
+    ]
+  },
+  "rock": {
+    "x": 64,
+    "w": 16,
+    "h": 16,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        32
+      ]
+    ],
+    "removed_border_color": [
+      255,
+      255,
+      140,
+      255
+    ]
+  },
+  "well": {
+    "x": 96,
+    "w": 16,
+    "h": 16,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        97
+      ]
+    ],
+    "removed_border_color": [
+      255,
+      255,
+      140,
+      255
+    ]
+  },
+  "sign": {
+    "x": 128,
+    "w": 16,
+    "h": 16,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        212
+      ]
+    ],
+    "removed_border_color": [
+      255,
+      255,
+      140,
+      255
+    ]
+  },
+  "flowers": {
+    "x": 160,
+    "w": 16,
+    "h": 16,
+    "context": "ow-00-a1",
+    "objects": [
+      [
+        68
+      ]
+    ],
+    "removed_border_color": [
+      99,
+      189,
+      33,
+      255
+    ]
+  }
+}

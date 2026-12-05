@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "seeds": 200,
+  "trees": 4858,
+  "shrubs": 21858,
+  "rocks": 29054,
+  "checks": [
+    "Whole nonoverlapping tree footprints; every wall covered once",
+    "No arid tall grass or lush kit selection",
+    "Enemy extraction records explicit graphics slots and ROM-byte equality"
+  ],
+  "limits": [
+    "Extraction proof is recorded by the ROM exporter; this test does not rerun the emulator",
+    "Rendered layering and appearance are checked separately"
+  ]
+}

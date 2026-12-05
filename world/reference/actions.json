@@ -1,5 +1,27 @@
 {
-  "version": "ladx-actions-1",
+  "version": "ladx-actions-2",
+  "enemy_verification": {
+    "octorok": {
+      "context": "ow-00-f0",
+      "entity_type": 9,
+      "slot": 2,
+      "sheet": 227,
+      "rom_bank": 50,
+      "rom_row": 35,
+      "vram_matches_rom": true,
+      "sha256": "b9bcee3cc58158fb22855af802ece9fb6645cc4d10686bab3cf74c080d09619d"
+    },
+    "moblin": {
+      "context": "ow-00-42",
+      "entity_type": 11,
+      "slot": 2,
+      "sheet": 124,
+      "rom_bank": 49,
+      "rom_row": 60,
+      "vram_matches_rom": true,
+      "sha256": "8d839fcf13fdd1027ff4dcfbe82bcd897a39ba50b952b826127c8d764b3f3432"
+    }
+  },
   "rom_sha256": "5dee5816ed9b46cfc4a2d94f275e555dd3c5080eca00ded975a41a881a6d4c06",
   "source_commit": "2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03",
   "sprites": {
@@ -312,27 +334,27 @@
     "moblin-up-0": {
       "index": 34,
       "bbox": [
-        25,
         24,
-        39,
+        24,
+        40,
         40
       ]
     },
     "moblin-up-1": {
       "index": 35,
       "bbox": [
-        25,
         24,
-        39,
+        24,
+        40,
         40
       ]
     },
     "moblin-left-0": {
       "index": 36,
       "bbox": [
-        25,
         24,
-        39,
+        24,
+        40,
         40
       ]
     },
@@ -348,9 +370,9 @@
     "moblin-right-0": {
       "index": 38,
       "bbox": [
-        25,
         24,
-        39,
+        24,
+        40,
         40
       ]
     },
@@ -1308,5 +1330,5 @@
       64
     ]
   },
-  "method": "Sword: original runtime OAM/VRAM and CGB palettes after documented overworld debug load, sword equipment and clear actor state; capture frames 1,4,8 of a normal A tap. Enemy pairs: original source variant tables with VRAM/palettes from loaded native enemy rooms. Grass: source-defined foreground OAM pair. Transparent 64px slots retain native pixel size and a 24,24 body anchor."
+  "method": "Sword: original runtime OAM/VRAM and CGB palettes after documented overworld debug load, sword equipment and clear actor state; capture frames 1,4,8 of a normal A tap. Enemy pairs: explicit sprite-sheet rooms F0/42; slot 2 loaded through native VBlank routine and byte-verified against ROM sheet E3/7C before composition. Previous room-40 KEEP_CURRENT extraction was invalid for Moblin graphics. Grass: source-defined foreground OAM pair. Transparent 64px slots retain native pixel size and a 24,24 body anchor."
 }

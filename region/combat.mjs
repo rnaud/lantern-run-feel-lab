@@ -1,7 +1,7 @@
 // Adaptation of LADX AnimateRoamingEnemy (03:583C), with bounded local patrols.
 // Original 4-bit fractional velocities: $08 = .5 px/tick; $20 = 2 px/tick.
-import {DIRS} from './generate.mjs?v=dense-1';
-import {walkable,tileAt} from './physics.mjs?v=dense-1';
+import {DIRS} from './generate.mjs?v=quality-2';
+import {walkable,tileAt} from './physics.mjs?v=quality-2';
 import {SWORD_BOXES} from '../world/action-data.mjs?v=combat-5';
 export const TICK_MS=1000/60,SWING_TICKS=14;
 export const swordPhase=t=>t<3?0:t<6?1:2;

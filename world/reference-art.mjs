@@ -1,15 +1,15 @@
 // Original color pixels, assembled for the generated world's existing footprints.
 // Object IDs are context dependent: never choose randomly from the atlas.
-import {tileAt,solved} from './game.mjs?v=combat-5';
-import {shoreQuarters,grassQuarters} from './terrain.mjs?v=combat-5';
-import {biomeAt,isRestored} from './biomes.mjs?v=combat-5';
+import {tileAt,solved} from './game.mjs?v=quality-2';
+import {shoreQuarters,grassQuarters} from './terrain.mjs?v=quality-2';
+import {biomeAt,isRestored} from './biomes.mjs?v=quality-2';
 const OUT='ow-00-a1',WATER='ow-00-81',BANK='ow-00-a1',HOUSE='in-10-a3';
 const rooms={root:'in-01-36',water:'in-03-7a',bell:'in-05-d4'};
 export const REFERENCE_ROLES=['tree','house','shrine','keeper','cat','moth','flowers','well','bell','sign','bed','rug','table','urn','banner','inlay','brazier','stone','socket','lever','chest','seal','return','rock','waystone'];
 export async function loadReferenceArt(){
  const root=new URL('./reference/',import.meta.url);
- const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name+'?v=combat-5',root);});
- const [data,tiles,sprites,actions,actionImage,banks]=await Promise.all([fetch(new URL('atlas.json?v=combat-5',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png'),fetch(new URL('actions.json?v=combat-5',root)).then(r=>r.json()),loadImage('actions.png'),loadImage('banks.png')]);
+ const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name+'?v=quality-2',root);});
+ const [data,tiles,sprites,actions,actionImage,banks]=await Promise.all([fetch(new URL('atlas.json?v=quality-2',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png'),fetch(new URL('actions.json?v=quality-2',root)).then(r=>r.json()),loadImage('actions.png'),loadImage('banks.png')]);
  function index(c,i,x,y,sx=0,sy=0,w=16,h=16){c.drawImage(tiles,i%32*16+sx,Math.floor(i/32)*16+sy,w,h,Math.round(x),Math.round(y),w,h);}
  function block(c,context,id,x,y,time=0,animated=false){const frames=animated&&data.animations[context]?.[id],i=frames?frames[Math.floor(time/160)%frames.length]:data.contexts[context].objects[id];index(c,i,x,y);}
  function actor(c,id,x,y,trim){const s=data.sprites[id],h=trim??s.h;c.drawImage(sprites,id%16*32,Math.floor(id/16)*32,s.w,h,Math.round(x+(16-s.w)/2),Math.round(y+16-h),s.w,h);}

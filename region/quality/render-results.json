@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "seeds": [
+    "lantern-valley",
+    "fern-fold",
+    "salt-garden",
+    "amber-crossing",
+    "moss-return",
+    "wren-hollow",
+    "quiet-reeds",
+    "little-frontier"
+  ],
+  "screens": 128,
+  "treeBankPixelsChecked": 933,
+  "mismatches": 0,
+  "browserErrors": 0,
+  "limits": [
+    "Static fixtures exercise the real renderer; visual judgment is manual, not inferred from this assertion"
+  ]
+}

@@ -32,7 +32,7 @@ export function generate(seed='lantern-valley'){
   if(c.biome==='wetland'||c.biome==='coast')for(let y=oy;y<oy+8;y++)for(let x=ox;x<ox+10;x++)put(x,y,'water');
   for(let y=c.top;y<=c.bottom;y++)for(let x=c.left;x<=c.right;x++)if(!((x===c.left||x===c.right)&&(y===c.top||y===c.bottom)&&r()<.75))put(x,y,['desert','coast'].includes(c.biome)?'sand':r()<.35?'lush':'grass');
   for(let x=c.left;x<=c.right;x++)put(x,c.y,'grass');for(let y=c.top;y<=c.bottom;y++)put(c.x,y,'grass');
-  if(c.role==='garden')for(let y=c.top+1;y<c.bottom;y++)for(let x=c.left+1;x<c.right;x++)if(x!==c.x)put(x,y,'tallgrass');
+  if(c.role==='garden'&&!['desert','coast'].includes(c.biome))for(let y=c.top+1;y<c.bottom;y++)for(let x=c.left+1;x<c.right;x++)if(x!==c.x)put(x,y,'tallgrass');
  }
  // Shared edge contracts: both screens agree on the same two-cell opening.
  for(const e of edges){const p=cells[e.a],q=cells[e.b],horizontal=p.cy===q.cy,offset=horizontal?([p.role,q.role].some(role=>['village','summit'].includes(role))?5:3+Math.floor(r()*2)):4+Math.floor(r()*2),points=[];

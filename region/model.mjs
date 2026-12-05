@@ -1,5 +1,5 @@
-import {VERSION} from './generate.mjs?v=dense-1';
-import {objects,fits,DIRS,resetController} from './physics.mjs?v=dense-1';
+import {VERSION} from './generate.mjs?v=quality-2';
+import {objects,fits,DIRS,resetController} from './physics.mjs?v=quality-2';
 export function initial(w){return {version:VERSION,seed:w.seed,area:'world',...w.start,facing:'down',health:6,maxHealth:6,abilities:[],opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};}
 export function focus(w,s){const [dx,dy]=DIRS[s.facing];return objects(w,s).filter(o=>['chest','keeper','sign','bed','bell','seal','stone','well'].includes(o.type)).map(o=>({...o,d:Math.hypot(o.x-s.x,o.y-s.y),dot:(o.x-s.x)*dx+(o.y-s.y)*dy})).filter(o=>o.d<1.65&&o.dot>.2).sort((a,b)=>a.d-b.d)[0];}
 export function interact(w,s){const o=focus(w,s);if(!o){s.message='Face a chest, villager, sign, bed or bell and press A.';return '';}

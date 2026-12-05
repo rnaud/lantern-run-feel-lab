@@ -1,6 +1,6 @@
 # The Folded Vale
 
-[Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Full atlas](screenshots/atlas.png) · [Eight seed previews](screenshots/seed-gallery.png) · [Previous large worlds and saves](../world/legacy.html)
+[Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Before/after and eight-seed scenery review](quality/) · [Full atlas](screenshots/atlas.png) · [Eight seed previews](screenshots/seed-gallery.png) · [Previous large worlds and saves](../world/legacy.html)
 
 A complete, compact 4×4-screen adventure: leave a village, find a feather, jump broken paths, enter an elevated shrine, push a counterweight onto its socket, take the relic and return to ring the village bell. An optional gated orchard grants an extra heart. All five main pages run this version with different default seeds. The original color assets and three-pose sword are retained.
 
@@ -48,7 +48,7 @@ Combat retains the prior [source-derived timing and artwork](../world/action-stu
 | `physics.mjs` | Feet collision, continuous movement, jump buffer/arc/landing, sliding blocks and automatic doors |
 | `model.mjs` | Inventory, interactions, puzzle/relic completion, healing and save validation |
 | `combat.mjs` | Original-sprite sword and enemy simulation adapted to continuous positions, cover and patrol bounds |
-| `art.mjs` | Native forest/pit tiles, jumping presentation, atlas labels and shared renderer adapter |
+| `art.mjs`, `visual-rules.mjs` | Verified terrain kits, complete foreground assemblies, coherent grass fields, jumping presentation and atlas labels |
 | `app.mjs`, `style.css` | Fixed clock, keyboard/touch controls, saves, map, seed comparison, responsive UI and audio routing |
 | `route-tools.mjs` | Test-only state-aware pathfinding with explicit jump edges |
 | `test-generation.mjs` | 200 seeded graphs, prerequisite checks, optional rewards, reachability and actual shortcut distances |
@@ -64,6 +64,8 @@ Serve the repository root on port 8765, then run:
 node region/test-generation.mjs
 node region/test-controller.mjs
 node region/test-encounters.mjs
+node region/test-visual-rules.mjs
+CDP_URL=http://127.0.0.1:9339 node region/capture-quality.mjs
 CDP_URL=http://127.0.0.1:9339 node region/test-browser.mjs
 ```
 
@@ -72,3 +74,11 @@ Use a dedicated Chrome profile for browser tests: they reset their test-seed sav
 [Generation results](generation-results.json): 200 distinct graphs; feather reachable before jumping; shrine and optional reward inaccessible before the feather and reachable afterward; all sixteen cells accessible after unlock. Extra connections save **26–72 traversable tile steps** compared with the same generated terrain with those shortcuts closed. This is a route-length comparison, not measured player travel time or a fun score.
 
 [Controller results](controller-results.json) · [Encounter results](encounter-results.json) · [Browser results](browser-results.json). Native iOS Safari, audio listening quality, first-time wayfinding and human preferences remain untested. Continuous movement and dense layouts are implemented hypotheses to judge in play, not proof that the skills improve enjoyment.
+
+## Visual release check
+
+The previous functional checks missed visible defects. This revision corrects a stale Moblin graphics slot, incomplete tree assemblies, shoreline overlays on vegetation and incompatible biome graphics contexts. See [quality review](quality/), [render assertions](quality/render-results.json) and [200-seed assembly checks](quality/rule-results.json).
+
+The review covers all sixteen screens in each of eight fixed seeds (128 rendered screens), plus all directional enemy frames and a matched default atlas. A shoreline fixture verifies that all 933 opaque tree pixels survive the final render. Static render fixtures do not replace the keyboard journey test. Future visual changes must regenerate and **inspect** these images at native/integer-scaled size; successful generation tests alone do not establish art quality.
+
+Remaining design limitations: many clearing outlines and obstacle bands still reveal the coarse screen grid; the two temperate biomes share a color kit; cliffs and buildings use a limited vocabulary. Those are opportunities for further layout/art direction work, not claims of original-game quality.
