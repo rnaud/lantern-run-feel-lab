@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';import {writeFileSync} from 'node:fs';
+import {generate} from './generate.mjs';import {initial} from './model.mjs';import {createCombat,startSword,tickCombat} from './combat.mjs';import {walkable} from './physics.mjs';
+const w=generate('encounter-fixture'),s=initial(w);w.areas.world.tiles=Array.from({length:32},()=>Array(40).fill('grass'));w.areas.world.objects=[];w.safeZones=[];w.encounters=[{id:'sentry',x:14,y:10,kind:'moblin',seed:42,arena:{x:9,y:8,w:10,h:8},role:'sentry'}];s.x=10;s.y=10;s.facing='right';let c=createCombat(w,s);c.grace=0;const e=c.enemies[0];
+for(let i=0;i<44;i++)tickCombat(w,s,c);assert.equal(c.projectiles.length,0);tickCombat(w,s,c);assert.equal(c.projectiles.length,1,'Newly revealed sentry has 45 ticks before its first shot');assert.equal(e.x,14,'Sentry holds its lane');
+// Solid cover interrupts the actual firing ray, not just the appearance.
+c=createCombat(w,s);w.areas.world.tiles[10][12]='wall';for(let i=0;i<55;i++)tickCombat(w,s,c);assert.equal(c.projectiles.length,0);w.areas.world.tiles[10][12]='grass';
+// Leaving the arena cannot pull a patrol across the whole map.
+c=createCombat(w,s);const enemy=c.enemies[0];enemy.role='patrol';enemy.onScreen=true;enemy.state='walk';enemy.timer=200;enemy.facing='right';enemy.x=17.95;enemy.homeX=17;for(let i=0;i<100;i++)tickCombat(w,s,c,{x:16,y:10});assert(enemy.x<18);
+c.enemies=[];c.grace=0;c.hurt=0;c.projectiles=[{kind:'rock',x:s.x,y:s.y,facing:'left',life:30}];tickCombat(w,s,c,{x:s.x,y:s.y,height:8});assert.equal(s.health,6,'Airborne body clears low projectile');
+c.projectiles=[{kind:'rock',x:s.x,y:s.y,facing:'left',life:30}];tickCombat(w,s,c,{x:s.x,y:s.y,height:0});assert.equal(s.health,5,'Same projectile hits grounded body');
+// A committed sword still connects at a fractional player position.
+s.x=10.25;s.y=10;c=createCombat(w,s);c.enemies[0].x=11.65;c.enemies[0].y=10;c.enemies[0].state='pause';c.enemies[0].timer=90;startSword(s,c);for(let i=0;i<14;i++)tickCombat(w,s,c);assert.equal(c.enemies[0].hp,1);assert.equal(c.sword,null);
+const result={passed:true,checks:['Sentry first shot is delayed 45 ticks after activation; its lane stays anchored','Solid cover blocks firing; patrols stay inside their authored arena','Jump apex clears a low projectile while the same grounded overlap damages','A sword swing hits a target once from a fractional player position'],limits:['Encounter placement and timings are original adaptations using original sprite frames, not a complete disassembly port','Human readability and preferred difficulty still need playtesting']};writeFileSync(new URL('./encounter-results.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(result);

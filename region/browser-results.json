@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual keyboard short presses move a fraction of a tile and stop on release",
+    "Feather acquired through ordinary keyboard navigation and interaction",
+    "Complete browser journey jumps real gaps, walks into the shrine, slides the block, takes the relic and returns to ring the bell with encounters active",
+    "Save/reload preserves the completed journey and fractional position",
+    "Pausing mid-jump freezes simulation; resuming finishes the same jump",
+    "Eight distinct seed atlas previews; 390px touch jump and selection guards; 320px layout without overflow"
+  ],
+  "limitations": [
+    "Headless Chrome with actual keyboard and emulated touch; not native iOS Safari",
+    "Full-route completion does not establish newcomer readability or fun"
+  ]
+}

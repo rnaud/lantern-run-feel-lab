@@ -77,5 +77,5 @@ export async function loadReferenceArt(){
  function hero(c,x,y,{facing='down',frame=0}={}){const frames=data.hero[facing].slice(0,2);actor(c,frames[frame%frames.length],x,y);}
  function action(c,name,x,y){const f=actions.sprites[name];if(!f)throw Error('Missing action sprite '+name);c.drawImage(actionImage,f.index%8*64,Math.floor(f.index/8)*64,64,64,Math.round(x)-24,Math.round(y)-24,64,64);}
  function shore(c,a,x,y){for(const {q,id}of shoreQuarters(a,x,y)){const dx=q%2*8,dy=Math.floor(q/2)*8;c.drawImage(banks,(id-0x0f)*16+dx,dy,8,8,x*16+dx,y*16+dy,8,8);}}
- return {tile,object,hero,action,shore,data,actions};
+ return {tile,object,hero,action,shore,data,actions,block};
 }

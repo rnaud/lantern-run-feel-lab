@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "All five main entry points load the same region geometry for the same seed",
+    "Previous larger-world engine remains playable with its original save namespace and sword controls",
+    "Mobile action targets are at least 44px with labels below their buttons"
+  ]
+}

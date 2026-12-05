@@ -1,5 +1,7 @@
 # Seeded worlds and an art comparison
 
+This is the previous larger-world engine, now available at [legacy.html](legacy.html). Its saves and features remain intact. The main pages run the [compact region experiment](../region/README.md).
+
 Each seed generates an 80×64 world with two to four villages, two enterable houses per village, and three shrines containing five to seven rooms each. All five main demo pages share the engine; the same seed means the same geography. A seed changes the geographic family and its continuous parameters, landmark relationships, routes, vegetation and dungeon arrangement. The world atlas and shrine chart show the actual generated spaces.
 
 [Compare seeds](seeds/) · [Research, generation rules and limits](generation.md)

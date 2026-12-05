@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Sentry first shot is delayed 45 ticks after activation; its lane stays anchored",
+    "Solid cover blocks firing; patrols stay inside their authored arena",
+    "Jump apex clears a low projectile while the same grounded overlap damages",
+    "A sword swing hits a target once from a fractional player position"
+  ],
+  "limits": [
+    "Encounter placement and timings are original adaptations using original sprite frames, not a complete disassembly port",
+    "Human readability and preferred difficulty still need playtesting"
+  ]
+}

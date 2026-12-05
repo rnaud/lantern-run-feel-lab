@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Ten actual controller tours acquire the feather, jump gates, walk through shrine doors, slide the block onto its socket, collect the relic and ring the home bell",
+    "60 pixels/s cardinal and normalized diagonal speed, stopping on release and one-tick reversal; no tile-sized movement commitment",
+    "No crossing before the feather; a one-tile gap succeeds; a four-tile gap fails and restores the exact safe takeoff pose",
+    "Jump retains wall collision and expired jump presses cannot trigger after a long attack",
+    "Identical controller and combat state at 30, 60 and 120 Hz render schedules"
+  ],
+  "limits": [
+    "Model input traces verify mechanics and complete routes; they do not measure human preference or native touch behavior"
+  ]
+}

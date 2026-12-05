@@ -1,0 +1,10 @@
+{
+  "worlds": 200,
+  "distinctGraphs": 200,
+  "shortcuts": 453,
+  "returnRouteTilesSaved": {
+    "min": 26,
+    "max": 72
+  },
+  "passed": true
+}
