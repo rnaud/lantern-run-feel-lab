@@ -3,7 +3,7 @@ import {writeFileSync} from 'node:fs';
 import {browser} from './browser-tools.mjs';
 import {walkable} from './game.mjs';
 import {DIRS} from './generate.mjs';
-const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/';
+const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/world/legacy.html';
 try{
  await b.navigate(base+'?seed=save-migration-check');
  await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');

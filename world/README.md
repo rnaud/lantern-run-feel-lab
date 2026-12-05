@@ -54,7 +54,7 @@ node world/test-quality.mjs
 node world/test-diversity.mjs
 ```
 
-For browser checks, launch isolated Chrome with remote debugging, then run `test-browser.mjs`, `test-feel-browser.mjs`, `test-living-browser.mjs`, `test-action-browser.mjs`, `test-action-render.mjs`, `test-save-input-browser.mjs`, `test-reference.mjs` and `test-gallery.mjs` sequentially. `CDP_URL` selects the browser endpoint (default port 9337); `WORLD_URL` selects the game (default port 8765). The browser test clears world saves in that test profile; use a dedicated profile. Desktop and mobile emulation are covered; native iOS Safari is not.
+For browser checks, launch isolated Chrome with remote debugging, then run `test-browser.mjs`, `test-feel-browser.mjs`, `test-living-browser.mjs`, `test-action-browser.mjs`, `test-action-render.mjs`, `test-save-input-browser.mjs`, `test-reference.mjs` and `test-gallery.mjs` sequentially. `CDP_URL` selects the browser endpoint (default port 9337); `WORLD_URL` selects the game. Legacy interaction scripts default to `http://127.0.0.1:8765/world/legacy.html`; atlas/reference scripts use the repository root on port 8765. The browser test clears world saves in that test profile; use a dedicated profile. Desktop and mobile emulation are covered; native iOS Safari is not.
 
 ## Art, saves and limits
 

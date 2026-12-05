@@ -4,7 +4,7 @@ import {browser} from './browser-tools.mjs';
 import {generate} from './generate.mjs';
 import {initial,step} from './game.mjs';
 import {pathTo,tour} from './route-tools.mjs';
-const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/';
+const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/world/legacy.html';
 try{
  await b.navigate(base+'?seed=lantern-valley');await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');await b.wait(150);
  const w=generate(),house=w.areas.world.objects.find(o=>o.type==='house');

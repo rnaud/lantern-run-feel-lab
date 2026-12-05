@@ -5,7 +5,7 @@ import {pathTo} from './route-tools.mjs';
 import {walkable} from './game.mjs';
 import {DIRS} from './generate.mjs';
 import {SWORD_BOXES} from './action-data.mjs';
-const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/',checks=[];
+const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/world/legacy.html',checks=[];
 const waitStep=async()=>b.wait(await b.ev('wayfarer.snapshot().stepMs+30'));
 try{
  await b.navigate(base+'?seed=lantern-valley');await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');await b.wait(300);
