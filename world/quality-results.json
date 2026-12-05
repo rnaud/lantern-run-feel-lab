@@ -6,7 +6,7 @@
   "maxBridgeLength": 5,
   "thinWaterCells": 0,
   "cliffCells": 15000,
-  "wayposts": 677,
+  "wayposts": 680,
   "checks": [
     "Every cliff belongs to a two-row terrace face with reachable stairs and an apron",
     "Every bridge is a straight crossing landing on both banks; no roads run along water",
@@ -14,7 +14,7 @@
     "Every planned road remains traversable after houses and props are assembled",
     "River and sea remain one connected water body",
     "All world presets contain short grass, bounded lush patches and tall grass",
-    "Fork signs have reachable interaction stances"
+    "Every village, shrine and fork sign has a reachable interaction stance"
   ],
   "limitations": [
     "Finite seed sample",

@@ -1,4 +1,4 @@
-import {VERSION,DIRS,occupants,key} from './generate.mjs?v=terrain-2';
+import {VERSION,DIRS,occupants,key} from './generate.mjs?v=terrain-2b';
 export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
 export function solved(area,s){return area.role==='lamps'?area.required.every(id=>s.lit.includes(id)):area.role==='stone'?s.solved.includes(area.id):true;}
 export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=a.tiles[y]?.[x];if(a.role==='crossing'&&y===4&&x>=3&&x<=6&&s.levers.includes(a.id))t='bridge';return t;}

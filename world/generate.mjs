@@ -91,7 +91,7 @@ export function generate(seed='lantern-valley',preset='lantern'){
  // Clearings can leave one-cell water notches at the coastline. Resolve the
  // material mask before routing; never draw two opposing banks into one cell.
  let changed=true;while(changed){changed=false;const fill=[];for(let y=1;y<HEIGHT-1;y++)for(let x=1;x<WIDTH-1;x++)if(a.water[y][x]&&((!a.water[y-1][x]&&!a.water[y+1][x])||(!a.water[y][x-1]&&!a.water[y][x+1])))fill.push([x,y]);for(const [x,y]of fill){a.water[y][x]=false;put(a,x,y,'grass');changed=true;}}
- // Minimum spanning tree provides connectivity; two extra edges create return loops.
+ // Minimum spanning tree provides connectivity; extra landmark connections may share corridors.
  const reached=[w.landmarks[0]],remaining=w.landmarks.slice(1),edges=[];
  while(remaining.length){let best;for(const from of reached)for(const to of remaining){const cost=distance(from,to);if(!best||cost<best.cost)best={from,to,cost};}edges.push(best);reached.push(best.to);remaining.splice(remaining.indexOf(best.to),1);}
  const extras=shuffled(w.landmarks.flatMap((p,i)=>w.landmarks.slice(i+1).map(q=>({from:p,to:q}))).filter(e=>!edges.some(k=>(k.from===e.from&&k.to===e.to)||(k.to===e.from&&k.from===e.to))),r).slice(0,2);edges.push(...extras);
@@ -138,7 +138,7 @@ export function generate(seed='lantern-valley',preset='lantern'){
   // Starting map node is on the bottom edge, so its first neighbor cannot be down.
   object(a,'shrine',p.x-1,p.y-3,{w:3,h:4,theme:d.theme,to:entry.id,doorX:p.x,doorY:p.y});
   for(let y=p.y-3;y<=p.y;y++)for(let x=p.x-1;x<=p.x+1;x++)put(a,x,y,'foundation');
-  put(a,p.x,p.y+1,'path');object(a,'sign',p.x+3,p.y+2,{text:`${p.name}. Two rooms ask for light and balance. A shrine relic waits beyond. Your lantern works on braziers; push stones by walking into them.`});
+  put(a,p.x,p.y+1,'path');object(a,'sign',p.x+3,p.y+1,{text:`${p.name}. Two rooms ask for light and balance. A shrine relic waits beyond. Your lantern works on braziers; push stones by walking into them.`});
  }
  // Fork signs refer to real destinations and sit on the shoulder of a junction.
  let signs=0;for(let yy=4;yy<44&&signs<4;yy++)for(let xx=4;xx<56&&signs<4;xx++){

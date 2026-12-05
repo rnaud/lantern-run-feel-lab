@@ -9,7 +9,8 @@
     "Reduced-motion idle image stays still",
     "Seed form changes the actual world and share URL; starts a new journey while preserving the previous seed\u2019s save",
     "All five existing demo entry points load their own generated world; each supports real keyboard house entry and interaction; no runtime exceptions",
-    "Final release graph uses one terrain-2 cache key for world modules and reference assets; movement and art switching verified after packaging"
+    "Final release graph uses one terrain-2b cache key for world modules and reference assets; movement and art switching verified after packaging",
+    "Final shrine sign moved off the cliff face onto upper ground; reached and read using 45 actual keyboard inputs"
   ],
   "limitations": [
     "Headless Chrome with mobile emulation; native iOS Safari not exercised",

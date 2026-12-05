@@ -9,7 +9,7 @@ The design starts with destinations and connected roads, reserves their approach
 | File | Contents |
 | --- | --- |
 | `terrain.mjs` | Shared material-neighborhood rules, shoreline joins and original grass-overlay quarter selection. |
-| `generate.mjs` | Seeded terrain, roads with loops, settlement assemblies, room layouts, object footprints, reciprocal exits and five presets. |
+| `generate.mjs` | Seeded terrain, connected roads and shared crossings, settlement assemblies, room layouts, object footprints, reciprocal exits and five presets. |
 | `game.mjs` | Pure state transitions, collision, pushing, gates, rewards, dialogue, return shortcuts, objectives and save validation. |
 | `art.mjs` | Procedural tile/object drawing plus shared camera, depth order, cached terrain, effects, HUD and atlas. Accepts either art renderer without changing simulation. |
 | `reference-art.mjs` | Curated original Zelda tile/sprite mappings, matching color contexts, native-size assemblies, directional hero frames and animated water/flowers. |
@@ -33,12 +33,12 @@ The reference art includes original palettes and multi-tile trees, roofs, house 
 
 Run `node world/test.mjs` from the repository root. For UI checks, run the local server and isolated Chrome with remote debugging on port 9337, then `node world/test-browser.mjs` and `node world/test-reference.mjs`. The browser test clears only this demo's world saves in that test profile. Do not use a browser profile containing journeys you want to keep.
 
-The 250-seed sample has 250 distinct overworld geometries and all 10 possible five-node shrine path shapes in the current grammar. It proves routes through all shrine puzzles and the final bell in that sample. The browser test completes a the default seed’s complete journey and enters a house in each of the other four worlds. Desktop and mobile-emulated views are inspected; native iOS Safari is not covered.
+The 250-seed sample has 250 distinct overworld geometries and all 10 possible five-node shrine path shapes in the current grammar. It proves routes through all shrine puzzles and the final bell in that sample. The browser test completes the default seed’s full journey and enters a house in each of the other four worlds. Desktop and mobile-emulated views are inspected; native iOS Safari is not covered.
 
 This is a small exploration prototype, not an unlimited dungeon generator. Shrine puzzles share a few templates. Long roads and repeated settlements remain visible layout hypotheses for human playtesting; terrain revision 2 makes their ground and elevation relationships more coherent. The art comparison does not establish which renderer players prefer, nor does automated completion establish fun. Local saves use `wayfarer:wayfarer-2:<preset>:<seed>`; archived A/B study ratings stay separate.
 
 Terrain revision 2 changes geometry and starts a separate journey for each seed. Old revision-1 saves remain in local storage and are not loaded into incompatible terrain. The original art/procedural art switch still preserves state within the same revision. The source art is shared, but the original world remains the stronger reference for distinctive places; see the [visual quality review](quality/).
 
-Runtime imports and atlas requests carry the same `terrain-2` release key. Bump that key together when publishing runtime changes so cached modules cannot mix old geometry with a new renderer.
+Runtime imports and atlas requests carry the same `terrain-2b` release key. Bump that key together when publishing runtime changes so cached modules cannot mix old geometry with a new renderer.
 
 `capture-quality.mjs --before` requires a server running the earlier `8bee21c` commit (set `QUALITY_URL`); it rejects the wrong generator version. The committed before captures are frozen evidence. Run without `--before` against the current local server for revised views.

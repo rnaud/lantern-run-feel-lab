@@ -1,7 +1,7 @@
-import {generate,PRESETS,DIRS,VERSION} from './generate.mjs?v=terrain-2';
-import {initial,step,objective,validateSave} from './game.mjs?v=terrain-2';
-import {createRenderer} from './art.mjs?v=terrain-2';
-import {loadReferenceArt} from './reference-art.mjs?v=terrain-2';
+import {generate,PRESETS,DIRS,VERSION} from './generate.mjs?v=terrain-2b';
+import {initial,step,objective,validateSave} from './game.mjs?v=terrain-2b';
+import {createRenderer} from './art.mjs?v=terrain-2b';
+import {loadReferenceArt} from './reference-art.mjs?v=terrain-2b';
 import {installControlGuards} from '../shared/controls.mjs';
 
 const base=new URL('../',import.meta.url),preset=document.body.dataset.world||'lantern',config=PRESETS[preset],paths={lantern:'',lab:'lab/',rooms:'rooms/',dungeon:'dungeon/',conservatory:'conservatory/'};
