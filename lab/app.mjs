@@ -1,7 +1,8 @@
+import {ART_REVISION} from '../shared/art.mjs';
 import {STUDIES,byId,REVISION,qualifies} from './catalog.mjs';
 import {create,step,DT,orderUnits,progress,skillOn} from './core.mjs';
 import {render} from './draw.mjs';
-const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),KEY='little-feel-lab-v2';
+const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),KEY='little-feel-lab-pixel-v1';
 const coin=()=>crypto.getRandomValues(new Uint8Array(1))[0]%2===0;
 let data;try{data=JSON.parse(localStorage.getItem(KEY));}catch{}
 if(!data||data.revision!==REVISION)data={revision:REVISION,participant:crypto.randomUUID(),studies:{},runs:[],sound:false,reducedEffects:matchMedia('(prefers-reduced-motion: reduce)').matches};
@@ -23,7 +24,7 @@ function cue(type){if(!data.sound||!audio||g.paused)return;const allowed=['hit',
 }
 function record(reason='ongoing'){
  if(!g?.started)return;
- const run={id:g.runId,study:current.id,label,version:REVISION,startedAt:g.startedAt,seconds:+g.time.toFixed(3),simulationSeconds:+g.simTime.toFixed(3),completed:g.won,reason,metrics:{...g.metrics},soundAtStart:g.soundAtStart,soundThroughout:g.soundThroughout,reducedEffectsAtStart:g.reducedAtStart,reducedEffectsEver:g.reducedEver,exposureAfterReveal:g.afterReveal,inputs:[...g.inputTypes]};
+ const run={artRevision:ART_REVISION,id:g.runId,study:current.id,label,version:REVISION,startedAt:g.startedAt,seconds:+g.time.toFixed(3),simulationSeconds:+g.simTime.toFixed(3),completed:g.won,reason,metrics:{...g.metrics},soundAtStart:g.soundAtStart,soundThroughout:g.soundThroughout,reducedEffectsAtStart:g.reducedAtStart,reducedEffectsEver:g.reducedEver,exposureAfterReveal:g.afterReveal,inputs:[...g.inputTypes]};
  const ix=data.runs.findIndex(r=>r.id===run.id);if(ix<0)data.runs.push(run);else data.runs[ix]=run;
  // Bound local storage; exports retain the most recent 500 attempts.
  if(data.runs.length>500)data.runs=data.runs.slice(-500);save();updateReadiness();

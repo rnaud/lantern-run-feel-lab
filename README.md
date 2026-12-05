@@ -1,5 +1,9 @@
 # Game Feel Lab
 
+All playable demos now share Rainbell's original procedural sprite and tile set. `dungeon/tiles.mjs` and `dungeon/materials.mjs` are the art sources; `shared/art.mjs` caches and scales them for Lantern Run, every Little Experiments game, and all four Room Workshop roles. See [shared art notes](shared/README.md) for mappings, animation adaptations and validation.
+
+The pixel-art release starts fresh A/B ratings so results from the previous presentation are not mixed into this comparison. Previous local records remain stored under their old keys; new runs include an art revision. Gameplay simulations and course geometry retain their existing behavior.
+
 **[Play Rainbell: a nine-screen pocket dungeon](https://rnaud.github.io/lantern-run-feel-lab/dungeon/).** Explore a connected shrine with original procedural pixel tiles, a lantern, a stone puzzle, reactive watchers, two hearths and a final bell. Includes local saves, a map, touch controls and optional synthesized audio. [Design notes, files and validation](dungeon/README.md).
 
 **[Play Little Experiments: the new eight-comparison lab](https://rnaud.github.io/lantern-run-feel-lab/lab/).** Five small games apply all ten generalized skills through focused A/B trials. Read the [study plan](STUDY.md) for coverage, fixed variables, measurements and how to analyze exported player results.

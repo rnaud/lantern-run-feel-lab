@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "identities": 26,
+  "parity": [
+    "movement",
+    "camera",
+    "audio"
+  ],
+  "contactSamples": 112,
+  "limitations": [
+    "Controlled browser render fixtures, not a human preference or motion-quality assessment",
+    "Contact samples check visible boot pixels against the simulation stance anchor"
+  ]
+}

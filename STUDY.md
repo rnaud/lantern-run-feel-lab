@@ -1,5 +1,7 @@
 # Little Experiments: study plan
 
+The shared Rainbell pixel-art release is `feel-lab-2.1-pixel`. All eight comparisons use the common sprite/tile source through `shared/art.mjs`. Simulations and layouts retain their behavior; art and its animation adapters have changed. Fresh local ratings keep these observations separate from the earlier presentation. [Art mappings and record handling](shared/README.md).
+
 [Play the new lab](https://rnaud.github.io/lantern-run-feel-lab/lab/). The original Lantern Run comparison remains available at the site root with its original controller implementations and skill snapshot.
 
 This collection tests concrete applications of ten skills through eight comparisons across five small games. Each pair uses the same objective and conventional baseline. It is not an independent with-skills/without-skills generation experiment: the same author knew the skills while writing both. Human preference has not yet been established.

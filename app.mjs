@@ -1,17 +1,18 @@
+import {ART_REVISION} from './shared/art.mjs';
 import {createGame,step,DT} from './engine.mjs';
 import {render} from './render.mjs';
-const $=s=>document.querySelector(s), KEY='lantern-feel-ab-v1';
+const $=s=>document.querySelector(s), KEY='lantern-feel-ab-pixel-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch{return {};}}
 const saved=load();
 const order=saved.mapping?.A===1||saved.mapping?.A===2?saved.mapping:(crypto.getRandomValues(new Uint8Array(1))[0]%2?{A:1,B:2}:{A:2,B:1});
-const data={version:1,mapping:order,ratings:saved.ratings||{A:{},B:{}},notes:saved.notes||{A:'',B:''},preference:saved.preference||'',runs:saved.runs||[],revealed:saved.revealed||false};
+const data={version:2,artRevision:ART_REVISION,mapping:order,ratings:saved.ratings||{A:{},B:{}},notes:saved.notes||{A:'',B:''},preference:saved.preference||'',runs:saved.runs||[],revealed:saved.revealed||false};
 const games={A:createGame(order.A),B:createGame(order.B)};
 let active=new URLSearchParams(location.search).get('game')==='B'?'B':'A';
 let input={left:false,right:false,held:false,pressed:false}, sound=false,audio,acc=0,last=0,overlayMode='start';
 const canvas=$('#game'),ctx=canvas.getContext('2d');
 const rows=[['response','Responsiveness'],['precision','Precision'],['fun','Fun']];
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));$('#saved').textContent='Saved on this device.';}catch{$('#saved').textContent='Storage unavailable. Download to keep your results.';}}
-function record(g){if(!g.started)return;const run={id:g.runId,game:g.label,seconds:+g.time.toFixed(3),completed:g.won,falls:g.falls,jumpPresses:g.presses,acceptedJumps:g.jumps,sparks:g.collected.filter(Boolean).length};const i=data.runs.findIndex(r=>r.id===run.id);if(i<0)data.runs.push(run);else data.runs[i]=run;persist();}
+function record(g){if(!g.started)return;const run={artRevision:ART_REVISION,id:g.runId,game:g.label,seconds:+g.time.toFixed(3),completed:g.won,falls:g.falls,jumpPresses:g.presses,acceptedJumps:g.jumps,sparks:g.collected.filter(Boolean).length};const i=data.runs.findIndex(r=>r.id===run.id);if(i<0)data.runs.push(run);else data.runs[i]=run;persist();}
 function clearInput(){input={left:false,right:false,held:false,pressed:false};acc=0;}
 function showOverlay(mode){overlayMode=mode;$('#overlay').hidden=false;const g=games[active];$('#overlay-title').textContent=mode==='won'?'A little light, delivered.':mode==='pause'?'Take a breath.':'Carry a little light.';$('#overlay-copy').innerHTML=mode==='won'?`Five sparks delivered in ${g.time.toFixed(1)} seconds.<br>${g.falls} ${g.falls===1?'fall':'falls'}. Rate how it felt, then try the other game.`:mode==='pause'?'Your place is saved for this visit.<br>Ready when you are.':'Gather five sparks. Cross the floating gardens.<br>Bring the beacon back to life.';$('#start').innerHTML=(mode==='won'?'Play again':mode==='pause'?'Continue':`Play Game ${active}`)+' <span>→</span>';$('#pause').disabled=!g.started||g.won;$('#pause').textContent=mode==='pause'?'Resume':'Pause';}
 function start(){let g=games[active];if(g.won){reset();g=games[active];}if(!g.started){g.started=true;g.label=active;g.runId=crypto.randomUUID();}g.paused=false;$('#overlay').hidden=true;$('#pause').disabled=false;$('#pause').textContent='Pause';clearInput();canvas.focus({preventScroll:true});$('#stage').scrollIntoView({block:'center',behavior:'instant'});unlockAudio();}
