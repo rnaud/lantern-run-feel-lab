@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "scope": "Six generalized skills applied to Rainbell; separate from previous frozen comparisons",
+  "files": [
+    {
+      "path": "skills/game-level-design/SKILL.md",
+      "sha256": "f77f7da4b3f367476f85a72fcc06d60f87f9f888fb7d898a1565919f103e0099"
+    },
+    {
+      "path": "skills/game-progression/SKILL.md",
+      "sha256": "9bc1b16313a9670a7d1e455f78228d3d3b4ce81e8148d0e8c6237939f8a7102f"
+    },
+    {
+      "path": "skills/game-movement-feel/SKILL.md",
+      "sha256": "a608db50810cbd00d12262e60b5f0d4e7064843e15259ea7aa1e0a3496e12ac3"
+    },
+    {
+      "path": "skills/game-camera-feel/SKILL.md",
+      "sha256": "62df46349c5b23b5429196907ded93a1ccb4e889e2cbedfe89d1ec87da359c91"
+    },
+    {
+      "path": "skills/game-animation-feel/SKILL.md",
+      "sha256": "1c8c9e6193d1af730dd93629e8e121791b87bb208507754735fdc26eb759192c"
+    },
+    {
+      "path": "skills/game-audio-feedback/SKILL.md",
+      "sha256": "7e8536db7228a154cdef33902df9cc58cc1be7cb0a572d6eab99b54038d49dca"
+    },
+    {
+      "path": "skills/game-level-design/references/room-grammar.md",
+      "sha256": "0c1eeb2256a8ed9294988e0f86b85ff11bcf75876167b16ff4c61244e62cc883"
+    }
+  ]
+}

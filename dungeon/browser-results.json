@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "Native 160×144 canvas with integer display scaling",
+    "Map opens with M, freezes game input and closes with Action",
+    "Entire nine-screen adventure completed through real keyboard input, including all moths, normal gates and the final bell",
+    "Mid-adventure reload restores lantern, room, position and puzzle state",
+    "Pause blocks movement and resumes correctly",
+    "Mobile uses 2× pixel scaling without page overflow; real touch movement and release verified",
+    "Reduced-motion setting loads and accepts movement",
+    "No JavaScript runtime exceptions; optional audio graph activated in a muted browser"
+  ],
+  "limitations": [
+    "Headless desktop Chrome; not physical handheld/mobile hardware",
+    "Scripted route is not a human readability or enjoyment study",
+    "Audio graph exercised while muted; listening and device latency not verified"
+  ]
+}

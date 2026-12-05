@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checks": [
+    "Nine complete routes: west-first, east-first and key-first across three art seeds; all nine rooms and three optional moths, no damage",
+    "Every route action preserves prior state and reloads from a valid save; world geometry stays unchanged",
+    "Bell gate checks all eight key/hearth combinations, consumes the key once, and permits return visits",
+    "Cornered stone is a real dead end; room reset restores solvability and keeps earned progression",
+    "Watchers warn before firing; dodging is safe; rescue preserves discoveries",
+    "Spring restores hearts; opened chest cannot duplicate a spent key",
+    "Malformed, incompatible and impossible-gate saves rejected; broken reciprocal connections detected"
+  ],
+  "routes": [
+    {
+      "seed": "rain-01",
+      "order": "west",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "rain-01",
+      "order": "east",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "rain-01",
+      "order": "key",
+      "steps": 159,
+      "inputs": 175
+    },
+    {
+      "seed": "fern-12",
+      "order": "west",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "fern-12",
+      "order": "east",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "fern-12",
+      "order": "key",
+      "steps": 159,
+      "inputs": 175
+    },
+    {
+      "seed": "tide-44",
+      "order": "west",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "tide-44",
+      "order": "east",
+      "steps": 145,
+      "inputs": 159
+    },
+    {
+      "seed": "tide-44",
+      "order": "key",
+      "steps": 159,
+      "inputs": 175
+    }
+  ],
+  "limitations": [
+    "Purposeful authored topology, not random dungeon layouts",
+    "Safe scripted routes do not establish novice clarity or fun",
+    "Pixel art is era-inspired, not hardware-exact"
+  ]
+}

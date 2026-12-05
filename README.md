@@ -1,5 +1,7 @@
 # Game Feel Lab
 
+**[Play Rainbell: a nine-screen pocket dungeon](https://rnaud.github.io/lantern-run-feel-lab/dungeon/).** Explore a connected shrine with original procedural pixel tiles, a lantern, a stone puzzle, reactive watchers, two hearths and a final bell. Includes local saves, a map, touch controls and optional synthesized audio. [Design notes, files and validation](dungeon/README.md).
+
 **[Play Little Experiments: the new eight-comparison lab](https://rnaud.github.io/lantern-run-feel-lab/lab/).** Five small games apply all ten generalized skills through focused A/B trials. Read the [study plan](STUDY.md) for coverage, fixed variables, measurements and how to analyze exported player results.
 
 The new implementation lives in `lab/`: `catalog.mjs` defines experiments, `core.mjs` runs the deterministic simulations, `draw.mjs` renders procedural art, and `app.mjs` handles input, sound, randomized labels and local ratings. `analyze-results.mjs` summarizes paired exports. Tests and their results are beside these files. No dependencies or build step are required.
