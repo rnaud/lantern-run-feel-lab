@@ -4,6 +4,14 @@
 
 The new implementation lives in `lab/`: `catalog.mjs` defines experiments, `core.mjs` runs the deterministic simulations, `draw.mjs` renders procedural art, and `app.mjs` handles input, sound, randomized labels and local ratings. `analyze-results.mjs` summarizes paired exports. Tests and their results are beside these files. No dependencies or build step are required.
 
+## Room Workshop
+
+**[Play Rooms with a reason](https://rnaud.github.io/lantern-run-feel-lab/rooms/)** — four original room grammars inspired by a [focused source study](rooms/RESEARCH.md). Try the seal, stone puzzle, reactive crossing and quiet reward. Turn on the design lens after playing to inspect purpose, cause/consequence and return state. Change seeds, export a blueprint, undo bad pushes and revisit completed rooms.
+
+`rooms/room-grammar.mjs` contains deterministic generation, the authoritative beat-based simulation and state-aware search. `draw.mjs` supplies original canvas art; `app.mjs` handles keyboard/touch input, undo, return visits, URL seeds and export. `skill-snapshot.json` records the level-design skill inputs. This is a small generator demonstration, separate from the frozen A/B experiments; it does not establish a measured preference benefit or generate a connected dungeon.
+
+Run `node rooms/test.mjs` for 512 seeded solutions and return routes plus negative fixtures. With an isolated Chrome debugging endpoint on port 9337 and the local server on 8765, run `node rooms/test-browser.mjs` for real keyboard/touch smoke tests and screenshots. [Simulation results](rooms/test-results.json) and [browser results](rooms/browser-results.json) state their limits. The sample spans 20 distinct geometries plus decorative variation, not 512 distinct puzzles.
+
 ## Original Lantern Run comparison
 
 Two separate playable builds of a small platformer use the same [prompt](PROMPT.txt), level, art and objective. A comparison page lets you switch between them or open either in its own tab. Identities are randomly assigned A/B once per browser and stay hidden until Reveal. Ratings, notes and run metrics stay in local storage and can be exported as JSON.

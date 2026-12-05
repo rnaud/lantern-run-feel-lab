@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "scope": "Level-design skill applied to an original room workshop; separate from previous frozen A/B snapshots",
+  "files": [
+    {
+      "path": "skills/game-level-design/SKILL.md",
+      "sha256": "f77f7da4b3f367476f85a72fcc06d60f87f9f888fb7d898a1565919f103e0099"
+    },
+    {
+      "path": "skills/game-level-design/references/puzzle-spaces.md",
+      "sha256": "5f33e0974978b2cb9145c1a20396b079cf0c4ee6b800e20d51c7bf73f0789572"
+    },
+    {
+      "path": "skills/game-level-design/references/room-grammar.md",
+      "sha256": "0c1eeb2256a8ed9294988e0f86b85ff11bcf75876167b16ff4c61244e62cc883"
+    },
+    {
+      "path": "skills/game-level-design/scripts/room-grammar.mjs",
+      "sha256": "1f52782ee77a4b7f6c733f2e2a01c8d3c762b686b0289b1a176e4e62eb462aec"
+    }
+  ],
+  "source_commit": "2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03"
+}

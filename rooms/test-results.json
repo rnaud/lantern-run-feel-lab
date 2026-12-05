@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": [
+    "512 deterministic generated rooms: safe completion and return, no room-data mutation",
+    "Cornered-stone state rejected; reset restores a valid route",
+    "Reactive trap warns on alignment, catches on the next beat, and preserves prior state for Undo",
+    "Closed gate blocks movement even with the reward collected",
+    "Invalid interaction terrain, blocked exit and missing puzzle actor rejected",
+    "Unknown role and action rejected"
+  ],
+  "counts": {
+    "relay": {
+      "seeds": 128,
+      "distinctLayouts": 4,
+      "longestSafeRoute": 15
+    },
+    "push": {
+      "seeds": 128,
+      "distinctLayouts": 4,
+      "longestSafeRoute": 11
+    },
+    "crossing": {
+      "seeds": 128,
+      "distinctLayouts": 10,
+      "longestSafeRoute": 13
+    },
+    "sanctuary": {
+      "seeds": 128,
+      "distinctLayouts": 2,
+      "longestSafeRoute": 9
+    }
+  },
+  "limitations": [
+    "No original-game runtime testing",
+    "Safe-route existence, not all-state recoverability",
+    "No human readability or preference results"
+  ]
+}

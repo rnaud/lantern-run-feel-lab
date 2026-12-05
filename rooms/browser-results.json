@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "relay: real keyboard completion and persistent return",
+    "push: real keyboard completion and persistent return",
+    "crossing: real keyboard completion and persistent return",
+    "sanctuary: real keyboard completion and persistent return",
+    "Undo restores exact preceding state",
+    "Design lens and current-state safe route",
+    "Seed and role survive URL reload",
+    "Mobile layout has no overflow; real touch moves exactly one cell",
+    "Reduced-motion preference loads without runtime error",
+    "No JavaScript runtime exceptions"
+  ],
+  "limitations": [
+    "Headless Chrome; not physical mobile hardware",
+    "Scripted input using solver witnesses, not human comprehension evidence",
+    "No audio in this prototype"
+  ]
+}
