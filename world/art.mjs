@@ -1,6 +1,7 @@
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
-import {hash,DIRS} from './generate.mjs?v=feel-3a';
-import {tileAt,solved,objectsAt} from './game.mjs?v=feel-3a';
+import {hash,DIRS} from './generate.mjs?v=living-4';
+import {tileAt,solved,objectsAt,visibleObjects} from './game.mjs?v=living-4';
+import {biomeAt} from './biomes.mjs?v=living-4';
 const INK='#293d42',CREAM='#fff0be';
 const palettes={green:['#254f3b','#33754b','#5ba451','#a6ce69'],teal:['#224b49','#287966','#53a987','#b1d99b'],gold:['#62442c','#a47035','#d7a746','#f5d57a']};
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
@@ -10,8 +11,11 @@ export function paintTile(c,a,s,world,x,y,time=0){
  const t=tileAt(world,s,x,y,a.id),p=PALETTES[a.theme]||PALETTES.garden,xx=x*16,yy=y*16,n=hash(world.seed+':'+x+','+y),out=a.id==='world';
  const at=(dx,dy)=>tileAt(world,s,x+dx,y+dy,a.id);
  const f=(dx,dy,w,h,color)=>rect(c,xx+dx,yy+dy,w,h,color);
- const grass=world.config.mood==='autumn'?'#b4bc66':world.config.mood==='forest'?'#70a55a':'#86bd5b';
- if(t==='water'){
+ const grass={forest:'#65967b',wetland:'#8bb7aa',desert:'#dfbc76',coast:'#e9d19a'}[biomeAt(a,x,y)]||'#86bd5b';
+ if(['sand','drybed'].includes(t)){f(0,0,16,16,grass);if(t==='drybed'){f(3,4,10,2,'#a58258');f(7,4,2,7,'#a58258');}else{f(2,5,7,1,'#b9935b');f(9,12,5,1,'#f2deac');}
+ }else if(t==='shallows'||t==='spring'){f(0,0,16,16,'#83c7bf');f(2,5,9,1,'#d9efc4');f(8,12,6,1,'#d9efc4');
+ }else if(t==='glade'||t==='bloom'){f(0,0,16,16,grass);if(t==='bloom'){f(4,5,3,3,'#fff2b4');f(10,10,3,3,'#df9cb2');}
+ }else if(t==='water'){
   f(0,0,16,16,'#347fa6');f(0,0,16,2,'#398fb2');
   const phase=Math.floor(time/380)%3;if((x+y)%3!==0){const dx=(n%8+phase*2)%10;f(dx,5,5,1,'#7dc9cc');f(dx+3,6,4,1,'#a7ded5');f((dx+6)%11,12,4,1,'#54a6c0');}
   // The bank is selected from neighboring terrain, including corners.
@@ -79,7 +83,9 @@ function character(c,x,y,{facing='down',frame=0,keeper=false}={}){
 }
 export function paintObject(c,o,a,s,time,reduced=false){
  const x=Math.round(o.x*16),y=Math.round(o.y*16),p=PALETTES[a.theme]||PALETTES.garden,f=(dx,dy,w,h,col)=>rect(c,x+dx,y+dy,w,h,col),frame=reduced?0:Math.floor(time/300);
- if(o.type==='tree'){tree(c,x,y,o.tint);return;}
+ if(o.type==='tree'){tree(c,x,y,s.seals.includes(o.region)?'green':o.biome==='forest'?'teal':o.biome==='desert'?'gold':o.tint);return;}
+ if(o.type==='rock'){sprite(c,'stone',x,y,{palette:PALETTES.stone});return;}
+ if(o.type==='waystone'){sprite(c,'hearth',x,y,{palette:PALETTES.water,on:s.seals.includes(o.shrine),frame});return;}
  if(o.type==='keeper'){const close=Math.abs(s.x-o.x)+Math.abs(s.y-o.y)<5;character(c,x,y,{keeper:true,facing:close?(s.y<o.y?'up':s.x<o.x?'left':s.x>o.x?'right':'down'):'down'});return;}
  if(o.type==='house'||o.type==='shrine'){building(c,o,time,reduced);return;}
  if(o.type==='flowers'){
@@ -100,7 +106,8 @@ export function createRenderer(world,skin=null){
  const drawTile=skin?.tile||paintTile,drawObject=skin?.object||paintObject,drawHero=skin?.hero||character;
  const floors=new Map();
  // Static terrain is cached; water and puzzle bridges are redrawn at runtime.
- function floor(a,s,time){let cached=floors.get(a.id);if(!cached){const cv=document.createElement('canvas');cv.width=a.w*16;cv.height=a.h*16;const c=cv.getContext('2d');for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)drawTile(c,a,s,world,x,y,0);cached=cv;floors.set(a.id,cv);}return cached;}
+ function floor(a,s,time){const stamp=s.seals.join(',')+':'+s.cut.length;let cached=floors.get(a.id);if(!cached||cached.stamp!==stamp){const cv=document.createElement('canvas');cv.width=a.w*16;cv.height=a.h*16;const c=cv.getContext('2d');for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)drawTile(c,a,s,world,x,y,0);cached={stamp,cv};floors.set(a.id,cached);}return cached.cv;}
+
  function draw(c,s,time,visual,opts={}){
   const a=world.areas[s.area],px=visual?.x??s.x,py=visual?.y??s.y;
   const camera={x:a.id==='world'?Math.round(Math.max(0,Math.min(a.w*16-160,px*16-80))):0,y:a.id==='world'?Math.round(Math.max(0,Math.min(a.h*16-128,py*16-64))):0};
@@ -108,20 +115,24 @@ export function createRenderer(world,skin=null){
   const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+160)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+128)/16));
   for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)if(['water','bridge','door'].includes(a.tiles[y][x]))drawTile(c,a,s,world,x,y,opts.reduced?0:time);
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
-  const objects=a.objects.filter(o=>o.type!=='stone').map(o=>({...o}));if(a.stone)objects.push({...a.objects.find(o=>o.type==='stone'),...(visual?.area===a.id&&visual.stone?visual.stone:s.stones[a.id])});
+  const objects=visibleObjects(world,s).map(o=>({...o,...(o.type==='stone'&&visual?.area===a.id&&visual.stone?visual.stone:{}),...(o.wildlife&&visual?.actors?.[o.id]?visual.actors[o.id]:{})}));
+  if(a.id==='world')for(const bloom of a.blooms||[])if(s.seals.includes(bloom.region)&&!['water','shallows','spring'].includes(tileAt(world,s,bloom.x,bloom.y)))drawObject(c,{type:'flowers',w:1,h:1,...bloom},a,s,time,opts.reduced);
   for(const o of objects.filter(o=>['rug','socket','inlay'].includes(o.type)))drawObject(c,o,a,s,time,opts.reduced);
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
   for(const o of objects){if(['rug','socket','inlay'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
    if(o.type==='player'){drawHero(c,o.x*16,o.y*16-1,{facing:s.facing,frame:visual?.moving?Math.floor(time/105):0});}else drawObject(c,o,a,s,time,opts.reduced);
   }
-  if(opts.effect&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,CREAM);}}
+  if(s.carrying)drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);
+  if(opts.effect?.kind==='throw'&&time-opts.effect.at<260&&!opts.reduced){const t=Math.max(0,(time-opts.effect.at)/260),from=opts.effect.from,to=opts.effect.to;drawObject(c,{type:'urn',x:from[0]+(to[0]-from[0])*t,y:from[1]+(to[1]-from[1])*t-Math.sin(t*Math.PI)*.8,w:1,h:1},a,s,time,true);}
+  if(opts.effect&&opts.effect.kind!=='throw'&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,opts.effect.kind==='cut'?'#a7d45c':opts.effect.kind==='splash'?'#b9e6eb':CREAM);}}
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}
   if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
-  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST'}[target.type]);
-  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:'LANTERN',4,133,'#f1d999');text(c,`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
+  const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x,s.y).find(o=>o.type==='waystone')||objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false||o.type==='waystone'||o.type==='cat'),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST',urn:'LIFT',waystone:'TRAVEL',cat:'GREET'}[target.type]);
+  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,s.carrying?'A: THROW':s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:tileAt(world,s,s.x+dx,s.y+dy)==='tallgrass'?'A: CUT':['water','shallows','spring'].includes(tileAt(world,s,s.x+dx,s.y+dy))?'A: SPLASH':'LANTERN',4,133,'#f1d999');text(c,`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
  }
- function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of a.objects.filter(o=>['tree','house','shrine','well'].includes(o.type)))drawObject(c,o,a,s,0,true);c.restore();
+ function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of a.objects.filter(o=>['tree','house','shrine','well','rock','waystone'].includes(o.type)))drawObject(c,o,a,s,0,true);c.restore();
   const sx=c.canvas.width/world.w,sy=c.canvas.height/world.h;
+  for(const h of world.habitats||[])rect(c,(h.x+1)*sx-2,(h.y+1)*sy-2,5,5,'#f0c26b');
   for(const p of world.landmarks){rect(c,p.x*sx-3,p.y*sy-3,7,7,p.kind==='village'?'#fff0be':'#f1b4bc');rect(c,p.x*sx-1,p.y*sy-1,3,3,'#3c5046');}
   const pos=s.area==='world'?s:world.areas[s.area].outside||world.dungeons[world.areas[s.area].dungeon]?.outside||world.start;c.strokeStyle='#fff6c9';c.lineWidth=2;c.strokeRect(pos.x*sx-4,pos.y*sy-4,9,9);rect(c,pos.x*sx-1,pos.y*sy-1,3,3,'#e75d4f');
  }

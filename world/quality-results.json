@@ -2,11 +2,11 @@
   "passed": true,
   "worlds": 250,
   "terraces": 750,
-  "bridges": 521,
+  "bridges": 520,
   "maxBridgeLength": 5,
   "thinWaterCells": 0,
   "cliffCells": 15000,
-  "wayposts": 1080,
+  "wayposts": 1086,
   "checks": [
     "Every cliff belongs to a two-row terrace face with reachable stairs and an apron",
     "Every bridge is a straight crossing landing on both banks; no roads run along water",

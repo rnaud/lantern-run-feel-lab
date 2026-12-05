@@ -15,3 +15,9 @@ The capture checks cover 8,000 actual screen cells. All 8,000 object-table recon
 Original 15-bit colors are expanded directly to RGB, with no display-emulation color filter. Pixel dimensions are preserved; there is no generative redraw or smoothing. The renderer uses whole native assemblies where footprints match, and documents the one-cell door crop and smaller shrine facade in the world README. Actor frames have original transparency; the pet crop removes unused vertical space.
 
 The extraction is reproducible in the parent game-skills workspace with `scripts/export_ladx_reference_skin.py`, the supplied byte-verified ROM, the 100-screen capture ledger and PyBoy/Pillow. Captures use documented debug room loads from an emulated gameplay state; they are not presented as normal-play visits to every room. The exporter and source-study notes remain in that workspace; this public demo contains only the resulting atlases and metadata.
+
+## Regional art adaptations in revision 4
+
+The renderer uses the existing validated room contexts rather than adding a new extraction: `ow-00-40` for woodland/wetland ground and brown woodland canopies, `ow-00-ce` for desert, `ow-00-f0` for coast, and `ow-00-a1` for meadow and restored woodland. Desert ground groups object 08 dunes among quieter object 04 ground; dry springs use object 09. Shallow gardens and filled springs adapt object 1B from the water-shrine context. Paths and plazas deliberately retain their known outdoor context because the same numeric object ID in a forest context can refer to different graphics.
+
+Outdoor chests use the root-shrine closed/open chest pair; waystones adapt its unlit/lit brazier pair. These are new gameplay roles for existing graphics, not claims that the original game used those objects in these ways. The restoration gallery and `screenshots/living-restoration.png` show matched before/after renderings.

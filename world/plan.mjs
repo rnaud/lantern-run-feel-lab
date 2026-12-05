@@ -1,4 +1,4 @@
-import {rng} from './seed.mjs?v=feel-3a';
+import {rng} from './seed.mjs?v=living-4';
 export const WIDTH=80,HEIGHT=64;
 export const PROFILES={
  riverlands:{name:'Riverlands',mood:'meadow',description:'A winding river divides open fields; bridges gather the roads.',trees:.62,fields:150},

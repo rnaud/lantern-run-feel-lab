@@ -58,7 +58,7 @@
     {
       "preset": "lab",
       "seed": "far-fields",
-      "actions": 460,
+      "actions": 452,
       "landmarks": [
         {
           "name": "Fernhollow",
@@ -96,7 +96,7 @@
     {
       "preset": "rooms",
       "seed": "hearthwood",
-      "actions": 546,
+      "actions": 532,
       "landmarks": [
         {
           "name": "Honeymead",

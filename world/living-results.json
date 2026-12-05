@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "worlds": 100,
+  "habitats": 300,
+  "checks": [
+    "Every sampled world has all five biomes and three reachable restoration habitats",
+    "All five default worlds can be completed without optional chests or equipment",
+    "Wetland reward requires waders OR shrine restoration; both routes work",
+    "Desert springs fill and forest glades bloom without blocking required travel",
+    "Boots change outdoor pace; duplicate chests cannot grant rewards twice",
+    "Pots can be lifted, carried, thrown and saved without reappearing",
+    "Locked waystones refuse travel; restored ones return to a village for free",
+    "Homeward seeds consume exactly one charge and preserve progression",
+    "Reachable grass can be cut persistently; wildlife reacts to approach",
+    "Invalid new inventory/carry/wildlife save state is rejected"
+  ],
+  "limitations": [
+    "Finite samples, not all possible seeds",
+    "Biome ecology is an authored adventure grammar, not a climate simulation",
+    "Human reward value and naturalness still need playtesting"
+  ]
+}

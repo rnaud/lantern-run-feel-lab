@@ -5,7 +5,7 @@
     "villages": 2,
     "landmasses": 2,
     "waterPercent": 36,
-    "trees": 287,
+    "trees": 140,
     "roadTiles": 164,
     "bridges": 6,
     "alternateRoutes": 1,
@@ -14,7 +14,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 69,
     "nearShrineWalk": 23,
-    "frontierWalk": 75,
+    "frontierWalk": 67,
     "landmarkDistances": [
       22,
       23,
@@ -28,9 +28,9 @@
       69
     ],
     "grass": {
-      "short": 2086,
-      "lush": 639,
-      "tall": 235
+      "short": 1006,
+      "lush": 408,
+      "tall": 128
     }
   },
   {
@@ -39,7 +39,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 198,
+    "trees": 91,
     "roadTiles": 220,
     "bridges": 9,
     "alternateRoutes": 2,
@@ -48,7 +48,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 49,
     "nearShrineWalk": 23,
-    "frontierWalk": 69,
+    "frontierWalk": 51,
     "landmarkDistances": [
       16,
       20,
@@ -73,9 +73,9 @@
       65
     ],
     "grass": {
-      "short": 2062,
-      "lush": 621,
-      "tall": 178
+      "short": 795,
+      "lush": 297,
+      "tall": 109
     }
   },
   {
@@ -84,7 +84,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 44,
-    "trees": 183,
+    "trees": 124,
     "roadTiles": 198,
     "bridges": 19,
     "alternateRoutes": 1,
@@ -112,9 +112,9 @@
       67
     ],
     "grass": {
-      "short": 1854,
-      "lush": 482,
-      "tall": 158
+      "short": 1038,
+      "lush": 241,
+      "tall": 70
     }
   },
   {
@@ -122,38 +122,38 @@
     "kind": "woodlands",
     "villages": 3,
     "landmasses": 1,
-    "waterPercent": 34,
-    "trees": 402,
-    "roadTiles": 172,
+    "waterPercent": 39,
+    "trees": 136,
+    "roadTiles": 176,
     "bridges": 0,
     "alternateRoutes": 1,
     "shrineRooms": 19,
     "sideRooms": 4,
     "nearShrineDistance": 25,
-    "frontierDistance": 45,
-    "nearShrineWalk": 37,
-    "frontierWalk": 65,
+    "frontierDistance": 53,
+    "nearShrineWalk": 35,
+    "frontierWalk": 61,
     "landmarkDistances": [
-      20,
+      23,
       25,
-      25,
-      28,
+      27,
       28,
       30,
+      31,
       32,
-      36,
+      35,
       37,
-      41,
-      45,
-      51,
+      40,
+      50,
       53,
-      56,
-      65
+      55,
+      62,
+      63
     ],
     "grass": {
-      "short": 2580,
-      "lush": 256,
-      "tall": 167
+      "short": 1277,
+      "lush": 275,
+      "tall": 107
     }
   },
   {
@@ -162,7 +162,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 272,
+    "trees": 157,
     "roadTiles": 262,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -185,9 +185,9 @@
       67
     ],
     "grass": {
-      "short": 2082,
-      "lush": 532,
-      "tall": 198
+      "short": 1167,
+      "lush": 344,
+      "tall": 186
     }
   },
   {
@@ -196,7 +196,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 43,
-    "trees": 174,
+    "trees": 120,
     "roadTiles": 200,
     "bridges": 20,
     "alternateRoutes": 1,
@@ -224,9 +224,9 @@
       69
     ],
     "grass": {
-      "short": 1812,
-      "lush": 520,
-      "tall": 185
+      "short": 824,
+      "lush": 198,
+      "tall": 59
     }
   },
   {
@@ -235,7 +235,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 177,
+    "trees": 103,
     "roadTiles": 229,
     "bridges": 21,
     "alternateRoutes": 2,
@@ -263,9 +263,9 @@
       67
     ],
     "grass": {
-      "short": 1802,
-      "lush": 540,
-      "tall": 235
+      "short": 776,
+      "lush": 247,
+      "tall": 98
     }
   },
   {
@@ -274,7 +274,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 31,
-    "trees": 458,
+    "trees": 221,
     "roadTiles": 223,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -297,9 +297,9 @@
       64
     ],
     "grass": {
-      "short": 2750,
-      "lush": 252,
-      "tall": 113
+      "short": 1760,
+      "lush": 362,
+      "tall": 140
     }
   },
   {
@@ -308,7 +308,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 305,
+    "trees": 77,
     "roadTiles": 208,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -336,9 +336,9 @@
       61
     ],
     "grass": {
-      "short": 2222,
-      "lush": 418,
-      "tall": 134
+      "short": 929,
+      "lush": 386,
+      "tall": 147
     }
   },
   {
@@ -347,7 +347,7 @@
     "villages": 4,
     "landmasses": 4,
     "waterPercent": 43,
-    "trees": 128,
+    "trees": 51,
     "roadTiles": 273,
     "bridges": 24,
     "alternateRoutes": 2,
@@ -356,7 +356,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 57,
     "nearShrineWalk": 33,
-    "frontierWalk": 71,
+    "frontierWalk": 65,
     "landmarkDistances": [
       21,
       24,
@@ -381,9 +381,9 @@
       70
     ],
     "grass": {
-      "short": 1540,
-      "lush": 564,
-      "tall": 305
+      "short": 558,
+      "lush": 275,
+      "tall": 91
     }
   },
   {
@@ -392,7 +392,7 @@
     "villages": 4,
     "landmasses": 4,
     "waterPercent": 38,
-    "trees": 188,
+    "trees": 116,
     "roadTiles": 219,
     "bridges": 18,
     "alternateRoutes": 2,
@@ -426,9 +426,9 @@
       68
     ],
     "grass": {
-      "short": 2057,
-      "lush": 492,
-      "tall": 173
+      "short": 1015,
+      "lush": 190,
+      "tall": 93
     }
   },
   {
@@ -437,7 +437,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 44,
-    "trees": 182,
+    "trees": 90,
     "roadTiles": 157,
     "bridges": 17,
     "alternateRoutes": 1,
@@ -460,9 +460,9 @@
       72
     ],
     "grass": {
-      "short": 1743,
-      "lush": 539,
-      "tall": 273
+      "short": 811,
+      "lush": 232,
+      "tall": 154
     }
   },
   {
@@ -471,7 +471,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 347,
+    "trees": 146,
     "roadTiles": 195,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -480,7 +480,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 54,
     "nearShrineWalk": 33,
-    "frontierWalk": 100,
+    "frontierWalk": 52,
     "landmarkDistances": [
       25,
       32,
@@ -494,9 +494,9 @@
       66
     ],
     "grass": {
-      "short": 2421,
-      "lush": 289,
-      "tall": 118
+      "short": 1209,
+      "lush": 269,
+      "tall": 115
     }
   },
   {
@@ -505,7 +505,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 39,
-    "trees": 235,
+    "trees": 82,
     "roadTiles": 295,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -528,9 +528,9 @@
       67
     ],
     "grass": {
-      "short": 1972,
-      "lush": 478,
-      "tall": 209
+      "short": 914,
+      "lush": 308,
+      "tall": 107
     }
   },
   {
@@ -539,7 +539,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 35,
-    "trees": 342,
+    "trees": 76,
     "roadTiles": 209,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -567,9 +567,9 @@
       71
     ],
     "grass": {
-      "short": 2537,
-      "lush": 308,
-      "tall": 81
+      "short": 942,
+      "lush": 247,
+      "tall": 56
     }
   },
   {
@@ -578,7 +578,7 @@
     "villages": 4,
     "landmasses": 4,
     "waterPercent": 38,
-    "trees": 188,
+    "trees": 94,
     "roadTiles": 207,
     "bridges": 12,
     "alternateRoutes": 1,
@@ -612,9 +612,9 @@
       71
     ],
     "grass": {
-      "short": 1954,
-      "lush": 525,
-      "tall": 287
+      "short": 709,
+      "lush": 217,
+      "tall": 115
     }
   },
   {
@@ -623,7 +623,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 273,
+    "trees": 107,
     "roadTiles": 168,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -651,9 +651,9 @@
       69
     ],
     "grass": {
-      "short": 2081,
-      "lush": 631,
-      "tall": 284
+      "short": 1057,
+      "lush": 477,
+      "tall": 193
     }
   },
   {
@@ -662,7 +662,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 333,
+    "trees": 130,
     "roadTiles": 216,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -671,7 +671,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 65,
     "nearShrineWalk": 23,
-    "frontierWalk": 89,
+    "frontierWalk": 79,
     "landmarkDistances": [
       24,
       25,
@@ -690,9 +690,9 @@
       65
     ],
     "grass": {
-      "short": 2299,
-      "lush": 351,
-      "tall": 165
+      "short": 1090,
+      "lush": 300,
+      "tall": 122
     }
   },
   {
@@ -701,7 +701,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 158,
+    "trees": 81,
     "roadTiles": 185,
     "bridges": 14,
     "alternateRoutes": 1,
@@ -729,9 +729,9 @@
       67
     ],
     "grass": {
-      "short": 1869,
-      "lush": 531,
-      "tall": 180
+      "short": 869,
+      "lush": 292,
+      "tall": 74
     }
   },
   {
@@ -740,7 +740,7 @@
     "villages": 3,
     "landmasses": 2,
     "waterPercent": 39,
-    "trees": 231,
+    "trees": 92,
     "roadTiles": 159,
     "bridges": 8,
     "alternateRoutes": 1,
@@ -749,7 +749,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 39,
     "nearShrineWalk": 35,
-    "frontierWalk": 65,
+    "frontierWalk": 55,
     "landmarkDistances": [
       20,
       20,
@@ -768,9 +768,9 @@
       70
     ],
     "grass": {
-      "short": 1912,
-      "lush": 644,
-      "tall": 205
+      "short": 836,
+      "lush": 373,
+      "tall": 88
     }
   },
   {
@@ -779,7 +779,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 211,
+    "trees": 196,
     "roadTiles": 258,
     "bridges": 12,
     "alternateRoutes": 2,
@@ -813,9 +813,9 @@
       72
     ],
     "grass": {
-      "short": 1978,
-      "lush": 606,
-      "tall": 230
+      "short": 1291,
+      "lush": 258,
+      "tall": 92
     }
   },
   {
@@ -824,7 +824,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 42,
-    "trees": 221,
+    "trees": 89,
     "roadTiles": 214,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -852,9 +852,9 @@
       63
     ],
     "grass": {
-      "short": 1870,
-      "lush": 556,
-      "tall": 144
+      "short": 781,
+      "lush": 333,
+      "tall": 90
     }
   },
   {
@@ -863,7 +863,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 35,
-    "trees": 228,
+    "trees": 140,
     "roadTiles": 266,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -897,9 +897,9 @@
       72
     ],
     "grass": {
-      "short": 2138,
-      "lush": 487,
-      "tall": 196
+      "short": 1308,
+      "lush": 333,
+      "tall": 156
     }
   },
   {
@@ -908,7 +908,7 @@
     "villages": 4,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 163,
+    "trees": 80,
     "roadTiles": 196,
     "bridges": 21,
     "alternateRoutes": 1,
@@ -942,9 +942,9 @@
       69
     ],
     "grass": {
-      "short": 1844,
-      "lush": 556,
-      "tall": 140
+      "short": 885,
+      "lush": 230,
+      "tall": 88
     }
   },
   {
@@ -953,7 +953,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 295,
+    "trees": 158,
     "roadTiles": 245,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -981,9 +981,9 @@
       67
     ],
     "grass": {
-      "short": 2380,
-      "lush": 400,
-      "tall": 151
+      "short": 1490,
+      "lush": 372,
+      "tall": 95
     }
   },
   {
@@ -992,7 +992,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 40,
-    "trees": 269,
+    "trees": 132,
     "roadTiles": 171,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -1015,9 +1015,9 @@
       68
     ],
     "grass": {
-      "short": 2042,
-      "lush": 471,
-      "tall": 209
+      "short": 988,
+      "lush": 356,
+      "tall": 91
     }
   },
   {
@@ -1026,7 +1026,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 364,
+    "trees": 152,
     "roadTiles": 261,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1035,7 +1035,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 39,
     "nearShrineWalk": 35,
-    "frontierWalk": 53,
+    "frontierWalk": 51,
     "landmarkDistances": [
       20,
       23,
@@ -1060,9 +1060,9 @@
       60
     ],
     "grass": {
-      "short": 2394,
-      "lush": 196,
-      "tall": 151
+      "short": 1257,
+      "lush": 220,
+      "tall": 86
     }
   },
   {
@@ -1071,7 +1071,7 @@
     "villages": 2,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 262,
+    "trees": 146,
     "roadTiles": 156,
     "bridges": 8,
     "alternateRoutes": 1,
@@ -1079,7 +1079,7 @@
     "sideRooms": 1,
     "nearShrineDistance": 25,
     "frontierDistance": 49,
-    "nearShrineWalk": 25,
+    "nearShrineWalk": 23,
     "frontierWalk": 69,
     "landmarkDistances": [
       25,
@@ -1094,9 +1094,9 @@
       62
     ],
     "grass": {
-      "short": 2045,
-      "lush": 705,
-      "tall": 266
+      "short": 1042,
+      "lush": 333,
+      "tall": 152
     }
   },
   {
@@ -1105,7 +1105,7 @@
     "villages": 3,
     "landmasses": 2,
     "waterPercent": 38,
-    "trees": 214,
+    "trees": 97,
     "roadTiles": 182,
     "bridges": 6,
     "alternateRoutes": 1,
@@ -1133,9 +1133,9 @@
       65
     ],
     "grass": {
-      "short": 1945,
-      "lush": 602,
-      "tall": 229
+      "short": 916,
+      "lush": 346,
+      "tall": 143
     }
   },
   {
@@ -1144,7 +1144,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 291,
+    "trees": 106,
     "roadTiles": 210,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1178,9 +1178,9 @@
       76
     ],
     "grass": {
-      "short": 2233,
-      "lush": 515,
-      "tall": 197
+      "short": 857,
+      "lush": 336,
+      "tall": 87
     }
   },
   {
@@ -1189,7 +1189,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 42,
-    "trees": 252,
+    "trees": 117,
     "roadTiles": 216,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1212,9 +1212,9 @@
       61
     ],
     "grass": {
-      "short": 1895,
-      "lush": 540,
-      "tall": 168
+      "short": 925,
+      "lush": 339,
+      "tall": 107
     }
   },
   {
@@ -1223,7 +1223,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 242,
+    "trees": 161,
     "roadTiles": 176,
     "bridges": 7,
     "alternateRoutes": 1,
@@ -1231,8 +1231,8 @@
     "sideRooms": 2,
     "nearShrineDistance": 24,
     "frontierDistance": 49,
-    "nearShrineWalk": 24,
-    "frontierWalk": 61,
+    "nearShrineWalk": 22,
+    "frontierWalk": 57,
     "landmarkDistances": [
       17,
       24,
@@ -1257,9 +1257,9 @@
       67
     ],
     "grass": {
-      "short": 2143,
-      "lush": 552,
-      "tall": 229
+      "short": 1159,
+      "lush": 341,
+      "tall": 130
     }
   },
   {
@@ -1268,7 +1268,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 211,
+    "trees": 81,
     "roadTiles": 231,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1276,8 +1276,8 @@
     "sideRooms": 4,
     "nearShrineDistance": 26,
     "frontierDistance": 45,
-    "nearShrineWalk": 26,
-    "frontierWalk": 67,
+    "nearShrineWalk": 24,
+    "frontierWalk": 45,
     "landmarkDistances": [
       19,
       22,
@@ -1296,9 +1296,9 @@
       66
     ],
     "grass": {
-      "short": 1918,
-      "lush": 716,
-      "tall": 133
+      "short": 838,
+      "lush": 499,
+      "tall": 103
     }
   },
   {
@@ -1307,7 +1307,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 30,
-    "trees": 331,
+    "trees": 104,
     "roadTiles": 268,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1315,7 +1315,7 @@
     "sideRooms": 4,
     "nearShrineDistance": 25,
     "frontierDistance": 52,
-    "nearShrineWalk": 25,
+    "nearShrineWalk": 23,
     "frontierWalk": 50,
     "landmarkDistances": [
       25,
@@ -1341,9 +1341,9 @@
       68
     ],
     "grass": {
-      "short": 2582,
-      "lush": 364,
-      "tall": 120
+      "short": 896,
+      "lush": 225,
+      "tall": 56
     }
   },
   {
@@ -1352,7 +1352,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 41,
-    "trees": 165,
+    "trees": 71,
     "roadTiles": 220,
     "bridges": 4,
     "alternateRoutes": 2,
@@ -1361,7 +1361,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 51,
     "nearShrineWalk": 23,
-    "frontierWalk": 89,
+    "frontierWalk": 77,
     "landmarkDistances": [
       20,
       22,
@@ -1386,9 +1386,9 @@
       68
     ],
     "grass": {
-      "short": 1804,
-      "lush": 510,
-      "tall": 244
+      "short": 857,
+      "lush": 260,
+      "tall": 90
     }
   },
   {
@@ -1397,7 +1397,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 263,
+    "trees": 140,
     "roadTiles": 238,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1405,7 +1405,7 @@
     "sideRooms": 5,
     "nearShrineDistance": 25,
     "frontierDistance": 46,
-    "nearShrineWalk": 25,
+    "nearShrineWalk": 23,
     "frontierWalk": 44,
     "landmarkDistances": [
       21,
@@ -1431,9 +1431,9 @@
       68
     ],
     "grass": {
-      "short": 2362,
-      "lush": 260,
-      "tall": 147
+      "short": 1466,
+      "lush": 181,
+      "tall": 134
     }
   },
   {
@@ -1442,7 +1442,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 39,
-    "trees": 202,
+    "trees": 115,
     "roadTiles": 184,
     "bridges": 13,
     "alternateRoutes": 1,
@@ -1465,9 +1465,9 @@
       65
     ],
     "grass": {
-      "short": 2135,
-      "lush": 496,
-      "tall": 145
+      "short": 1010,
+      "lush": 255,
+      "tall": 54
     }
   },
   {
@@ -1476,37 +1476,37 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 41,
-    "trees": 234,
-    "roadTiles": 190,
+    "trees": 119,
+    "roadTiles": 174,
     "bridges": 0,
     "alternateRoutes": 1,
     "shrineRooms": 18,
     "sideRooms": 3,
     "nearShrineDistance": 25,
     "frontierDistance": 44,
-    "nearShrineWalk": 25,
-    "frontierWalk": 52,
+    "nearShrineWalk": 33,
+    "frontierWalk": 42,
     "landmarkDistances": [
-      19,
-      19,
+      21,
+      23,
       25,
-      25,
-      38,
-      38,
+      30,
+      32,
+      33,
+      36,
       40,
-      42,
       44,
-      47,
-      49,
-      49,
-      60,
+      45,
+      48,
+      52,
+      54,
       62,
-      63
+      66
     ],
     "grass": {
-      "short": 1991,
-      "lush": 464,
-      "tall": 148
+      "short": 1161,
+      "lush": 402,
+      "tall": 117
     }
   },
   {
@@ -1515,7 +1515,7 @@
     "villages": 2,
     "landmasses": 2,
     "waterPercent": 36,
-    "trees": 243,
+    "trees": 106,
     "roadTiles": 202,
     "bridges": 6,
     "alternateRoutes": 1,
@@ -1538,9 +1538,9 @@
       72
     ],
     "grass": {
-      "short": 2029,
-      "lush": 703,
-      "tall": 164
+      "short": 1082,
+      "lush": 535,
+      "tall": 119
     }
   },
   {
@@ -1548,44 +1548,44 @@
     "kind": "lakecountry",
     "villages": 4,
     "landmasses": 1,
-    "waterPercent": 32,
-    "trees": 263,
-    "roadTiles": 221,
+    "waterPercent": 35,
+    "trees": 136,
+    "roadTiles": 226,
     "bridges": 0,
     "alternateRoutes": 1,
     "shrineRooms": 18,
     "sideRooms": 3,
     "nearShrineDistance": 25,
-    "frontierDistance": 62,
+    "frontierDistance": 60,
     "nearShrineWalk": 33,
     "frontierWalk": 70,
     "landmarkDistances": [
-      19,
+      22,
+      22,
       23,
       25,
-      25,
-      28,
-      30,
-      33,
-      36,
-      37,
+      32,
+      32,
+      35,
+      35,
+      35,
       42,
-      43,
-      43,
-      48,
-      49,
+      42,
+      45,
       49,
       50,
+      53,
+      53,
       57,
-      58,
-      58,
-      61,
-      62
+      60,
+      67,
+      68,
+      75
     ],
     "grass": {
-      "short": 2142,
-      "lush": 594,
-      "tall": 280
+      "short": 872,
+      "lush": 396,
+      "tall": 62
     }
   },
   {
@@ -1594,7 +1594,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 39,
-    "trees": 196,
+    "trees": 94,
     "roadTiles": 283,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1628,9 +1628,9 @@
       69
     ],
     "grass": {
-      "short": 1933,
-      "lush": 456,
-      "tall": 197
+      "short": 1129,
+      "lush": 328,
+      "tall": 139
     }
   },
   {
@@ -1638,44 +1638,44 @@
     "kind": "straits",
     "villages": 4,
     "landmasses": 4,
-    "waterPercent": 43,
-    "trees": 176,
-    "roadTiles": 209,
-    "bridges": 14,
+    "waterPercent": 37,
+    "trees": 125,
+    "roadTiles": 215,
+    "bridges": 12,
     "alternateRoutes": 1,
     "shrineRooms": 15,
     "sideRooms": 0,
-    "nearShrineDistance": 24,
-    "frontierDistance": 42,
-    "nearShrineWalk": 24,
-    "frontierWalk": 42,
+    "nearShrineDistance": 25,
+    "frontierDistance": 48,
+    "nearShrineWalk": 25,
+    "frontierWalk": 48,
     "landmarkDistances": [
-      18,
-      20,
+      22,
+      23,
       24,
       25,
-      25,
-      31,
-      36,
-      38,
-      40,
-      42,
-      42,
-      45,
+      26,
+      33,
+      35,
+      41,
+      43,
+      46,
+      47,
+      48,
+      48,
       50,
-      51,
-      54,
-      55,
       56,
+      57,
+      57,
       58,
-      62,
       68,
-      70
+      71,
+      72
     ],
     "grass": {
-      "short": 1912,
-      "lush": 417,
-      "tall": 145
+      "short": 1144,
+      "lush": 217,
+      "tall": 96
     }
   },
   {
@@ -1684,7 +1684,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 206,
+    "trees": 115,
     "roadTiles": 223,
     "bridges": 12,
     "alternateRoutes": 2,
@@ -1718,9 +1718,9 @@
       75
     ],
     "grass": {
-      "short": 2080,
-      "lush": 563,
-      "tall": 215
+      "short": 1211,
+      "lush": 474,
+      "tall": 154
     }
   },
   {
@@ -1729,7 +1729,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 32,
-    "trees": 325,
+    "trees": 84,
     "roadTiles": 258,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1763,9 +1763,9 @@
       72
     ],
     "grass": {
-      "short": 2465,
-      "lush": 318,
-      "tall": 181
+      "short": 857,
+      "lush": 215,
+      "tall": 86
     }
   },
   {
@@ -1774,7 +1774,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 364,
+    "trees": 144,
     "roadTiles": 225,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1783,7 +1783,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 62,
     "nearShrineWalk": 33,
-    "frontierWalk": 76,
+    "frontierWalk": 74,
     "landmarkDistances": [
       24,
       25,
@@ -1802,8 +1802,8 @@
       73
     ],
     "grass": {
-      "short": 2637,
-      "lush": 219,
+      "short": 1427,
+      "lush": 191,
       "tall": 70
     }
   },
@@ -1813,7 +1813,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 33,
-    "trees": 317,
+    "trees": 122,
     "roadTiles": 178,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -1847,9 +1847,9 @@
       62
     ],
     "grass": {
-      "short": 2361,
-      "lush": 458,
-      "tall": 190
+      "short": 1040,
+      "lush": 328,
+      "tall": 132
     }
   },
   {
@@ -1858,7 +1858,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 39,
-    "trees": 240,
+    "trees": 139,
     "roadTiles": 243,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1886,9 +1886,9 @@
       66
     ],
     "grass": {
-      "short": 1906,
-      "lush": 612,
-      "tall": 176
+      "short": 1072,
+      "lush": 442,
+      "tall": 139
     }
   },
   {
@@ -1897,7 +1897,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 32,
-    "trees": 321,
+    "trees": 98,
     "roadTiles": 260,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -1906,7 +1906,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 39,
     "nearShrineWalk": 33,
-    "frontierWalk": 85,
+    "frontierWalk": 49,
     "landmarkDistances": [
       19,
       25,
@@ -1931,9 +1931,9 @@
       75
     ],
     "grass": {
-      "short": 2411,
-      "lush": 430,
-      "tall": 135
+      "short": 996,
+      "lush": 279,
+      "tall": 47
     }
   },
   {
@@ -1942,7 +1942,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 38,
-    "trees": 234,
+    "trees": 146,
     "roadTiles": 235,
     "bridges": 16,
     "alternateRoutes": 2,
@@ -1951,7 +1951,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 42,
     "nearShrineWalk": 35,
-    "frontierWalk": 52,
+    "frontierWalk": 50,
     "landmarkDistances": [
       17,
       25,
@@ -1965,9 +1965,9 @@
       69
     ],
     "grass": {
-      "short": 2165,
-      "lush": 539,
-      "tall": 74
+      "short": 1036,
+      "lush": 246,
+      "tall": 29
     }
   },
   {
@@ -1976,7 +1976,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 36,
-    "trees": 254,
+    "trees": 99,
     "roadTiles": 226,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2010,9 +2010,9 @@
       70
     ],
     "grass": {
-      "short": 1914,
-      "lush": 633,
-      "tall": 268
+      "short": 791,
+      "lush": 405,
+      "tall": 126
     }
   },
   {
@@ -2021,7 +2021,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 39,
-    "trees": 292,
+    "trees": 145,
     "roadTiles": 156,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2044,9 +2044,9 @@
       68
     ],
     "grass": {
-      "short": 2149,
-      "lush": 461,
-      "tall": 166
+      "short": 1163,
+      "lush": 308,
+      "tall": 133
     }
   },
   {
@@ -2055,7 +2055,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 35,
-    "trees": 313,
+    "trees": 129,
     "roadTiles": 231,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2078,9 +2078,9 @@
       68
     ],
     "grass": {
-      "short": 2280,
-      "lush": 432,
-      "tall": 215
+      "short": 1136,
+      "lush": 241,
+      "tall": 176
     }
   },
   {
@@ -2089,7 +2089,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 213,
+    "trees": 78,
     "roadTiles": 263,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2117,9 +2117,9 @@
       68
     ],
     "grass": {
-      "short": 1946,
-      "lush": 604,
-      "tall": 176
+      "short": 898,
+      "lush": 331,
+      "tall": 122
     }
   },
   {
@@ -2128,7 +2128,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 45,
-    "trees": 157,
+    "trees": 76,
     "roadTiles": 230,
     "bridges": 24,
     "alternateRoutes": 2,
@@ -2151,9 +2151,9 @@
       58
     ],
     "grass": {
-      "short": 1629,
-      "lush": 525,
-      "tall": 269
+      "short": 710,
+      "lush": 188,
+      "tall": 74
     }
   },
   {
@@ -2162,7 +2162,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 41,
-    "trees": 237,
+    "trees": 109,
     "roadTiles": 154,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2170,7 +2170,7 @@
     "sideRooms": 3,
     "nearShrineDistance": 25,
     "frontierDistance": 53,
-    "nearShrineWalk": 29,
+    "nearShrineWalk": 25,
     "frontierWalk": 51,
     "landmarkDistances": [
       21,
@@ -2190,9 +2190,9 @@
       64
     ],
     "grass": {
-      "short": 1973,
-      "lush": 442,
-      "tall": 250
+      "short": 1071,
+      "lush": 263,
+      "tall": 135
     }
   },
   {
@@ -2201,7 +2201,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 264,
+    "trees": 136,
     "roadTiles": 220,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2224,9 +2224,9 @@
       62
     ],
     "grass": {
-      "short": 1898,
-      "lush": 767,
-      "tall": 175
+      "short": 1042,
+      "lush": 490,
+      "tall": 148
     }
   },
   {
@@ -2235,7 +2235,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 308,
+    "trees": 112,
     "roadTiles": 186,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2269,9 +2269,9 @@
       64
     ],
     "grass": {
-      "short": 2466,
-      "lush": 355,
-      "tall": 117
+      "short": 1317,
+      "lush": 301,
+      "tall": 96
     }
   },
   {
@@ -2280,7 +2280,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 40,
-    "trees": 252,
+    "trees": 134,
     "roadTiles": 181,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2308,9 +2308,9 @@
       69
     ],
     "grass": {
-      "short": 1902,
-      "lush": 600,
-      "tall": 210
+      "short": 1024,
+      "lush": 428,
+      "tall": 185
     }
   },
   {
@@ -2319,7 +2319,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 47,
-    "trees": 172,
+    "trees": 122,
     "roadTiles": 149,
     "bridges": 16,
     "alternateRoutes": 1,
@@ -2342,9 +2342,9 @@
       65
     ],
     "grass": {
-      "short": 1814,
-      "lush": 415,
-      "tall": 175
+      "short": 994,
+      "lush": 157,
+      "tall": 71
     }
   },
   {
@@ -2353,7 +2353,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 272,
+    "trees": 121,
     "roadTiles": 200,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2376,9 +2376,9 @@
       60
     ],
     "grass": {
-      "short": 1962,
-      "lush": 647,
-      "tall": 207
+      "short": 1006,
+      "lush": 465,
+      "tall": 158
     }
   },
   {
@@ -2387,7 +2387,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 38,
-    "trees": 209,
+    "trees": 88,
     "roadTiles": 230,
     "bridges": 6,
     "alternateRoutes": 2,
@@ -2421,9 +2421,9 @@
       69
     ],
     "grass": {
-      "short": 1772,
-      "lush": 668,
-      "tall": 269
+      "short": 794,
+      "lush": 303,
+      "tall": 123
     }
   },
   {
@@ -2432,7 +2432,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 41,
-    "trees": 218,
+    "trees": 98,
     "roadTiles": 257,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2455,9 +2455,9 @@
       65
     ],
     "grass": {
-      "short": 1836,
-      "lush": 568,
-      "tall": 210
+      "short": 1034,
+      "lush": 396,
+      "tall": 124
     }
   },
   {
@@ -2466,7 +2466,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 31,
-    "trees": 453,
+    "trees": 156,
     "roadTiles": 177,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2475,7 +2475,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 59,
     "nearShrineWalk": 27,
-    "frontierWalk": 111,
+    "frontierWalk": 67,
     "landmarkDistances": [
       19,
       21,
@@ -2494,9 +2494,9 @@
       70
     ],
     "grass": {
-      "short": 2789,
-      "lush": 230,
-      "tall": 125
+      "short": 1382,
+      "lush": 283,
+      "tall": 103
     }
   },
   {
@@ -2505,7 +2505,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 47,
-    "trees": 140,
+    "trees": 69,
     "roadTiles": 236,
     "bridges": 28,
     "alternateRoutes": 2,
@@ -2533,9 +2533,9 @@
       65
     ],
     "grass": {
-      "short": 1757,
-      "lush": 372,
-      "tall": 185
+      "short": 652,
+      "lush": 147,
+      "tall": 56
     }
   },
   {
@@ -2544,7 +2544,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 43,
-    "trees": 210,
+    "trees": 93,
     "roadTiles": 158,
     "bridges": 14,
     "alternateRoutes": 1,
@@ -2567,9 +2567,9 @@
       61
     ],
     "grass": {
-      "short": 1918,
-      "lush": 577,
-      "tall": 95
+      "short": 744,
+      "lush": 258,
+      "tall": 42
     }
   },
   {
@@ -2578,7 +2578,7 @@
     "villages": 4,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 153,
+    "trees": 88,
     "roadTiles": 198,
     "bridges": 12,
     "alternateRoutes": 1,
@@ -2612,9 +2612,9 @@
       70
     ],
     "grass": {
-      "short": 1848,
-      "lush": 506,
-      "tall": 201
+      "short": 902,
+      "lush": 256,
+      "tall": 109
     }
   },
   {
@@ -2623,7 +2623,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 291,
+    "trees": 140,
     "roadTiles": 237,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2651,9 +2651,9 @@
       63
     ],
     "grass": {
-      "short": 2259,
-      "lush": 381,
-      "tall": 153
+      "short": 1264,
+      "lush": 216,
+      "tall": 88
     }
   },
   {
@@ -2662,7 +2662,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 186,
+    "trees": 89,
     "roadTiles": 223,
     "bridges": 24,
     "alternateRoutes": 2,
@@ -2685,9 +2685,9 @@
       73
     ],
     "grass": {
-      "short": 1863,
-      "lush": 568,
-      "tall": 149
+      "short": 947,
+      "lush": 374,
+      "tall": 118
     }
   },
   {
@@ -2696,7 +2696,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 41,
-    "trees": 179,
+    "trees": 99,
     "roadTiles": 182,
     "bridges": 14,
     "alternateRoutes": 1,
@@ -2724,9 +2724,9 @@
       69
     ],
     "grass": {
-      "short": 2004,
-      "lush": 468,
-      "tall": 156
+      "short": 792,
+      "lush": 171,
+      "tall": 118
     }
   },
   {
@@ -2735,7 +2735,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 40,
-    "trees": 194,
+    "trees": 114,
     "roadTiles": 179,
     "bridges": 18,
     "alternateRoutes": 1,
@@ -2763,9 +2763,9 @@
       71
     ],
     "grass": {
-      "short": 2000,
-      "lush": 516,
-      "tall": 175
+      "short": 948,
+      "lush": 243,
+      "tall": 84
     }
   },
   {
@@ -2774,7 +2774,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 32,
-    "trees": 355,
+    "trees": 172,
     "roadTiles": 215,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -2783,7 +2783,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 47,
     "nearShrineWalk": 33,
-    "frontierWalk": 65,
+    "frontierWalk": 55,
     "landmarkDistances": [
       23,
       25,
@@ -2808,9 +2808,9 @@
       64
     ],
     "grass": {
-      "short": 2404,
-      "lush": 442,
-      "tall": 191
+      "short": 1380,
+      "lush": 348,
+      "tall": 178
     }
   },
   {
@@ -2819,7 +2819,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 40,
-    "trees": 179,
+    "trees": 116,
     "roadTiles": 259,
     "bridges": 15,
     "alternateRoutes": 2,
@@ -2842,9 +2842,9 @@
       68
     ],
     "grass": {
-      "short": 1913,
-      "lush": 538,
-      "tall": 214
+      "short": 1013,
+      "lush": 258,
+      "tall": 106
     }
   },
   {
@@ -2853,7 +2853,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 37,
-    "trees": 220,
+    "trees": 80,
     "roadTiles": 225,
     "bridges": 8,
     "alternateRoutes": 1,
@@ -2887,9 +2887,9 @@
       71
     ],
     "grass": {
-      "short": 1963,
-      "lush": 582,
-      "tall": 232
+      "short": 717,
+      "lush": 286,
+      "tall": 82
     }
   },
   {
@@ -2898,7 +2898,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 35,
-    "trees": 309,
+    "trees": 129,
     "roadTiles": 263,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -2921,9 +2921,9 @@
       65
     ],
     "grass": {
-      "short": 2352,
-      "lush": 311,
-      "tall": 212
+      "short": 1473,
+      "lush": 339,
+      "tall": 135
     }
   },
   {
@@ -2932,7 +2932,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 40,
-    "trees": 179,
+    "trees": 94,
     "roadTiles": 228,
     "bridges": 15,
     "alternateRoutes": 2,
@@ -2960,9 +2960,9 @@
       74
     ],
     "grass": {
-      "short": 1978,
-      "lush": 518,
-      "tall": 170
+      "short": 1038,
+      "lush": 176,
+      "tall": 100
     }
   },
   {
@@ -2971,7 +2971,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 31,
-    "trees": 370,
+    "trees": 158,
     "roadTiles": 219,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3005,9 +3005,9 @@
       71
     ],
     "grass": {
-      "short": 2532,
-      "lush": 376,
-      "tall": 166
+      "short": 1522,
+      "lush": 375,
+      "tall": 178
     }
   },
   {
@@ -3016,7 +3016,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 29,
-    "trees": 381,
+    "trees": 177,
     "roadTiles": 234,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -3039,9 +3039,9 @@
       74
     ],
     "grass": {
-      "short": 2635,
-      "lush": 404,
-      "tall": 165
+      "short": 1411,
+      "lush": 273,
+      "tall": 118
     }
   },
   {
@@ -3050,7 +3050,7 @@
     "villages": 2,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 204,
+    "trees": 124,
     "roadTiles": 198,
     "bridges": 18,
     "alternateRoutes": 2,
@@ -3073,9 +3073,9 @@
       59
     ],
     "grass": {
-      "short": 1800,
-      "lush": 587,
-      "tall": 221
+      "short": 917,
+      "lush": 307,
+      "tall": 196
     }
   },
   {
@@ -3084,7 +3084,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 30,
-    "trees": 362,
+    "trees": 118,
     "roadTiles": 205,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3092,7 +3092,7 @@
     "sideRooms": 3,
     "nearShrineDistance": 25,
     "frontierDistance": 45,
-    "nearShrineWalk": 27,
+    "nearShrineWalk": 23,
     "frontierWalk": 49,
     "landmarkDistances": [
       20,
@@ -3118,9 +3118,9 @@
       72
     ],
     "grass": {
-      "short": 2681,
-      "lush": 318,
-      "tall": 154
+      "short": 1334,
+      "lush": 286,
+      "tall": 148
     }
   },
   {
@@ -3129,7 +3129,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 35,
-    "trees": 218,
+    "trees": 113,
     "roadTiles": 276,
     "bridges": 9,
     "alternateRoutes": 2,
@@ -3163,9 +3163,9 @@
       75
     ],
     "grass": {
-      "short": 2143,
-      "lush": 516,
-      "tall": 152
+      "short": 1230,
+      "lush": 340,
+      "tall": 123
     }
   },
   {
@@ -3174,7 +3174,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 36,
-    "trees": 215,
+    "trees": 118,
     "roadTiles": 213,
     "bridges": 9,
     "alternateRoutes": 1,
@@ -3182,8 +3182,8 @@
     "sideRooms": 1,
     "nearShrineDistance": 25,
     "frontierDistance": 55,
-    "nearShrineWalk": 29,
-    "frontierWalk": 55,
+    "nearShrineWalk": 27,
+    "frontierWalk": 53,
     "landmarkDistances": [
       22,
       23,
@@ -3208,9 +3208,9 @@
       75
     ],
     "grass": {
-      "short": 1969,
-      "lush": 640,
-      "tall": 248
+      "short": 1111,
+      "lush": 407,
+      "tall": 149
     }
   },
   {
@@ -3219,7 +3219,7 @@
     "villages": 3,
     "landmasses": 2,
     "waterPercent": 37,
-    "trees": 223,
+    "trees": 137,
     "roadTiles": 232,
     "bridges": 9,
     "alternateRoutes": 2,
@@ -3247,9 +3247,9 @@
       69
     ],
     "grass": {
-      "short": 1852,
-      "lush": 715,
-      "tall": 250
+      "short": 1055,
+      "lush": 367,
+      "tall": 162
     }
   },
   {
@@ -3258,7 +3258,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 36,
-    "trees": 298,
+    "trees": 133,
     "roadTiles": 273,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -3292,9 +3292,9 @@
       66
     ],
     "grass": {
-      "short": 2314,
-      "lush": 296,
-      "tall": 138
+      "short": 1245,
+      "lush": 306,
+      "tall": 81
     }
   },
   {
@@ -3303,7 +3303,7 @@
     "villages": 3,
     "landmasses": 2,
     "waterPercent": 34,
-    "trees": 245,
+    "trees": 117,
     "roadTiles": 207,
     "bridges": 3,
     "alternateRoutes": 1,
@@ -3312,7 +3312,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 51,
     "nearShrineWalk": 35,
-    "frontierWalk": 71,
+    "frontierWalk": 59,
     "landmarkDistances": [
       21,
       25,
@@ -3331,9 +3331,9 @@
       72
     ],
     "grass": {
-      "short": 2137,
-      "lush": 593,
-      "tall": 255
+      "short": 859,
+      "lush": 227,
+      "tall": 107
     }
   },
   {
@@ -3342,7 +3342,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 338,
+    "trees": 166,
     "roadTiles": 171,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3365,9 +3365,9 @@
       68
     ],
     "grass": {
-      "short": 2294,
-      "lush": 435,
-      "tall": 118
+      "short": 1362,
+      "lush": 347,
+      "tall": 110
     }
   },
   {
@@ -3376,7 +3376,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 39,
-    "trees": 197,
+    "trees": 125,
     "roadTiles": 226,
     "bridges": 16,
     "alternateRoutes": 2,
@@ -3404,9 +3404,9 @@
       70
     ],
     "grass": {
-      "short": 1993,
-      "lush": 494,
-      "tall": 208
+      "short": 1043,
+      "lush": 188,
+      "tall": 110
     }
   },
   {
@@ -3415,7 +3415,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 33,
-    "trees": 198,
+    "trees": 125,
     "roadTiles": 259,
     "bridges": 9,
     "alternateRoutes": 2,
@@ -3449,9 +3449,9 @@
       75
     ],
     "grass": {
-      "short": 2060,
-      "lush": 701,
-      "tall": 181
+      "short": 1105,
+      "lush": 363,
+      "tall": 108
     }
   },
   {
@@ -3460,7 +3460,7 @@
     "villages": 3,
     "landmasses": 2,
     "waterPercent": 38,
-    "trees": 212,
+    "trees": 103,
     "roadTiles": 219,
     "bridges": 6,
     "alternateRoutes": 2,
@@ -3469,7 +3469,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 65,
     "nearShrineWalk": 25,
-    "frontierWalk": 85,
+    "frontierWalk": 83,
     "landmarkDistances": [
       25,
       27,
@@ -3488,9 +3488,9 @@
       69
     ],
     "grass": {
-      "short": 1841,
-      "lush": 662,
-      "tall": 249
+      "short": 917,
+      "lush": 292,
+      "tall": 144
     }
   },
   {
@@ -3499,7 +3499,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 354,
+    "trees": 123,
     "roadTiles": 261,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -3533,9 +3533,9 @@
       69
     ],
     "grass": {
-      "short": 2455,
-      "lush": 291,
-      "tall": 136
+      "short": 1270,
+      "lush": 272,
+      "tall": 96
     }
   },
   {
@@ -3544,7 +3544,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 236,
+    "trees": 128,
     "roadTiles": 189,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3552,8 +3552,8 @@
     "sideRooms": 1,
     "nearShrineDistance": 25,
     "frontierDistance": 49,
-    "nearShrineWalk": 35,
-    "frontierWalk": 59,
+    "nearShrineWalk": 27,
+    "frontierWalk": 51,
     "landmarkDistances": [
       22,
       24,
@@ -3578,9 +3578,9 @@
       69
     ],
     "grass": {
-      "short": 2022,
-      "lush": 516,
-      "tall": 257
+      "short": 1103,
+      "lush": 295,
+      "tall": 182
     }
   },
   {
@@ -3589,7 +3589,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 32,
-    "trees": 455,
+    "trees": 209,
     "roadTiles": 201,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3598,7 +3598,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 61,
     "nearShrineWalk": 23,
-    "frontierWalk": 95,
+    "frontierWalk": 67,
     "landmarkDistances": [
       25,
       30,
@@ -3612,9 +3612,9 @@
       73
     ],
     "grass": {
-      "short": 2821,
-      "lush": 242,
-      "tall": 53
+      "short": 1536,
+      "lush": 258,
+      "tall": 76
     }
   },
   {
@@ -3623,7 +3623,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 43,
-    "trees": 158,
+    "trees": 63,
     "roadTiles": 203,
     "bridges": 16,
     "alternateRoutes": 2,
@@ -3651,9 +3651,9 @@
       64
     ],
     "grass": {
-      "short": 1865,
-      "lush": 483,
-      "tall": 157
+      "short": 701,
+      "lush": 162,
+      "tall": 72
     }
   },
   {
@@ -3662,7 +3662,7 @@
     "villages": 3,
     "landmasses": 4,
     "waterPercent": 42,
-    "trees": 125,
+    "trees": 66,
     "roadTiles": 223,
     "bridges": 15,
     "alternateRoutes": 2,
@@ -3670,7 +3670,7 @@
     "sideRooms": 2,
     "nearShrineDistance": 25,
     "frontierDistance": 45,
-    "nearShrineWalk": 35,
+    "nearShrineWalk": 29,
     "frontierWalk": 43,
     "landmarkDistances": [
       24,
@@ -3690,9 +3690,9 @@
       64
     ],
     "grass": {
-      "short": 1671,
-      "lush": 661,
-      "tall": 230
+      "short": 732,
+      "lush": 250,
+      "tall": 131
     }
   },
   {
@@ -3701,7 +3701,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 35,
-    "trees": 396,
+    "trees": 138,
     "roadTiles": 158,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3710,7 +3710,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 47,
     "nearShrineWalk": 31,
-    "frontierWalk": 53,
+    "frontierWalk": 45,
     "landmarkDistances": [
       22,
       23,
@@ -3729,9 +3729,9 @@
       71
     ],
     "grass": {
-      "short": 2580,
-      "lush": 293,
-      "tall": 111
+      "short": 1207,
+      "lush": 209,
+      "tall": 77
     }
   },
   {
@@ -3740,7 +3740,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 401,
+    "trees": 172,
     "roadTiles": 144,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3763,9 +3763,9 @@
       61
     ],
     "grass": {
-      "short": 2510,
-      "lush": 275,
-      "tall": 92
+      "short": 1360,
+      "lush": 279,
+      "tall": 111
     }
   },
   {
@@ -3774,7 +3774,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 34,
-    "trees": 366,
+    "trees": 136,
     "roadTiles": 172,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3783,7 +3783,7 @@
     "nearShrineDistance": 25,
     "frontierDistance": 63,
     "nearShrineWalk": 33,
-    "frontierWalk": 75,
+    "frontierWalk": 61,
     "landmarkDistances": [
       24,
       25,
@@ -3797,9 +3797,9 @@
       71
     ],
     "grass": {
-      "short": 2527,
-      "lush": 406,
-      "tall": 93
+      "short": 1228,
+      "lush": 295,
+      "tall": 68
     }
   },
   {
@@ -3808,7 +3808,7 @@
     "villages": 2,
     "landmasses": 1,
     "waterPercent": 31,
-    "trees": 443,
+    "trees": 218,
     "roadTiles": 209,
     "bridges": 0,
     "alternateRoutes": 2,
@@ -3831,9 +3831,9 @@
       61
     ],
     "grass": {
-      "short": 2851,
-      "lush": 266,
-      "tall": 56
+      "short": 1553,
+      "lush": 186,
+      "tall": 51
     }
   },
   {
@@ -3842,7 +3842,7 @@
     "villages": 4,
     "landmasses": 1,
     "waterPercent": 37,
-    "trees": 253,
+    "trees": 107,
     "roadTiles": 196,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3876,9 +3876,9 @@
       70
     ],
     "grass": {
-      "short": 2085,
-      "lush": 496,
-      "tall": 227
+      "short": 952,
+      "lush": 297,
+      "tall": 133
     }
   },
   {
@@ -3887,7 +3887,7 @@
     "villages": 3,
     "landmasses": 1,
     "waterPercent": 38,
-    "trees": 263,
+    "trees": 140,
     "roadTiles": 192,
     "bridges": 0,
     "alternateRoutes": 1,
@@ -3896,7 +3896,7 @@
     "nearShrineDistance": 24,
     "frontierDistance": 38,
     "nearShrineWalk": 22,
-    "frontierWalk": 52,
+    "frontierWalk": 46,
     "landmarkDistances": [
       20,
       23,
@@ -3915,9 +3915,9 @@
       67
     ],
     "grass": {
-      "short": 1928,
-      "lush": 606,
-      "tall": 236
+      "short": 926,
+      "lush": 302,
+      "tall": 83
     }
   },
   {
@@ -3926,7 +3926,7 @@
     "villages": 4,
     "landmasses": 2,
     "waterPercent": 37,
-    "trees": 184,
+    "trees": 71,
     "roadTiles": 217,
     "bridges": 8,
     "alternateRoutes": 1,
@@ -3960,9 +3960,9 @@
       72
     ],
     "grass": {
-      "short": 2094,
-      "lush": 512,
-      "tall": 187
+      "short": 902,
+      "lush": 301,
+      "tall": 95
     }
   }
 ]

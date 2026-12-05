@@ -6,7 +6,7 @@ import {initial,step,walkable,validateSave,solved} from './game.mjs';
 import {tour,solveStone} from './route-tools.mjs';
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const geometries=new Set(),layouts=new Set(),checks=[],records=[];
-function reachable(w,s){const a=w.areas.world,blocked=new Set();for(const o of a.objects)if(o.solid!==false)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked.add(`${x},${y}`);const q=[[s.x,s.y]],seen=new Set(q.map(p=>p.join(',')));for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy]of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=`${nx},${ny}`,t=a.tiles[ny]?.[nx];if(t&&!['water','cliff','foundation','wall'].includes(t)&&!blocked.has(k)&&!seen.has(k)){seen.add(k);q.push([nx,ny]);}}}return seen;}
+function reachable(w,s){const a=w.areas.world,blocked=new Set();for(const o of a.objects)if(o.solid!==false)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked.add(`${x},${y}`);const q=[[s.x,s.y]],seen=new Set(q.map(p=>p.join(',')));for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy]of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=`${nx},${ny}`,t=a.tiles[ny]?.[nx];if(t&&!['water','shallows','cliff','foundation','wall'].includes(t)&&!blocked.has(k)&&!seen.has(k)){seen.add(k);q.push([nx,ny]);}}}return seen;}
 for(const preset of Object.keys(PRESETS))for(let i=0;i<50;i++){
  const seed=i===0?PRESETS[preset].seed:`${preset}-world-check-${i}`,w=generate(seed,preset),s=initial(w),a=w.areas.world;
  assert.equal(digest(w),digest(generate(seed,preset)),'Determinism');geometries.add(digest([a.tiles,a.objects.map(o=>[o.type,o.x,o.y]) ]));

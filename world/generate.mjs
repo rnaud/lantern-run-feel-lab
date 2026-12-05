@@ -1,10 +1,11 @@
 // Original world grammar: global terrain → connected routes → settlements →
 // assemblies. Pixel detail never decides a route or a puzzle dependency.
-import {hash,rng} from './seed.mjs?v=feel-3a';
-import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=feel-3a';
-import {buildRoutes} from './routes.mjs?v=feel-3a';
+import {hash,rng} from './seed.mjs?v=living-4';
+import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=living-4';
+import {buildRoutes} from './routes.mjs?v=living-4';
+import {seedBiomes,seedHabitats,finishBiomes,biomeAt,BIOMES} from './biomes.mjs?v=living-4';
 export {hash,rng,WIDTH,HEIGHT};
-export const VERSION='wayfarer-3', RW=10, RH=8;
+export const VERSION='wayfarer-4', RW=10, RH=8;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const PRESETS={
  lantern:{name:'Lantern Vale',seed:'lantern-valley',mood:'meadow',subtitle:'Little roads. Long afternoons.'},
@@ -84,7 +85,7 @@ function assembleWorld(seed,preset,attempt){
  const towns=plan.towns.map((p,i)=>({...p,id:`v${i}`,kind:'village',name:townNames[i],index:i}));
  const shrines=plan.shrines.map((p,i)=>({...p,id:`s${i}`,kind:'shrine',name:shrineNames[i],index:i,placement:i===0?'near-home':i===2?'frontier':'remote'}));
  for(const p of towns)p.nearbyShrine=[...shrines].sort((a,b)=>distance(a,p)-distance(b,p))[0].index;
- w.landmarks=[...towns,...shrines];
+ w.landmarks=[...towns,...shrines];seedBiomes(w);
  const reserved=new Set();
  function clear(cx,cy,rx,ry){for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++)if(a.tiles[y]?.[x]!==undefined){put(a,x,y,'grass');reserved.add(key(x,y));}}
  for(const p of towns)clear(p.x,p.y,6,5);
@@ -129,7 +130,7 @@ function assembleWorld(seed,preset,attempt){
   object(a,'bell',p.x,p.y,{home:p.index===0});
   for(let n=0;n<3;n++)object(a,'flowers',p.x+3+n,p.y-4,{solid:false});
  }
- const themes=shuffled(['root','water','bell'],r);
+ const themes=shrines.map(p=>({forest:'root',wetland:'water',desert:'bell'}[p.biome]));
  for(const p of shrines){
   const d=makeDungeon(p.index,seed,themes[p.index],p.name);d.outside={x:p.x,y:p.y+1};w.dungeons.push(d);
   for(const room of d.areas)w.areas[room.id]=room;
@@ -157,8 +158,9 @@ function assembleWorld(seed,preset,attempt){
   for(let yy=cy-ry;yy<=cy+ry;yy++)for(let xx=cx-rx;xx<=cx+rx;xx++)if(['grass','meadow'].includes(a.tiles[yy]?.[xx])&&!roadShoulder.has(key(xx,yy))&&((xx-cx)**2/(rx*rx)+(yy-cy)**2/(ry*ry)<1.2))put(a,xx,yy,kind);
  }
  for(const p of towns){for(let yy=p.y-4;yy<=p.y-2;yy++)for(let xx=p.x+3;xx<=p.x+5;xx++)if(['grass','meadow','lush'].includes(a.tiles[yy]?.[xx]))put(a,xx,yy,'tallgrass');}
+ seedHabitats(w,reserved);
  // Canopies are 2×2 assemblies; their placement is clustered and avoids reserved routes.
- for(let y=3;y<HEIGHT-4;y+=2)for(let x=3+(Math.floor(y/2)%2);x<WIDTH-4;x+=2){const density=plan.spec.treeDensity;
+ for(let y=3;y<HEIGHT-4;y+=2)for(let x=3+(Math.floor(y/2)%2);x<WIDTH-4;x+=2){const density=BIOMES[biomeAt(a,x,y)].density;
   if(r()>density||Math.sin(x*.21+phase)+Math.cos(y*.18-phase)<-1.05)continue;
   const cells=[[x,y],[x+1,y],[x,y+1],[x+1,y+1]];
   if(cells.every(([xx,yy])=>!reserved.has(key(xx,yy))&&['grass','meadow','lush','tallgrass'].includes(a.tiles[yy][xx]))){object(a,'tree',x,y,{w:2,h:2,tint:config.mood==='autumn'?'gold':((x+y)%7===0?'teal':'green')});for(const [xx,yy]of cells)reserved.add(key(xx,yy));}
@@ -168,7 +170,7 @@ function assembleWorld(seed,preset,attempt){
  const fieldsSeen=new Set();for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){const kind=a.tiles[y][x],k=key(x,y);if(!['lush','tallgrass'].includes(kind)||fieldsSeen.has(k))continue;const cells=[[x,y]];fieldsSeen.add(k);for(let i=0;i<cells.length;i++){const [xx,yy]=cells[i];for(const [dx,dy]of Object.values(DIRS)){const nx=xx+dx,ny=yy+dy,nk=key(nx,ny);if(a.tiles[ny]?.[nx]===kind&&!fieldsSeen.has(nk)){fieldsSeen.add(nk);cells.push([nx,ny]);}}}if(cells.length<(kind==='lush'?4:3))for(const [xx,yy]of cells)put(a,xx,yy,'grass');}
  for(let n=0;n<65;n++){const x=3+pick(WIDTH-6),y=3+pick(HEIGHT-6);if(!reserved.has(key(x,y))&&['grass','meadow','lush','tallgrass'].includes(a.tiles[y][x])){object(a,n%5===0?'moth':'flowers',x,y,{solid:false});reserved.add(key(x,y));}}
  for(const p of towns)object(a,'cat',p.x-3,p.y+3,{solid:false});
- w.start={x:towns[0].x,y:towns[0].y-1};w.home=towns[0];
+ w.start={x:towns[0].x,y:towns[0].y-1};w.home=towns[0];finishBiomes(w);
  return w;
 }
 
@@ -177,17 +179,17 @@ function assembleWorld(seed,preset,attempt){
 export function generate(seed='lantern-valley',preset='lantern'){
  for(let attempt=0;attempt<256;){
   const w=assembleWorld(seed,preset,attempt),a=w.areas.world;
-  const blocked=a.tiles.map(row=>row.map(t=>['water','cliff','foundation','wall'].includes(t)));
+  const blocked=a.tiles.map(row=>row.map(t=>['water','shallows','cliff','foundation','wall'].includes(t)));
   for(const o of a.objects)if(o.solid!==false)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked[y][x]=true;
   const distances=a.tiles.map(row=>row.map(()=>-1)),q=[[w.start.x,w.start.y]];distances[w.start.y][w.start.x]=0;
   for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy]of Object.values(DIRS)){const xx=x+dx,yy=y+dy;if(blocked[yy]?.[xx]===false&&distances[yy][xx]<0){distances[yy][xx]=distances[y][x]+1;q.push([xx,yy]);}}}
   const shrine=w.landmarks.filter(p=>p.kind==='shrine'),walk=shrine.map(p=>distances[p.y+1][p.x]);
   const entries=a.objects.filter(o=>o.to).every(o=>distances[o.doorY+1][o.doorX]>=0);
-  if(entries&&walk[0]<=65&&walk[2]>=walk[0]+8){w.spec.shrineWalkDistances=walk;return w;}
+  if(entries&&w.habitats.length===3&&walk[0]<=65&&walk[2]>=walk[0]+8){w.spec.shrineWalkDistances=walk;return w;}
   attempt=w.spec.attempt+1;
  }
  throw Error('No world satisfied the playable placement relationships for this seed');
 }
 
 export function occupants(area,x,y){return area.objects.filter(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);}
-export function baseWalkable(area,x,y){const t=area.tiles[y]?.[x];return !!t&&!['water','wall','cliff','foundation'].includes(t)&&!occupants(area,x,y).some(o=>o.solid!==false&&!['socket','inlay','rug','stone'].includes(o.type));}
+export function baseWalkable(area,x,y){const t=area.tiles[y]?.[x];return !!t&&!['water','shallows','wall','cliff','foundation'].includes(t)&&!occupants(area,x,y).some(o=>o.solid!==false&&!['socket','inlay','rug','stone'].includes(o.type));}

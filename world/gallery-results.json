@@ -2,6 +2,7 @@
   "passed": true,
   "checks": [
     "Eight seeds render eight different atlas images, covering all four geographic characters",
+    "Restoration preview changes the map and returns to identical before pixels",
     "Custom seed creates a new card and a working play link to the same world",
     "390px gallery and game have no horizontal overflow",
     "No runtime exceptions"

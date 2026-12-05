@@ -26,12 +26,12 @@
       "max": 47
     },
     "trees": {
-      "min": 125,
-      "max": 458
+      "min": 47,
+      "max": 230
     },
     "roadTiles": {
       "min": 132,
-      "max": 306
+      "max": 302
     },
     "nearShrineDistance": {
       "min": 21,
@@ -47,7 +47,7 @@
     },
     "frontierWalk": {
       "min": 37,
-      "max": 120
+      "max": 111
     },
     "shrineRooms": {
       "min": 15,

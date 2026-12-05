@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual keyboard play acquires boots and waders, cuts grass, lifts/saves/reloads/throws a pot, completes a shrine, wades to an outdoor cache and uses both return methods",
+    "Three matched renderer fixtures show regional restoration",
+    "Five surface cues produce distinct nonzero bounded offline audio waveforms",
+    "Inventory and new controls fit 390px; homeward button cannot select text",
+    "No runtime exceptions"
+  ],
+  "audio": [
+    {
+      "surface": "grass",
+      "energy": 0.012191396033119977,
+      "peak": 0.009298427030444145
+    },
+    {
+      "surface": "sand",
+      "energy": 0.029586751591432488,
+      "peak": 0.016096869483590126
+    },
+    {
+      "surface": "water",
+      "energy": 0.011652521766832263,
+      "peak": 0.006821907125413418
+    },
+    {
+      "surface": "wood",
+      "energy": 0.209997971324147,
+      "peak": 0.028385959565639496
+    },
+    {
+      "surface": "stone",
+      "energy": 0.15453819013590803,
+      "peak": 0.030592354014515877
+    }
+  ],
+  "limitations": [
+    "Renderer before/after fixtures explicitly simulate shrine state; keyboard play separately verifies real progression",
+    "Offline audio graph checks, not listening tests",
+    "Mobile Chrome emulation, not native iOS Safari"
+  ]
+}

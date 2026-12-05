@@ -10,9 +10,9 @@
   "observations": [
     {
       "art": "reference",
-      "intermediateFrames": 9,
+      "intermediateFrames": 8,
       "first": {
-        "x": 3,
+        "x": 3.0985185185185133,
         "y": 3,
         "moving": true
       },
@@ -26,7 +26,7 @@
       "art": "procedural",
       "intermediateFrames": 8,
       "first": {
-        "x": 4.09481481516803,
+        "x": 4.089629629629632,
         "y": 3,
         "moving": true
       },
