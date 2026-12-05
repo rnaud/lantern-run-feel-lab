@@ -11,12 +11,14 @@ This is a deliberately smaller playable region, with one shrine and one inn. The
 | Action | Keyboard | Touch |
 | --- | --- | --- |
 | Move continuously; diagonals supported | Arrows / WASD | Hold D-pad directions |
-| Sword | Z | B |
-| Interact | X / Space | A |
-| Jump after acquiring the feather | C | C / Jump |
+| Sword | J / Z | B |
+| Interact | K / X / Space | A |
+| Jump after acquiring the feather | L / C | C / Jump |
 | Atlas | M | Open atlas |
 | Pause | Escape | Pause |
 | Reset the shrine stone | R | Reset stone |
+
+For two-handed play, use **WASD** to move and **J / K / L** for sword / action / jump. The original shortcuts remain available.
 
 Walk upward into a front doorway to enter. Walk through the inn/shrine's bottom doorway to leave. Hold a direction during a jump to cross one-tile gaps. A missed landing returns to the last safe position and costs half a heart; a combat defeat restores you at home while preserving discoveries. Rest at the inn or a well to recover health. Sound is optional and initially off. Controls prevent text selection and clear held input on cancellation, blur and overlays.
 
