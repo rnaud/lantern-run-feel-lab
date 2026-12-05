@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": [
+    "Complete walking tours across three material seeds: all fifteen rooms, five pigments, final bell; no world or input-state mutation",
+    "All 80 tile/palette combinations and all 18 sprite types placed in the world; water coverage includes its three-frame cycle",
+    "Foundry stone needs two pushes, opens the treasury, chest can be reached and opened, reset retains progress",
+    "Lantern clears roots, a normal route reaches the hearth, and both changes persist on return",
+    "Bell rejects missing pigments; direct visits avoid an occupied arrival point"
+  ],
+  "routes": [
+    {
+      "seed": "five-gardens",
+      "actions": 394
+    },
+    {
+      "seed": "amber-rain",
+      "actions": 394
+    },
+    {
+      "seed": "moss-42",
+      "actions": 394
+    }
+  ],
+  "limitations": [
+    "Authored room topology; seed changes material details",
+    "Route existence and coverage are not human readability or preference results"
+  ]
+}

@@ -1,5 +1,7 @@
 # Game Feel Lab
 
+**[Explore the Fivefold Conservatory: fifteen connected rooms](https://rnaud.github.io/lantern-run-feel-lab/conservatory/).** A playable showcase of all five current material generators, all 80 tile/palette combinations, and all 18 sprite types. Collect five pigments, open the overview atlas, and inspect the tiles in front of you. This covers our small original generated set, **not every texture extracted from the reference game**. [Coverage and room-design notes](conservatory/README.md).
+
 All playable demos now share Rainbell's original procedural sprite and tile set. `dungeon/tiles.mjs` and `dungeon/materials.mjs` are the art sources; `shared/art.mjs` caches and scales them for Lantern Run, every Little Experiments game, and all four Room Workshop roles. See [shared art notes](shared/README.md) for mappings, animation adaptations and validation.
 
 The pixel-art release starts fresh A/B ratings so results from the previous presentation are not mixed into this comparison. Previous local records remain stored under their old keys; new runs include an art revision. Gameplay simulations and course geometry retain their existing behavior.
