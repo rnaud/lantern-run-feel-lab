@@ -21,3 +21,7 @@ The extraction is reproducible in the parent game-skills workspace with `scripts
 The renderer uses the existing validated room contexts rather than adding a new extraction: `ow-00-40` for woodland/wetland ground and brown woodland canopies, `ow-00-ce` for desert, `ow-00-f0` for coast, and `ow-00-a1` for meadow and restored woodland. Desert ground groups object 08 dunes among quieter object 04 ground; dry springs use object 09. Shallow gardens and filled springs adapt object 1B from the water-shrine context. Paths and plazas deliberately retain their known outdoor context because the same numeric object ID in a forest context can refer to different graphics.
 
 Outdoor chests use the root-shrine closed/open chest pair; waystones adapt its unlit/lit brazier pair. These are new gameplay roles for existing graphics, not claims that the original game used those objects in these ways. The restoration gallery and `screenshots/living-restoration.png` show matched before/after renderings.
+
+## Action sprites and shoreline correction
+
+`actions.png` / `actions.json` add 47 original body, blade, enemy, projectile and grass-foreground layers, with frame traces and extraction provenance. `banks.png` contains native water-bank outlines from context `ow-00-b5`; only its short-grass fill and flecks are transparent so it can overlay each biome. The shoreline no longer uses dry cliff objects or arbitrary unobserved corner IDs. See the [action source study](../action-study.md) for original routines, exact capture conditions and browser-specific adaptations.

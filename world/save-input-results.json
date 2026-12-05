@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "Held keyboard movement resumes after a sword swing and continues for multiple steps",
+    "A prior-release save without combat fields preserves its entire journey and gains initial health and defeat tracking",
+    "No runtime exceptions"
+  ]
+}

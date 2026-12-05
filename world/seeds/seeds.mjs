@@ -1,8 +1,8 @@
-import {generate} from '../generate.mjs?v=living-4';
-import {initial} from '../game.mjs?v=living-4';
-import {createRenderer} from '../art.mjs?v=living-4';
-import {loadReferenceArt} from '../reference-art.mjs?v=living-4';
-import {describeWorld} from '../metrics.mjs?v=living-4';
+import {generate} from '../generate.mjs?v=combat-5';
+import {initial} from '../game.mjs?v=combat-5';
+import {createRenderer} from '../art.mjs?v=combat-5';
+import {loadReferenceArt} from '../reference-art.mjs?v=combat-5';
+import {describeWorld} from '../metrics.mjs?v=combat-5';
 const grid=document.querySelector('#worlds'),status=document.querySelector('#status');
 const skin=await loadReferenceArt();
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};

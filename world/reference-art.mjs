@@ -1,15 +1,15 @@
 // Original color pixels, assembled for the generated world's existing footprints.
 // Object IDs are context dependent: never choose randomly from the atlas.
-import {tileAt,solved} from './game.mjs?v=living-4';
-import {bankObject,grassQuarters} from './terrain.mjs?v=living-4';
-import {biomeAt,isRestored} from './biomes.mjs?v=living-4';
+import {tileAt,solved} from './game.mjs?v=combat-5';
+import {shoreQuarters,grassQuarters} from './terrain.mjs?v=combat-5';
+import {biomeAt,isRestored} from './biomes.mjs?v=combat-5';
 const OUT='ow-00-a1',WATER='ow-00-81',BANK='ow-00-a1',HOUSE='in-10-a3';
 const rooms={root:'in-01-36',water:'in-03-7a',bell:'in-05-d4'};
 export const REFERENCE_ROLES=['tree','house','shrine','keeper','cat','moth','flowers','well','bell','sign','bed','rug','table','urn','banner','inlay','brazier','stone','socket','lever','chest','seal','return','rock','waystone'];
 export async function loadReferenceArt(){
  const root=new URL('./reference/',import.meta.url);
- const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name+'?v=living-4',root);});
- const [data,tiles,sprites]=await Promise.all([fetch(new URL('atlas.json?v=living-4',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png')]);
+ const loadImage=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not load '+name));im.src=new URL(name+'?v=combat-5',root);});
+ const [data,tiles,sprites,actions,actionImage,banks]=await Promise.all([fetch(new URL('atlas.json?v=combat-5',root)).then(r=>{if(!r.ok)throw Error('Could not load reference atlas');return r.json();}),loadImage('tiles.png'),loadImage('sprites.png'),fetch(new URL('actions.json?v=combat-5',root)).then(r=>r.json()),loadImage('actions.png'),loadImage('banks.png')]);
  function index(c,i,x,y,sx=0,sy=0,w=16,h=16){c.drawImage(tiles,i%32*16+sx,Math.floor(i/32)*16+sy,w,h,Math.round(x),Math.round(y),w,h);}
  function block(c,context,id,x,y,time=0,animated=false){const frames=animated&&data.animations[context]?.[id],i=frames?frames[Math.floor(time/160)%frames.length]:data.contexts[context].objects[id];index(c,i,x,y);}
  function actor(c,id,x,y,trim){const s=data.sprites[id],h=trim??s.h;c.drawImage(sprites,id%16*32,Math.floor(id/16)*32,s.w,h,Math.round(x+(16-s.w)/2),Math.round(y+16-h),s.w,h);}
@@ -34,8 +34,7 @@ export async function loadReferenceArt(){
   if(t==='glade'||t==='bloom'){draw(t==='bloom'?0x44:0x04,t==='bloom'?OUT:groundContext(a,x,y,s));return;}
   if(t==='water'){
    if(!out){draw(0x1b,rooms.water);return;}
-   const id=bankObject(a,x,y);
-   if(id!==null)draw(id,BANK);else block(c,WATER,0x0e,xx,yy,time,true);return;
+   block(c,WATER,0x0e,xx,yy,time,true);return;
   }
   if(t==='bridge'){const vertical=out?a.bridgeAxis[x+','+y]==='vertical':a.bridgeAxis==='vertical';if(vertical){c.save();c.translate(xx+8,yy+8);c.rotate(Math.PI/2);block(c,out?'ow-00-04':ctx,out?0x7a:0x0f,-8,-8);c.restore();}else draw(out?0x7a:0x0f,out?'ow-00-04':ctx);return;}
   if(t==='stairs'){draw(0xe0,BANK);return;}
@@ -76,5 +75,7 @@ export async function loadReferenceArt(){
   }
  }
  function hero(c,x,y,{facing='down',frame=0}={}){const frames=data.hero[facing].slice(0,2);actor(c,frames[frame%frames.length],x,y);}
- return {tile,object,hero,data};
+ function action(c,name,x,y){const f=actions.sprites[name];if(!f)throw Error('Missing action sprite '+name);c.drawImage(actionImage,f.index%8*64,Math.floor(f.index/8)*64,64,64,Math.round(x)-24,Math.round(y)-24,64,64);}
+ function shore(c,a,x,y){for(const {q,id}of shoreQuarters(a,x,y)){const dx=q%2*8,dy=Math.floor(q/2)*8;c.drawImage(banks,(id-0x0f)*16+dx,dy,8,8,x*16+dx,y*16+dy,8,8);}}
+ return {tile,object,hero,action,shore,data,actions};
 }

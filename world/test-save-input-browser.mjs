@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {browser} from './browser-tools.mjs';
+import {walkable} from './game.mjs';
+import {DIRS} from './generate.mjs';
+const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/';
+try{
+ await b.navigate(base+'?seed=save-migration-check');
+ await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');
+ let snap=await b.ev('wayfarer.snapshot()');
+ const entry=Object.entries(DIRS).find(([, [dx,dy]])=>[1,2].every(n=>walkable(snap.world,snap.state,snap.state.x+dx*n,snap.state.y+dy*n)));
+ assert(entry,'A clear two-step lane exists near home');
+ const [direction]=entry,code={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[direction];
+ await b.press('KeyZ');
+ await b.call('Input.dispatchKeyEvent',{type:'keyDown',code,key:code});
+ await b.wait(900);
+ await b.call('Input.dispatchKeyEvent',{type:'keyUp',code,key:code});
+ await b.settle();
+ const after=await b.ev('wayfarer.snapshot().state');
+ assert(after.steps>=snap.state.steps+2,'Held movement resumes and continues after sword recovery');
+ assert.equal(await b.ev('wayfarer.snapshot().combat.sword'),null);
+ const legacy=structuredClone(after);delete legacy.health;delete legacy.defeated;
+ const key='wayfarer:wayfarer-4:lantern:save-migration-check';
+ await b.ev(`localStorage.setItem(${JSON.stringify(key)},${JSON.stringify(JSON.stringify(legacy))})`);
+ await b.navigate(base+'?seed=save-migration-check');
+ assert.deepEqual(await b.ev('wayfarer.snapshot().state'),{...legacy,health:6,defeated:[]},'Prior-release journey survives migration intact');
+ assert.equal(b.errors.length,0,JSON.stringify(b.errors));
+ const result={passed:true,checks:['Held keyboard movement resumes after a sword swing and continues for multiple steps','A prior-release save without combat fields preserves its entire journey and gains initial health and defeat tracking','No runtime exceptions']};
+ writeFileSync(new URL('./save-input-results.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(result);
+}finally{b.close();}

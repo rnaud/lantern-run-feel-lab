@@ -3,7 +3,7 @@ import {writeFileSync} from 'node:fs';
 import {generate,PRESETS,DIRS} from './generate.mjs';
 import {initial,walkable} from './game.mjs';
 import {pathTo} from './route-tools.mjs';
-import {bankObject} from './terrain.mjs';
+import {shoreQuarters} from './terrain.mjs';
 const results={worlds:0,terraces:0,bridges:0,maxBridgeLength:0,thinWaterCells:0,cliffCells:0,wayposts:0};
 for(const preset of Object.keys(PRESETS))for(let n=0;n<50;n++){
  const w=generate(n?`${preset}-world-check-${n}`:PRESETS[preset].seed,preset),a=w.areas.world,s=initial(w);results.worlds++;
@@ -16,7 +16,7 @@ for(const preset of Object.keys(PRESETS))for(let n=0;n<50;n++){
   if(t==='bridge'&&!visited.has(`${x},${y}`)){const points=[],q=[[x,y]];for(let i=0;i<q.length;i++){const [xx,yy]=q[i],key=`${xx},${yy}`;if(visited.has(key))continue;visited.add(key);points.push([xx,yy]);for(const [dx,dy]of Object.values(DIRS))if(a.tiles[yy+dy]?.[xx+dx]==='bridge')q.push([xx+dx,yy+dy]);}
    const horizontal=points.every(p=>p[1]===y),vertical=points.every(p=>p[0]===x);assert(horizontal||vertical,'Bridge turns or branches on water');const axis=horizontal?0:1;points.sort((a,b)=>a[axis]-b[axis]);const first=points[0],last=points.at(-1);assert(!a.water[first[1]-(vertical?1:0)][first[0]-(horizontal?1:0)]&&!a.water[last[1]+(vertical?1:0)][last[0]+(horizontal?1:0)],'Bridge misses bank');assert(points.length<=7,'Unreasonably long water road');results.bridges++;results.maxBridgeLength=Math.max(results.maxBridgeLength,points.length);
   }
-  if(t==='water'){const dry=(xx,yy)=>a.water[yy]?.[xx]===false;if((dry(x-1,y)&&dry(x+1,y))||(dry(x,y-1)&&dry(x,y+1)))results.thinWaterCells++;const id=bankObject(a,x,y);assert(id===null||Number.isInteger(id));}
+  if(t==='water'){const dry=(xx,yy)=>a.water[yy]?.[xx]===false;if((dry(x-1,y)&&dry(x+1,y))||(dry(x,y-1)&&dry(x,y+1)))results.thinWaterCells++;assert.equal(shoreQuarters(a,x,y).length,0,'Shore outlines must not replace water cells');}
  }
  for(const sign of a.objects.filter(o=>o.type==='sign')){if(sign.waypost)results.wayposts++;assert(Object.values(DIRS).some(([dx,dy])=>walkable(w,s,sign.x+dx,sign.y+dy)&&pathTo(w,s,sign.x+dx,sign.y+dy)),'Unreachable sign');}
  const counts=a.tiles.flat().reduce((m,t)=>(m[t]=(m[t]||0)+1,m),{});assert(counts.lush>50&&counts.tallgrass>20,'Ground variation missing');

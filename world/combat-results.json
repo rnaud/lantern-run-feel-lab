@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "worlds": 100,
+  "shoreMasks": 256,
+  "checks": [
+    "All 256 shoreline neighborhoods use only water-bank quarters on land; four convex and four concave orientations match the native kit",
+    "100 seeded encounter layouts remain deterministic, walkable and separated from villages/entrances",
+    "Normal pace is 60 native pixels/s; grass is 75% speed; sword has 3/3/8 tick poses, visible forward reach and one hit per enemy per swing; defeated enemies stay defeated",
+    "Grass is removed at the forward contact pose, never at input time; walls block sword damage",
+    "Source-derived roaming speed (.5 px/tick), projectile speed (2 px/tick), facing-dependent shot at countdown 10 and offscreen dormancy",
+    "Sword deflects projectiles; overlapping damage respects grace time; defeat returns home with all progression intact",
+    "Identical fixed-tick enemy, projectile and combat state under 30/60/120 Hz rendering"
+  ],
+  "limitations": [
+    "Grid-based player movement remains an adaptation, not the original subpixel controller",
+    "Enemy damage, bounded patrols, spawn placement, recovery and safety zones are prototype rules",
+    "Finite seed samples and headless tests do not establish human combat preference"
+  ]
+}

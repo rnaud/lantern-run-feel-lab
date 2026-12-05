@@ -1,4 +1,4 @@
-import {rng,hash} from './seed.mjs?v=living-4';
+import {rng,hash} from './seed.mjs?v=combat-5';
 export const BIOMES={
  meadow:{name:'Meadow',color:'#8dbb54',density:.36,description:'Open grass, village gardens and easy roads.'},
  forest:{name:'Mosswood',color:'#39754d',density:.96,description:'Close woodland, cuttable undergrowth and quiet clearings.'},

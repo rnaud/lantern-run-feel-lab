@@ -48,4 +48,4 @@ Human playtests should compare navigation errors, moments of recognition, dull t
 
 ## Compatibility
 
-This release uses `wayfarer-4` saves and `living-4` runtime cache keys. Older journeys remain in storage under their old version; they are not loaded into changed terrain. Original/procedural art switching still preserves the exact world and state within this version. The [terrain revision 2 review](quality/) remains a historical original/before/after comparison, not screenshots of this generator.
+This release uses `wayfarer-4` saves and `combat-5` runtime cache keys. Older journeys remain in storage under their old version; they are not loaded into changed terrain. Original/procedural art switching still preserves the exact world and state within this version. The [terrain revision 2 review](quality/) remains a historical original/before/after comparison, not screenshots of this generator.

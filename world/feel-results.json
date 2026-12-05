@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "stepMs": 135,
+  "stepMs": 266.6666666666667,
   "checks": [
     "Walking up enters a building without Action; held entry input is released",
     "Walking out lands outside facing away from the doorway",
@@ -10,9 +10,9 @@
   "observations": [
     {
       "art": "reference",
-      "intermediateFrames": 8,
+      "intermediateFrames": 16,
       "first": {
-        "x": 3.0985185185185133,
+        "x": 3.030750000000003,
         "y": 3,
         "moving": true
       },
@@ -24,9 +24,9 @@
     },
     {
       "art": "procedural",
-      "intermediateFrames": 8,
+      "intermediateFrames": 16,
       "first": {
-        "x": 4.089629629629632,
+        "x": 4.0075,
         "y": 3,
         "moving": true
       },

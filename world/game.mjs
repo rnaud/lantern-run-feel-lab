@@ -1,6 +1,6 @@
-import {VERSION,DIRS,occupants,key} from './generate.mjs?v=living-4';
-import {livingTile} from './biomes.mjs?v=living-4';
-export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',abilities:[],homeward:0,cut:[],removed:[],carrying:null,wildlife:Object.fromEntries(world.areas.world.objects.filter(o=>o.wildlife).map(o=>[o.id,{x:o.x,y:o.y}])),eventData:null,seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
+import {VERSION,DIRS,occupants,key} from './generate.mjs?v=combat-5';
+import {livingTile} from './biomes.mjs?v=combat-5';
+export function initial(world){return {version:VERSION,seed:world.seed,preset:world.preset,area:'world',...world.start,facing:'up',health:6,defeated:[],abilities:[],homeward:0,cut:[],removed:[],carrying:null,wildlife:Object.fromEntries(world.areas.world.objects.filter(o=>o.wildlife).map(o=>[o.id,{x:o.x,y:o.y}])),eventData:null,seals:[],lit:[],opened:[],levers:[],solved:[],stones:Object.fromEntries(Object.values(world.areas).filter(a=>a.stone).map(a=>[a.id,{x:a.stone.x,y:a.stone.y}])),visited:['world'],seen:[],steps:0,won:false,message:'Your lantern is lit. Find the three shrine relics in the shrines, then ring your village bell.',event:'',waypoint:null};}
 export function solved(area,s){return area.role==='lamps'?area.required.every(id=>s.lit.includes(id)):area.role==='stone'?s.solved.includes(area.id):true;}
 export function tileAt(world,s,x,y,areaId=s.area){const a=world.areas[areaId];let t=livingTile(a,s,x,y);if(a.role==='crossing'&&a.bridgeCells.some(p=>p[0]===x&&p[1]===y)&&s.levers.includes(a.id))t='bridge';return t;}
 export function visibleObjects(world,s,areaId=s.area){
@@ -40,7 +40,7 @@ export function step(world,old,action){
  const [dx,dy]=DIRS[s.facing],x=s.x+dx,y=s.y+dy;
  if(s.carrying){const to=[s.x+dx,s.y+dy];for(let n=1;n<=3;n++){const tx=s.x+dx*n,ty=s.y+dy*n;if(!walkable(world,s,tx,ty))break;to[0]=tx;to[1]=ty;}s.eventData={from:[s.x,s.y],to};s.carrying=null;s.event='throw';s.message='The pot breaks into little pieces.';return s;}
  let o=objectsAt(world,s,s.x,s.y).find(o=>o.type==='waystone')||objectsAt(world,s,x,y).find(o=>o.type!=='rug'&&o.type!=='flowers'&&o.type!=='moth'&&o.type!=='inlay');
- if(!o){const t=tileAt(world,s,x,y);if(t==='tallgrass'){const cell=`${a.id}:${x},${y}`;if(!s.cut.includes(cell))s.cut.push(cell);s.event='cut';s.eventData={x,y};s.message='A sweep clears the grass. The cut patch stays clear.';return s;}if(['water','shallows','spring'].includes(t)){s.event='splash';s.eventData={x,y};s.message='Ripples spread across the water.';return s;}s.message='Walk into front doorways to enter. Face a villager, brazier, switch, chest, or bell and press Action.';return s;}
+ if(!o){const t=tileAt(world,s,x,y);if(t==='tallgrass'){const cell=`${a.id}:${x},${y}`;if(!s.cut.includes(cell))s.cut.push(cell);s.event='cut';s.eventData={x,y};s.message='A sweep clears the grass. The cut patch stays clear.';return s;}if(['water','shallows','spring'].includes(t)){s.event='splash';s.eventData={x,y};s.message='Ripples spread across the water.';return s;}s.event='swing';return s;}
  if(o.to){if(x!==o.doorX||y!==o.doorY){s.message='The entrance is on the front of the building.';return s;}return enter(world,s,o.to,5,6);}
  if(o.type==='brazier'){
   if(!s.lit.includes(o.id)){s.lit.push(o.id);s.event='light';s.message=solved(a,s)?'Both lights answer. The barred exit opens.':'One brazier wakes. Find its partner.';if(solved(a,s))s.event='solve';}else s.message='The flame stays lit, even when you leave.';
@@ -60,7 +60,7 @@ export function step(world,old,action){
  }else if(o.type==='keeper'){
   const shrine=world.landmarks.find(p=>p.kind==='shrine'&&p.index===(o.shrine??o.village)),village=world.landmarks.find(p=>p.kind==='village'&&p.index===o.village),direction=(shrine.y<village.y?'north':shrine.y>village.y?'south':'')+(shrine.x<village.x?'west':shrine.x>village.x?'east':'');s.message=s.seals.length===3?`All three regions are restored. Your home bell is in ${world.home.name}.`:s.seals.includes(shrine.index)?`${world.regions[shrine.index].restoration} Thank you. The awakened waystone outside ${shrine.name} leads back to a village.`:`Welcome. ${shrine.name} lies ${direction} of here. Your lantern lights braziers; walking into a stone pushes it. Mark the shrine on your atlas.`;s.event='talk';
  }else if(o.type==='sign'){s.message=o.text;s.event='talk';}
- else if(o.type==='bed'||o.type==='well'){s.message='A quiet pause. Nothing here is chasing you.';s.event='rest';}
+ else if(o.type==='bed'||o.type==='well'){s.health=6;s.message='A quiet pause. Your hearts are restored.';s.event='rest';}
  else if(o.type==='cat'){s.message='The little companion blinks slowly. This seems like a good place to stay awhile.';s.event='talk';}
  else if(o.type==='stone')s.message='Push by walking into the stone. R resets it if you need another try.';
  return s;
@@ -68,6 +68,7 @@ export function step(world,old,action){
 export function objective(world,s){if(s.won)return 'The valley is awake. There are still roads to wander.';if(s.seals.length===3)return `Ring the home bell in ${world.home.name}.`;return `Find the shrine relics · ${s.seals.length} of 3` ;}
 export function validateSave(world,value){
  if(!value||value.version!==VERSION||value.seed!==world.seed||value.preset!==world.preset||!world.areas[value.area])return false;
+ if(!Number.isInteger(value.health)||value.health<1||value.health>6||!Array.isArray(value.defeated)||value.defeated.some(id=>!world.encounters.some(e=>e.id===id)))return false;
  for(const k of ['seals','lit','opened','levers','solved','visited','seen','abilities','cut','removed'])if(!Array.isArray(value[k]))return false;
  if(value.seals.some(n=>!Number.isInteger(n)||n<0||n>2)||new Set(value.seals).size!==value.seals.length)return false;
  for(const k of ['lit','opened','levers','solved','visited','seen','abilities','cut','removed'])if(value[k].some(v=>typeof v!=='string'))return false;
@@ -89,5 +90,5 @@ function moveWildlife(world,s){
   options.sort((l,r)=>{const ld=Math.abs(l.x-s.x)+Math.abs(l.y-s.y),rd=Math.abs(r.x-s.x)+Math.abs(r.y-s.y);return calm?ld-rd:rd-ld;});if(options.length)s.wildlife[o.id]=options[0];
  }
 }
-export function stepDuration(world,s){return s.carrying?160:s.area==='world'&&s.abilities.includes('boots')?105:135;}
+export function stepDuration(world,s){const base=s.carrying?320:s.area==='world'&&s.abilities.includes('boots')?16/75*1000:16/60*1000;return ['tallgrass','shallows'].includes(tileAt(world,s,s.x,s.y))?base/0.75:base;}
 export function surfaceAt(world,s){const t=tileAt(world,s,s.x,s.y);return ['shallows','spring'].includes(t)?'water':['sand','drybed'].includes(t)?'sand':['bridge','floor'].includes(t)?'wood':['paving','stairs'].includes(t)?'stone':'grass';}

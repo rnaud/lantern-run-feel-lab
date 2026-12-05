@@ -1,9 +1,10 @@
 // Original world grammar: global terrain → connected routes → settlements →
 // assemblies. Pixel detail never decides a route or a puzzle dependency.
-import {hash,rng} from './seed.mjs?v=living-4';
-import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=living-4';
-import {buildRoutes} from './routes.mjs?v=living-4';
-import {seedBiomes,seedHabitats,finishBiomes,biomeAt,BIOMES} from './biomes.mjs?v=living-4';
+import {hash,rng} from './seed.mjs?v=combat-5';
+import {planWorld,WIDTH,HEIGHT} from './plan.mjs?v=combat-5';
+import {buildRoutes} from './routes.mjs?v=combat-5';
+import {seedBiomes,seedHabitats,finishBiomes,biomeAt,BIOMES} from './biomes.mjs?v=combat-5';
+import {seedEncounters} from './encounters.mjs?v=combat-5';
 export {hash,rng,WIDTH,HEIGHT};
 export const VERSION='wayfarer-4', RW=10, RH=8;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
@@ -185,7 +186,7 @@ export function generate(seed='lantern-valley',preset='lantern'){
   for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy]of Object.values(DIRS)){const xx=x+dx,yy=y+dy;if(blocked[yy]?.[xx]===false&&distances[yy][xx]<0){distances[yy][xx]=distances[y][x]+1;q.push([xx,yy]);}}}
   const shrine=w.landmarks.filter(p=>p.kind==='shrine'),walk=shrine.map(p=>distances[p.y+1][p.x]);
   const entries=a.objects.filter(o=>o.to).every(o=>distances[o.doorY+1][o.doorX]>=0);
-  if(entries&&w.habitats.length===3&&walk[0]<=65&&walk[2]>=walk[0]+8){w.spec.shrineWalkDistances=walk;return w;}
+  if(entries&&w.habitats.length===3&&walk[0]<=65&&walk[2]>=walk[0]+8){w.spec.shrineWalkDistances=walk;seedEncounters(w);return w;}
   attempt=w.spec.attempt+1;
  }
  throw Error('No world satisfied the playable placement relationships for this seed');

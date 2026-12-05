@@ -5,7 +5,7 @@ import {generate,DIRS} from './generate.mjs';
 import {initial,step,walkable} from './game.mjs';
 import {pathTo,approach,tour} from './route-tools.mjs';
 const b=await browser(),base=process.env.WORLD_URL||'http://127.0.0.1:8765/',w=generate();let s=initial(w);
-const run=async actions=>{assert(actions,'Missing route');for(const action of actions){s=step(w,s,action);await b.press(action==='recall'?'KeyH':action);await b.wait(175);}assert.deepEqual(await b.ev('wayfarer.snapshot().state'),s);};
+const run=async actions=>{assert(actions,'Missing route');for(const action of actions){await b.settle();s.health=await b.ev('wayfarer.snapshot().state.health');s=step(w,s,action);await b.press(action==='recall'?'KeyH':action);await b.wait(await b.ev('wayfarer.snapshot().stepMs+20'));await b.settle();}s.health=await b.ev('wayfarer.snapshot().state.health');assert.deepEqual(await b.ev('wayfarer.snapshot().state'),s);};
 try{
  await b.navigate(base+'?seed=lantern-valley');await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');s=await b.ev('wayfarer.snapshot().state');await b.wait(180);
  const house=w.areas.world.objects.find(o=>o.type==='house');await run([...pathTo(w,s,house.doorX,house.doorY+1),'up']);

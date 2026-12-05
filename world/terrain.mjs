@@ -1,18 +1,16 @@
 // Terrain responsibilities shared by both art modes. Decoration never decides collision.
 export const GROUND=new Set(['grass','meadow','lush','tallgrass','path','paving','stairs']);
 export function waterAt(a,x,y){return a.water?.[y]?.[x]??a.tiles[y]?.[x]==='water';}
-// Bank IDs follow the original pond/terrace joins, including diagonal turns.
-export function bankObject(a,x,y){
- const land=(dx,dy)=>a.tiles[y+dy]?.[x+dx]!==undefined&&!waterAt(a,x+dx,y+dy);
- const u=land(0,-1),d=land(0,1),l=land(-1,0),r=land(1,0);
- // A one-cell sliver cannot contain two opposing cliff faces. Water stays water.
- if((u&&d)||(l&&r))return null;
- if(u)return l?0x3d:r?0x3c:0x2f;
- if(d)return l?0x32:r?0x31:0x2c;
- if(l)return 0x38;if(r)return 0x37;
- if(land(-1,-1))return 0x4e;if(land(1,-1))return 0x2e;
- if(land(-1,1))return 0x46;if(land(1,1))return 0x47;
- return null;
+// Water-bank outlines sit on LAND. Native dry cliff IDs are never shore tiles.
+// Choose each quarter from its two cardinal neighbors and its diagonal. This
+// handles concave bays, convex peninsulas, opposing edges and diagonal saddles.
+export function shoreQuarters(a,x,y){
+ if(waterAt(a,x,y)||a.tiles[y]?.[x]==='bridge')return [];
+ return [[-1,-1],[1,-1],[-1,1],[1,1]].flatMap(([dx,dy],q)=>{
+  const h=waterAt(a,x+dx,y),v=waterAt(a,x,y+dy),d=waterAt(a,x+dx,y+dy);
+  const id=h&&v?[0x1a,0x19,0x18,0x17][q]:h?(dx<0?0x12:0x11):v?(dy<0?0x10:0x0f):d?[0x16,0x15,0x14,0x13][q]:null;
+  return id===null?[]:[{q,id}];
+ });
 }
 // Each grass patch is a real connected material field. Four native 8px corners
 // preserve silhouette at intersections; empty interior stays quiet.

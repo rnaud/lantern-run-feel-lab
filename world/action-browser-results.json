@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual Z input renders three distinct original body/blade phases in all four directions, then releases the attack",
+    "Pause freezes the sword and enemy clock without expiring the attack",
+    "Actual keyboard pursuit and sword attacks defeat a seeded roaming enemy; the defeat and health survive reload",
+    "New B sword control responds to real touch input at 390px without text selection or context-menu interference"
+  ],
+  "limitations": [
+    "Headless Chrome and touch emulation, not a physical iPhone",
+    "Frame captures and an automated enemy defeat are not a human combat preference test"
+  ]
+}

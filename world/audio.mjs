@@ -3,7 +3,7 @@ export const SURFACES={grass:{frequency:1100,duration:.045,kind:'noise'},sand:{f
 const active=new WeakMap();
 export function playCue(context,event,surface='grass',variant=0){
  const count=active.get(context)||0;if(count>=12)return false;
- const action={cut:{frequency:1900,duration:.11,kind:'noise'},splash:{frequency:650,duration:.16,kind:'noise'},throw:{frequency:900,duration:.13,kind:'noise'},lift:{frequency:240,duration:.07,kind:'tone'},push:{frequency:130,duration:.08,kind:'tone'}}[event];
+ const action={swing:{frequency:2700,duration:.09,kind:'noise'},hit:{frequency:160,duration:.07,kind:'noise'},hurt:{frequency:110,duration:.16,kind:'tone'},defeat:{frequency:500,duration:.12,kind:'noise'},shoot:{frequency:360,duration:.06,kind:'tone'},cut:{frequency:1900,duration:.11,kind:'noise'},splash:{frequency:650,duration:.16,kind:'noise'},throw:{frequency:900,duration:.13,kind:'noise'},lift:{frequency:240,duration:.07,kind:'tone'},push:{frequency:130,duration:.08,kind:'tone'}}[event];
  const cue=event==='walk'?SURFACES[surface]||SURFACES.grass:action;
  if(cue){
   const gain=context.createGain(),filter=context.createBiquadFilter(),now=context.currentTime;let source;

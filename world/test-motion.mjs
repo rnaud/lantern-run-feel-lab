@@ -18,7 +18,7 @@ for(const d of w.dungeons){const room=d.areas.find(a=>a.role==='stone');let s={.
   if(from.x!==to.x||from.y!==to.y){
    pushes++;const before=structuredClone(s),after=structuredClone(next),motion=beginMotion(s,next,1000),dx=to.x-from.x,dy=to.y-from.y;
    for(const fps of [30,60,120])for(let ms=0;ms<=STEP_MS+1000/fps;ms+=1000/fps){const v=sampleMotion(motion,1000+ms),t=Math.min(1,ms/STEP_MS);assert(Math.abs(v.stone.x-(from.x+dx*t))<1e-9);assert(Math.abs(v.stone.y-(from.y+dy*t))<1e-9);assert(Math.abs((v.stone.x-v.x)-dx)<1e-9);assert(Math.abs((v.stone.y-v.y)-dy)<1e-9);}
-   const mid=sampleMotion(motion,1000+STEP_MS/2);assert.equal(mid.stone.x,(from.x+to.x)/2);assert.equal(mid.stone.y,(from.y+to.y)/2);assert.deepEqual(s,before);assert.deepEqual(next,after);
+   const mid=sampleMotion(motion,1000+STEP_MS/2);assert(Math.abs(mid.stone.x-(from.x+to.x)/2)<1e-9);assert(Math.abs(mid.stone.y-(from.y+to.y)/2)<1e-9);assert.deepEqual(s,before);assert.deepEqual(next,after);
    const arrived=sampleMotion(motion,1000+STEP_MS);assert.equal(arrived.stone.x,to.x);assert.equal(arrived.stone.y,to.y);assert(!arrived.stone.moving);
    const reset=step(w,next,'reset'),resetVisual=sampleMotion(beginMotion(next,reset,1100,motion),1100);if(reset.event==='reset')assert.equal(resetVisual.stone,null);
    assert.equal(sampleMotion(beginMotion(next,{...next,area:'world'},1100,motion),1100).stone,null);
