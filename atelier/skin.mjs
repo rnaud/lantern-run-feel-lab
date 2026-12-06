@@ -1,4 +1,4 @@
-import {normalize,readRecipe,palette,settings,actor,terrain,prop,item,ACTORS,PROPS,MODE_KEY,STORAGE_KEY} from './recipes.mjs?v=journey-1';
+import {normalize,readRecipe,palette,settings,actor,terrain,prop,item,ACTORS,PROPS,MODE_KEY,STORAGE_KEY} from './recipes.mjs?v=enemy-2';
 export function editableSkin(native,{controls=true}={}){
  let mode='reference',recipe=readRecipe(),revision=0;
  try{mode=new URLSearchParams(location.search).get('art')||localStorage.getItem(MODE_KEY)||mode;}catch{}

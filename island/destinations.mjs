@@ -1,4 +1,4 @@
-import {byId} from './monsters.mjs?v=journey-1';
+import {byId} from './monsters.mjs?v=enemy-2';
 import {hash} from '../world/seed.mjs';
 export const DESTINATIONS={
  turtle:['Ember Mouth','turtle-room','Read the lava lanes; bring the rod back to frozen obstacles.'],

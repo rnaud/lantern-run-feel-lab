@@ -1,10 +1,10 @@
-import {buildDestinations,composeEncounters} from './destinations.mjs?v=journey-1';
-import {installVault} from './vault.mjs?v=journey-1';
-import {encounterKind,byId} from './monsters.mjs?v=journey-1';
-import {REWARD_ITEMS} from './equipment.mjs?v=journey-1';
-import {connectDrainage} from './drainage.mjs?v=journey-1';
+import {buildDestinations,composeEncounters} from './destinations.mjs?v=enemy-2';
+import {installVault} from './vault.mjs?v=enemy-2';
+import {encounterKind,byId} from './monsters.mjs?v=enemy-2';
+import {REWARD_ITEMS} from './equipment.mjs?v=enemy-2';
+import {connectDrainage} from './drainage.mjs?v=enemy-2';
 import {rng,hash} from '../world/seed.mjs';
-import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=journey-1';
+import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=enemy-2';
 export const VERSION='island-1',COLS=12,ROWS=8,W=COLS*10,H=ROWS*8,DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const shuffle=(a,r)=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 const key=(x,y)=>x+','+y;

@@ -1,5 +1,7 @@
 # Monster coverage and fidelity
 
+**Updated:** [The current per-handler audit and correction notes](enemy-fidelity.md) supersede the older behavior summary below. Roster coverage does not mean a completed AI port.
+
 [Play the field guide](../bestiary/) · [Explore](../) · [Survival](../survival/)
 
 Before this pass, exploration used Moblins and Octoroks; survival's champion was a larger Moblin. The current roster contains **108 source entity entries**: 66 regular monster/variant entries, 14 minibosses or guardians, 11 bosses, and 17 hazards. This is a source-ID count, not 108 unrelated species: the color variants, two Spark directions, and three Cheep Cheep motions remain separate entries.

@@ -4,13 +4,23 @@
 
 Original pixel recipes generate the first replacement batch at runtime. They have no image, ROM, sprite-atlas or traced-mask inputs. The design takes inspiration from Jumpman's `tools/texgen/characters.js` and `monsters.js`: explicit shape recipes, asset-specific controls, palette slots, deterministic variations, animation samples and exports. This is a new 2D implementation; Jumpman's Three.js model code is not bundled.
 
+## Art direction
+
+The [Moss & Copper concept board](references/moss-copper.webp) was generated through
+Higgsfield as a visual reference. [Provenance](references/provenance.json) records
+its prompt, model, job and limits. No pixels from the board are sampled by recipes.
+The first interpretation adds teal ink/sage/copper colors, stepped leaf clusters,
+connected shadows, visible trunks, structured roofs and a scarfed traveller.
+Only hero, tree, bush and house constructions changed; the remaining recipe art
+still needs this review. The concept board has more detail than a 160×144 scene.
+
 ## What is ready
 
 - 13 character recipes: traveller, Moblin, Octorok, Tektite, Leever, Keese, two Stalfos, Zol, Gel, Hardhat Beetle, Iron Mask and Spiked Beetle.
 - 21 terrain materials: grass/lush/tallgrass clusters, connected path surfaces, sand/dirt/rock, paving, water/current/shallows, bridge, wall/floor/pit/cliff/stairs, lava/quicksand/waterfall/void. The game supplies terrain topology; recipes do not change collision or scatter path tiles.
 - 17 common prop recipes, including full trees/houses, chests, anchors, signs, stones and gates.
 - 16 equipment/pickup icons plus shared sword, projectile, pickup and defeat effects.
-- Shape/material sliders where a recipe actually supports them; global controls; seven palette slots; four looks; per-asset overrides; seeded variation; four direction/animation samples.
+- Shape/material sliders where a recipe actually supports them; global controls; seven palette slots; five looks; per-asset overrides; seeded variation; four direction/animation samples.
 - Versioned JSON import/export and a native-resolution 4×4 PNG sheet for the selected recipe. For static assets the sheet is a set of material/time samples, not sixteen distinct animated poses.
 - A scene preview using the actual island renderer. Compare against reference art without changing layout. Apply saves the recipe and artwork choice for the current island demos, vault, bestiary and survival; open tabs update through storage events.
 
@@ -20,6 +30,8 @@ This is **a first replacement batch**, not a finished replacement of all game ar
 
 | File | Contents |
 | --- | --- |
+| `cluster-art.mjs` | New editable hero, foliage and house constructions derived from the visual direction |
+| `references/` | Higgsfield concept board, web preview and generation provenance |
 | `recipes.mjs` | Pure drawing recipes, catalog, bounded parameter schema, palettes, deterministic variation and serialization |
 | `skin.mjs` | Shared renderer adapter, native fallback for unconverted entries, revision-based floor cache invalidation and artwork selector |
 | `app.mjs` | Live controls, same-layout comparison, scene previews, import/export and apply action |

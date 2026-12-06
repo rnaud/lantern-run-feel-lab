@@ -1,4 +1,4 @@
-import {CATALOG,KNOBS,normalize,drawAsset} from './recipes.mjs?v=journey-1';
+import {CATALOG,KNOBS,normalize,drawAsset} from './recipes.mjs?v=enemy-2';
 // Bounds checks render without a clipping rectangle: a spill cannot hide behind
 // the editor viewport. This guards the terrain/neighbor overdraw failure mode.
 export function validateRecipeBounds(){

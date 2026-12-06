@@ -1,9 +1,9 @@
-import {MONSTERS,monster,makeEnemy,byId} from '../island/monsters.mjs?v=journey-1';
-import {initial} from '../island/model.mjs?v=journey-1';
-import {ITEMS,giveEquipment} from '../island/equipment.mjs?v=journey-1';
-import {controller,advance,requestJump} from '../island/physics.mjs?v=journey-1';
-import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=journey-1';
-import {tickWeapons,useEquipment,finishEnemy} from '../island/weapons.mjs?v=journey-1';
+import {MONSTERS,monster,makeEnemy,byId} from '../island/monsters.mjs?v=enemy-2';
+import {initial} from '../island/model.mjs?v=enemy-2';
+import {ITEMS,giveEquipment} from '../island/equipment.mjs?v=enemy-2';
+import {controller,advance,requestJump} from '../island/physics.mjs?v=enemy-2';
+import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=enemy-2';
+import {tickWeapons,useEquipment,finishEnemy} from '../island/weapons.mjs?v=enemy-2';
 import {hash} from '../world/seed.mjs';
 export function practice(kind='moblin'){const m=monster(kind)||MONSTERS[0],W=10,H=8;
  const a={id:'world',name:m.name+' · encounter study',w:W,h:H,theme:'garden',tiles:[],biomes:[],regions:[],objects:[],links:[],native:{},cliffParts:{},bridgeAxis:{},currents:{},quicksand:[]};
@@ -19,7 +19,7 @@ export function practice(kind='moblin'){const m=monster(kind)||MONSTERS[0],W=10,
 }
 export function stepStudy(run,input={}){if(run.status!=='playing')return;const {w,s,p,c}=run;run.tick++;
  if(c.hitstop){c.hitstop--;return;}if(input.attack)startSword(s,c);if(input.tool)useEquipment(w,s,p,c);if(input.jump)requestJump(s,p);
- advance(w,s,p,input,c);if(p.attackBuffer){if(startSword(s,c))p.attackBuffer=0;else p.attackBuffer--;}if(c.suction){const v=c.suction;c.suction=null;advance(w,s,p,{left:v.dx<-.005,right:v.dx>.005,up:v.dy<-.005,down:v.dy>.005},c);}
+ advance(w,s,p,input,c);if(p.attackBuffer){if(startSword(s,c))p.attackBuffer=0;else p.attackBuffer--;}
  tickWeapons(w,s,p,c,input);tickCombat(w,s,c,{x:s.x,y:s.y,height:p.height});
  const group=c.enemies.filter(e=>e.kind==='three-of-a-kind'&&e.hp>0);if(group.length===3&&group.every(e=>e.symbolLock>0&&e.symbol===group[0].symbol))for(const e of group)finishEnemy(w,s,c,e);
  if(s.dead)run.status='dead';else if(c.enemies.every(e=>e.hp<=0)&&!c.effects.some(e=>e.kind==='death'))run.status='cleared';

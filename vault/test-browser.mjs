@@ -4,7 +4,7 @@ async function shot(name){const clip=await b.ev('(()=>{const r=document.querySel
 try{
  await b.navigate(base+'vault/?seed=journey-proof');await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');
  await b.ev(`window.vaultTest=(async()=>{
- const {pathTo}=await import('../island/route-tools.mjs?v=journey-1');const held=new Set(),codes={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',toolHeld:'KeyI'};let frames=0;const trace=[];
+ const {pathTo}=await import('../island/route-tools.mjs?v=enemy-2');const held=new Set(),codes={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',toolHeld:'KeyI'};let frames=0;const trace=[];
  const snap=()=>wayfarer.snapshot(),frame=()=>new Promise(requestAnimationFrame),press=code=>{document.querySelector('#game').dispatchEvent(new KeyboardEvent('keydown',{code,bubbles:true}));document.querySelector('#game').dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}));};
  function input(data={}){const next=new Set(Object.keys(data).filter(k=>data[k]).map(k=>codes[k]).filter(Boolean));for(const code of held)if(!next.has(code)){document.querySelector('#game').dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}));held.delete(code);}for(const code of next)if(!held.has(code)){document.querySelector('#game').dispatchEvent(new KeyboardEvent('keydown',{code,bubbles:true}));held.add(code);}}
  function equip(id){const a=snap();if(a.state.equipment.selected===id)return;input();press('KeyO');const labels=[...document.querySelectorAll('#item-grid button')],button=labels.find(b=>b.querySelector('strong')?.textContent.toLowerCase().startsWith(id==='hookshot'?'hookshot':'shield'));if(!button||button.disabled)throw Error('Cannot equip '+id);button.click();}
@@ -18,7 +18,7 @@ try{
   const e=enemies.sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0],d=Math.hypot(e.x-s.x,e.y-s.y);let target={x:e.x,y:Math.min(5.8,e.y+1.15)},keys={};
   if(e.kind==='spiked-beetle'&&!e.flipped){target={x:e.x,y:Math.min(5.8,e.y+1.6)};equip('shield');keys.toolHeld=true;}
   else if(e.kind==='moblin-king'&&!(['recover','exposed'].includes(e.state)&&e.timer>16)){const v=e.aim||[0,1],origin=e.target||s,options=[-1,1].map(sign=>({x:origin.x-v[1]*2.4*sign,y:origin.y+v[0]*2.4*sign})).filter(q=>q.x>=1.2&&q.x<=7.5&&q.y>=1.2&&q.y<=5.8);target=options[0]||{x:e.x<4.5?7:2,y:e.y>3?1.5:5.5};}
-  else if(e.kind==='ghoma'){target={x:Math.max(1.2,Math.min(7.8,e.x)),y:5.7};equip('hookshot');if(e.open&&Math.abs(s.x-e.x)<.3&&s.facing==='up')press('KeyI');}
+  else if(e.kind==='ghoma'){target={x:Math.max(1.2,Math.min(7.8,e.x)),y:Math.min(5.7,e.y+2)};equip('hookshot');if(e.open&&Math.abs(s.x-e.x)<.3&&s.facing==='up')press('KeyI');}
   if(e.kind!=='ghoma'&&d<1.45&&(e.kind!=='moblin-king'||['recover','exposed'].includes(e.state)&&e.timer>16)&&(e.kind!=='spiked-beetle'||e.flipped)){const face=Math.abs(e.x-s.x)>.3?e.x>s.x?'right':'left':e.y>s.y?'down':'up';keys[face]=true;if(s.facing===face)press('KeyJ');}
   else {if(nav&&Math.hypot(nav.x-s.x,nav.y-s.y)<.1)nav=null;if(!nav)nav=pathTo(a.world,s,Math.round(target.x),Math.round(target.y))?.[0];Object.assign(keys,direction(s,nav&&e.kind!=='moblin-king'?nav.x:target.x,nav&&e.kind!=='moblin-king'?nav.y:target.y));}
   if(e.kind==='spiked-beetle'&&!e.flipped&&Math.abs(s.x-e.x)<.3&&s.y>e.y)keys=s.facing==='up'?{toolHeld:true}:{up:true,toolHeld:true};

@@ -51,7 +51,7 @@ def capture(kind,ticks=360):
  candidates.sort(key=lambda q:sum(v==255 for v in sheets(q)))
  group,room,x,y=candidates[0];indoor,mapid,mapindex=map_for(group,room)
  p=PyBoy(str(ROM),window='null',cgb=True,sound_emulated=False);p.set_emulation_speed(0)
- frames={};pending=[];calls=[];enabled=False;currentFrame=0;captureState={};verified={}
+ frames={};posekeys=set();parts={};pending=[];calls=[];enabled=False;currentFrame=0;captureState={};verified={}
  def begin(kind_render):
   nonlocal pending
   if not enabled:return
@@ -153,6 +153,10 @@ def capture(kind,ticks=360):
     for i in range(1,16):p.memory[0xc280+i]=0
     p.memory[0xc2b0]=2;p.memory[0xc290]=0;p.memory[0xc2e0]=0x27;p.memory[0xc360]=8;p.memory[0xc280]=5;p.memory[0xc200]=80;p.memory[0xc210]=72
    if kind==0xb0:p.memory[0xff98]=p.memory[0xc200];p.memory[0xff99]=p.memory[0xc210]+20
+   # Exercise Gohma's native eye-opening handler explicitly. Early movement
+   # alone can fill the capture budget before the first random eye opening.
+   if kind==0x5e and currentFrame==240:
+    p.memory[0xc290]=3;p.memory[0xc300]=0;p.memory[0xc2f0]=48
    if currentFrame==2 and kind in (0x10,0x11,0x12):p.memory[0xc290]=0;p.memory[0xc310]=16
    if kind==0x5b and currentFrame==2:p.memory[0xc157]=5
    p.tick()
@@ -160,6 +164,19 @@ def capture(kind,ticks=360):
    if currentFrame%3:continue
    if kind==0xe6 and p.memory[0xd219]!=[1,2,3,4,4,5][currentFrame//900]:continue
    data=vram(p);colors=palettes(p,0xff6a,0xff6b)
+   # Capture each native draw separately. A moving chain must not be a
+   # photograph of the entire chain at an unrelated historical pose.
+   for entries,idx,variant,state,px,py,direction,render in calls:
+    if idx!=0:continue
+    piece=Image.new('RGBA',(64,64));tiles=[]
+    for entry in reversed(entries):
+     yy,xx,t,a=entry
+     ox=(xx-px+128)%256-128;oy=(yy-py+128)%256-128
+     if t==255 or abs(ox)>24 or abs(oy)>24:continue
+     piece.alpha_composite(sprite_piece(entry,data,colors),(24+ox,24+oy));tiles.append(t)
+    if not piece.getbbox():continue
+    key=(render,variant,tuple(tiles),p.memory[0xc2b0+idx])
+    if key not in parts:parts[key]=(piece,{'render':render,'variant':variant,'tiles':tiles,'state':state,'subtype':p.memory[0xc2b0+idx],'direction':direction,'box':piece.getbbox()})
    grouped={}
    for entries,idx,variant,state,px,py,direction,render in calls:
     grouped.setdefault(idx,[]).append((entries,variant,state,px,py,direction,render))
@@ -176,15 +193,36 @@ def capture(kind,ticks=360):
     box=cv.getbbox()
     if not box:continue
     sig=hashlib.sha256(cv.tobytes()+(str(currentFrame//900).encode() if kind==0xe6 else b'')).hexdigest()
-    if sig not in frames and len(frames)<(400 if kind==0xe6 else 80):frames[sig]=(cv,{'subtype':p.memory[0xc2b0+idx],'form':currentFrame//900 if kind==0xe6 else None,'tick':currentFrame,'variant':draws[0][1],'state':draws[0][2],'direction':draws[0][5],'bbox':box,'pieces':used,'sha256':sig})
+    pose=(currentFrame//900 if kind==0xe6 else None,p.memory[0xc2b0+idx],draws[0][1],draws[0][2],draws[0][5])
+    if sig not in frames and (pose not in posekeys or len(frames)<(400 if kind==0xe6 else 80)):
+     frames[sig]=(cv,{'subtype':p.memory[0xc2b0+idx],'form':currentFrame//900 if kind==0xe6 else None,'tick':currentFrame,'variant':draws[0][1],'state':draws[0][2],'direction':draws[0][5],'bbox':box,'pieces':used,'sha256':sig});posekeys.add(pose)
+  data=vram(p)
+  # Complete known component tables, including headings the sampled walk never
+  # selected. These are original table bytes rendered with the loaded palette.
+  component_tables={0x29:[('MiniMoldormSpriteVariants',10)],0x59:[('MoldormSpriteVariants',4)],0x60:[('DodongoSnakeSpriteVariants',5)],0x87:[('DesertLanmolaSpriteVariants',9)],0x81:[('RollingBonesSpriteVariants',2)],0x21:[('WizrobeSpriteVariants',5)],0x92:[('SmasherSpriteVariants',1)]}
+  for label,count in component_tables.get(kind,[]):
+   raw=table(label,count*4);colors=palettes(p,0xff6a,0xff6b)
+   for variant in range(count):
+    cv=Image.new('RGBA',(64,64));tiles=[]
+    for side in range(2):
+     t,attr=raw[variant*4+side*2:variant*4+side*2+2]
+     if kind in (0x60,0x81) and mapid==7:t+=0x10
+     tiles.append(t)
+     cv.alpha_composite(sprite_piece((0,0,t,attr),data,colors),(24+side*8,24))
+    parts[('table',label,variant)]=(cv,{'render':'bar' if kind==0x81 else 'ball' if kind==0x92 else 'pair','variant':variant,'tiles':tiles,'state':None,'subtype':0,'direction':None,'table':label,'box':cv.getbbox()})
   p.screen.image.save(CACHE/f'{kind:02x}-source.png')
  finally:p.stop(save=False)
  ordered=list(frames.values());selected=[];keys=set()
+ partmeta=[]
+ for n,(im,meta) in enumerate(parts.values()):
+  im.save(CACHE/f'{kind:02x}-part-{n}.png');partmeta.append(meta)
+ (CACHE/f'{kind:02x}-parts.json').write_text(json.dumps(partmeta)+'\n')
  for frame in ordered:
-  key=(frame[1]['form'],frame[1]['subtype'],frame[1]['variant'],frame[1]['direction'])
+  key=(frame[1]['form'],frame[1]['subtype'],frame[1]['variant'],frame[1]['state'],frame[1]['direction'])
   if key not in keys:selected.append(frame);keys.add(key)
  if kind==0xe6:return {'id':kind,'name':name,'handler':handlers[kind],'source':sources[handlers[kind]],'source_health':255,'source_damage_eighth_hearts':8,'context':{'group':group,'room':room,'map':mapid},'forms_debug_activated':[1,2,3,4,4,5],'frames':[]},selected
- if len(selected)>16:selected=[selected[int(i*(len(selected)-1)/15)] for i in range(16)]
+ # Every observed state/variant/direction is preserved. Sampling down to 16
+ # discarded real attack poses while retaining redundant walking photographs.
  for frame in ordered:
   if len(selected)>=16:break
   if not any(frame[1]['sha256']==other[1]['sha256'] for other in selected):selected.append(frame)

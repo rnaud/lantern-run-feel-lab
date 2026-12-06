@@ -20,7 +20,7 @@ r=fixture(0x1b);strike(r,'sword');assert.equal(r.c.enemies.length,2);assert(r.c.
 r=fixture(0x15);strike(r,'powder');assert(r.e.fairy);for(let i=0;i<15;i++)stepStudy(r);assert(r.s.pickups.some(p=>p.kind==='heart'));
 r=fixture(0x1a);strike(r,'powder');assert.equal(r.e.hp,2,'Stalfos ignores powder');
 r=fixture(0x55);strike(r,'sword');assert.equal(r.e.fuse,45);for(let i=0;i<70;i++)stepStudy(r);assert(r.e.hp<=0);
-r=fixture(0x50);r.e.x=7;r.e.y=5;r.s.x=5;r.s.y=5;r.s.facing='right';const x=r.e.x;stepStudy(r);assert.equal(r.e.x,x);r.s.facing='left';stepStudy(r);assert(r.e.x<x);
+r=fixture(0x50);r.e.x=7;r.e.y=5;r.s.x=5;r.s.y=5;r.s.facing='right';const x=r.e.x;stepStudy(r);assert(r.e.x<x,'Boo drifts regardless of player gaze');r.c.sword={tick:6,x:5,y:5,facing:'right',hits:[]};stepStudy(r);assert.equal(r.e.state,'vanish','Nearby sword swing triggers disappearance');
 r=fixture(0x59);r.e.tail={x:10,y:4};r.s.x=7;r.s.y=4;assert(!strike(r,'sword'));r.s.x=10;strike(r,'sword');assert(r.e.hp<4);
 r=fixture(0x5a);r.e.open=false;assert(!strike(r,'bombs'));r.e.open=true;strike(r,'bombs');assert.equal(r.e.hp,16);
 r=fixture(0x5b);strike(r,'sword');assert(r.e.stretched);strike(r,'boots');assert.equal(r.c.enemies.length,2);assert(r.c.enemies.every(e=>e.split));
@@ -28,12 +28,12 @@ r=fixture(0x5c);for(let i=0;i<3;i++){r.e.state='recover';strike(r,'sword');asser
 r=fixture(0x5d);assert(!strike(r,'sword'));r.e.open=true;strike(r,'hookshot');assert(r.e.exposed);strike(r,'sword');assert(r.e.hp<4);
 r=fixture(0x5e);assert(!strike(r,'bow'));r.e.open=true;strike(r,'bow');assert.equal(r.e.hp,8);
 r=fixture(0x5f);assert(!strike(r,'bombs'));strike(r,'sword');assert(r.e.collapsed);strike(r,'bombs');assert.equal(r.e.hp,8);
-r=fixture(0x60);assert(!strike(r,'sword'));r.e.open=true;strike(r,'bombs');assert.equal(r.e.hp,4);
+r=fixture(0x60);assert(!strike(r,'sword'));r.e.open=true;assert(!strike(r,'bombs'));assert.equal(r.e.hp,8,'Dodongo ignores external explosions; live bomb ingestion tested separately');
 r=fixture(0x62);assert(!strike(r,'sword'));strike(r,'rod');assert.equal(r.e.hp,20);
 r=fixture(0xe6);for(const [phase,tool] of ['powder','reflected','sword','spin','rod','bow'].entries()){r.e.phase=phase;r.e.open=true;const old=r.e.hp;strike(r,tool);assert(r.e.hp<old,'Nightmare counter phase '+phase);}
 r=fixture(0xe9);strike(r,'sword');assert(r.e.rolled);r.s.x=r.e.x-1;r.s.y=r.e.y;r.s.facing='right';useEquipment(r.w,r.s,r.p,r.c,'bracelet');assert(r.e.carried);r.c.gear.cooldown=0;r.s.x=5;r.s.y=5;useEquipment(r.w,r.s,r.p,r.c,'bracelet');assert(r.e.finished,'Shell reaches matching socket');
-// Every telegraph commits its aim instead of tracking a dodge mid-attack.
-r=fixture(0x14);r.e.onScreen=true;r.s.x=3;r.s.y=3;r.e.state='pause';r.e.timer=0;stepStudy(r);const target={...r.e.target};r.s.y+=2;for(let t=0;t<40;t++)stepStudy(r);assert.deepEqual(r.e.target,target);
+// Sword Moblin's chase follows the player; it is not a locked generic lunge.
+r=fixture(0x14);r.e.onScreen=true;r.e.x=5;r.e.y=3;r.s.x=4;r.s.y=3;r.e.heading=1;r.e.state='pause';r.e.timer=0;stepStudy(r);assert.equal(r.e.state,'chase');r.s.y=5;for(let t=0;t<40;t++)stepStudy(r);assert(r.e.y>3);
 // Native damage changes do not invalidate old defeated IDs or biome saves.
 for(let n=0;n<100;n++){const w=generate('monsters-'+n),s=initial(w);assert(validSave(w,s));s.health=5.75;assert(validSave(w,s),'native eighth-heart saves');s.health=6;for(const e of w.encounters){const m=monster(e.kind);assert(m);if(e.role==='water')assert(['water','current'].includes(w.areas.world.tiles[e.y][e.x]));if(!e.area||e.area==='world')assert(!w.safeZones.some(z=>e.x>=z.x&&e.x<z.x+z.w&&e.y>=z.y&&e.y<z.y+z.h));}const c=createCombat(w,s);assert(c.enemies.every(e=>e.hp>0));}
 console.log('PASS: 108 roster entries; 600 ticks each; native responses, armor, flips, pits, splits, boss counters, shells, aim commitment and 100 seeded habitats');

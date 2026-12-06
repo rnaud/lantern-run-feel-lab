@@ -1,14 +1,15 @@
+import {clusterProp,clusterHero} from './cluster-art.mjs?v=enemy-2';
 // Original, editable pixel recipes. No image inputs, ROM bytes or traced masks.
 import {hash} from '../world/seed.mjs';
 export const RECIPE_VERSION=1,STORAGE_KEY='wayfarer:asset-recipes:1',MODE_KEY='wayfarer:art-mode';
-export const PALETTES={fern:{ink:'#233d38',shade:'#4c7754',body:'#8bae69',light:'#e1dfaa',accent:'#ca7953',water:'#527e9c',skin:'#e5b77f'},copper:{ink:'#423b42',shade:'#7e6464',body:'#c28b68',light:'#efdbab',accent:'#718f8a',water:'#5e8293',skin:'#e6b483'},moon:{ink:'#29394e',shade:'#596b83',body:'#94b6b3',light:'#e8e6c7',accent:'#b77f89',water:'#526f9f',skin:'#d8b599'},orchard:{ink:'#353b36',shade:'#6c7551',body:'#b4b56d',light:'#f1df9c',accent:'#b8684f',water:'#4e8188',skin:'#e5b486'}};
+export const PALETTES={moss:{ink:'#103e43',shade:'#32665b',body:'#92ac55',light:'#e8dba3',accent:'#cf7847',water:'#318e96',skin:'#f2c28c'},fern:{ink:'#233d38',shade:'#4c7754',body:'#8bae69',light:'#e1dfaa',accent:'#ca7953',water:'#527e9c',skin:'#e5b77f'},copper:{ink:'#423b42',shade:'#7e6464',body:'#c28b68',light:'#efdbab',accent:'#718f8a',water:'#5e8293',skin:'#e6b483'},moon:{ink:'#29394e',shade:'#596b83',body:'#94b6b3',light:'#e8e6c7',accent:'#b77f89',water:'#526f9f',skin:'#d8b599'},orchard:{ink:'#353b36',shade:'#6c7551',body:'#b4b56d',light:'#f1df9c',accent:'#b8684f',water:'#4e8188',skin:'#e5b486'}};
 export const KNOBS=[['body','Body width',3,6,1,4],['head','Head radius',3,5,1,4],['eyes','Eye spacing',2,5,1,3],['limbs','Leg / wing span',2,6,1,4],['cadence','Animation ticks/frame',4,16,1,8],['tufts','Grass clusters',0,8,1,4],['grain','Surface detail',0,6,1,2],['brick','Masonry width',4,8,1,8],['roof','Roof height',8,16,1,12]];
 export const ACTORS=['hero','moblin','octorok','tektite','leever','keese','stalfos-aggressive','zol','gel','stalfos-evasive','hardhat-beetle','iron-mask','spiked-beetle'];
 export const TILES=['grass','lush','tallgrass','path','sand','dirt','rocky','paving','water','current','shallows','bridge','wall','floor','pit','cliff','stairs','lava','quicksand','waterfall','void'];
 export const PROPS=['tree','bush','house','rock','chest','anchor','gate','sign','bed','bell','socket','stone','keeper','grave','cactus','ice','seal'];
 export const ITEMS=['sword','shield','feather','boots','bracelet','powder','bombs','bow','hookshot','rod','ocarina','shovel','boomerang','flippers','heart','rupee'];
 export const CATALOG=[...ACTORS.map(id=>({id,group:'Characters',size:16})),...TILES.map(id=>({id,group:'Terrain',size:16})),...PROPS.map(id=>({id,group:'Props',size:id==='house'?48:id==='tree'?32:16})),...ITEMS.map(id=>({id:'item-'+id,item:id,group:'Equipment',size:16}))];
-export function normalize(input={}){const out={version:RECIPE_VERSION,seed:typeof input.seed==='string'?input.seed.slice(0,64):'fern-workshop',palette:PALETTES[input.palette]?input.palette:'fern',params:{},overrides:{}};
+export function normalize(input={}){const out={version:RECIPE_VERSION,seed:typeof input.seed==='string'?input.seed.slice(0,64):'fern-workshop',palette:PALETTES[input.palette]?input.palette:'moss',params:{},overrides:{}};
  for(const [k,,lo,hi,step,v]of KNOBS){const n=Number(input.params?.[k]);out.params[k]=Number.isFinite(n)?Math.max(lo,Math.min(hi,Math.round(n/step)*step)):v;}
  if(input.colors&&typeof input.colors==='object'){out.colors={};for(const k of Object.keys(PALETTES.fern))if(/^#[\da-f]{6}$/i.test(input.colors[k]))out.colors[k]=input.colors[k];}
  for(const entry of CATALOG){const p=input.overrides?.[entry.id];if(!p||typeof p!=='object')continue;out.overrides[entry.id]={};for(const [k,,lo,hi,step]of KNOBS)if(Number.isFinite(p[k]))out.overrides[entry.id][k]=Math.max(lo,Math.min(hi,Math.round(p[k]/step)*step));}
@@ -39,6 +40,7 @@ export function terrain(c,kind,x,y,{recipe=normalize(),biome='',tx=0,ty=0,tick=0
 }
 export function actor(c,id,x,y,{recipe=normalize(),facing='down',frame=0,state='walk',height=0,flipped=false}={}){
  const k=settings(recipe,id),p=palette(recipe),phase=Math.floor(frame/k.cadence)%2,bob=state==='walk'?phase:0,b=k.body,r=k.head;
+ if(id==='hero'){clusterHero(c,x,y-height,k,p,facing,frame,state);return;}
  c.save();c.translate(Math.round(x),Math.round(y-height));if(facing==='left'){c.translate(16,0);c.scale(-1,1);}if(flipped){c.translate(0,16);c.scale(1,-1);}const f=(x,y,w,h,col)=>rect(c,x,y,w,h,col),eyes=(yy=7)=>{if(facing==='up')return;const left=facing==='right'?9:8-k.eyes/2,right=facing==='right'?12:8+k.eyes/2;f(left,yy,1,2,p.ink);if(facing!=='right')f(right,yy,1,2,p.ink);};
  if(['hero','moblin','stalfos-aggressive','stalfos-evasive','iron-mask','keeper'].includes(id)){
   const bones=id.startsWith('stalfos'),skin=bones?p.light:id==='moblin'?p.body:p.skin,shirt=id==='hero'?p.accent:id==='keeper'?p.water:p.shade;
@@ -75,6 +77,7 @@ export function item(c,id,x,y,recipe=normalize()){
  f(7,2,2,12,p.ink);f(8,2,1,9,p.light);if(id==='sword'){f(4,10,8,2,p.accent);f(7,12,2,3,p.shade);}else if(id==='shovel'){f(5,8,6,6,p.shade);f(6,9,4,3,p.light);}else{disk(c,x+8,y+4,3,3,p.accent);f(7,3,2,2,p.light);}
 }
 export function prop(c,id,x,y,{recipe=normalize(),on=false,w=1,h=1}={}){const k=settings(recipe,id),p=palette(recipe),f=(a,b,ww,hh,col)=>rect(c,x+a,y+b,ww,hh,col);
+ if(clusterProp(c,id,x,y,k,p,recipe.seed))return;
  if(id==='tree'){f(13,18,7,13,p.ink);f(14,19,3,11,'#9a7954');disk(c,x+16,y+14,9+k.body,12,p.ink);disk(c,x+16,y+12,12,10,p.shade);for(const [xx,yy,r]of [[10,9,5],[19,7,6],[23,15,4],[12,16,5]])disk(c,x+xx,y+yy,r,r-1,p.body);f(10,5,5,1,p.light);f(20,3,4,1,p.light);return;}
  if(id==='house'){f(3,18,42,27,p.ink);f(5,19,38,24,p.light);f(8,24,8,9,p.ink);f(9,25,6,6,p.water);f(32,24,8,9,p.ink);f(33,25,6,6,p.water);f(20,31,10,17,p.ink);f(21,32,8,14,p.shade);f(25,37,1,2,p.light);for(let yy=0;yy<k.roof;yy++){const left=Math.max(0,Math.round((k.roof-yy)*.8));f(left,yy+4,48-left*2,1,yy%4===0?p.ink:p.accent);}f(1,k.roof+4,46,2,p.ink);return;}
  if(id==='bush'){disk(c,x+8,y+10,Math.min(7,4+k.body/2),5,p.ink);disk(c,x+8,y+7,6,5,p.shade);disk(c,x+6,y+6,4,3,p.body);f(4,3,3,1,p.light);return;}

@@ -2,6 +2,8 @@
   "passed": true,
   "recipes": 67,
   "checks": [
+    "Higgsfield reference board loads and its palette control changes the editable recipe",
+    "536 minimum/maximum parameter and direction cases stay inside declared footprints",
     "All 67 recipes render with alpha pixels and no exceptions",
     "Visible silhouette slider changes pixels; seeded variation updates the selected recipe",
     "Preset JSON and native-resolution PNG sheet export valid nonempty artifacts",

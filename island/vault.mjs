@@ -1,5 +1,5 @@
 import {hash,rng} from '../world/seed.mjs';
-import {byId} from './monsters.mjs?v=journey-1';
+import {byId} from './monsters.mjs?v=enemy-2';
 // Mission graph precedes geometry. Gates record permanent facts, not proximity.
 export const VAULT_VERSION=1;
 export const VAULT_ROLES={

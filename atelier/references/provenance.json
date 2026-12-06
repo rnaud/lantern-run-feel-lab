@@ -1,0 +1,19 @@
+{
+  "service": "Higgsfield",
+  "model": "gpt_image_2_6",
+  "job_id": "b351c7fc-f336-4540-a576-91c53f1ab75b",
+  "prompt": "Art direction board for an ORIGINAL tiny top-down adventure game, handheld color pixel art. A carefully art-directed moss-and-copper island: warm parchment daylight, deep blue-green ink outlines, dark teal shadows, sage grass, golden dirt, terracotta roofs, cyan water. Strict pixel clusters and stepped silhouettes, no soft gradients, no blur, no pseudo 3D. Main large panel: a beautifully readable compact village screen with a bent dirt path linking three small crooked cottages, layered round leafy trees with visible trunks, a well, a stream with coherent grassy banks and stone bridge, low cliffs with correctly connected corners. Lower strip: an original small red-scarf traveler, mushroom beetle, owl-bat, masked seed-spitter, segmented copper shell worm shown turning a corner, treasure chest, grass tufts and flowers. Separate sprites readable at 16x16 or 32x32, each max four colors plus outline. Calm walkable floor with sparse clustered accents; props carry the detail. Every material has distinct edge language. Deliberate highlights at upper-left, shaded right/down. This is a visual reference for programmatically editable pixel recipes, not a screenshot of an existing commercial game. Arrange a cohesive polished pixel-art moodboard, no text except tiny palette swatches.",
+  "image": "moss-copper.png",
+  "preview": "moss-copper.webp",
+  "usage": "Visual inspiration only. The live game renders independent editable Canvas recipes, not sampled pixels from this image.",
+  "implementation": [
+    "Moss palette with teal ink, sage foliage and warm copper accents",
+    "Layered leaf clusters, connected shadow masses and visible trunks",
+    "Stepped roof tiles and wooden structure",
+    "Original hooded traveler with a scarf, facing-specific face and alternating feet"
+  ],
+  "limitations": [
+    "Concept board exceeds the game's native pixel budget",
+    "Only hero, tree, bush and house constructions changed in this pass; other recipes still need art-direction work"
+  ]
+}

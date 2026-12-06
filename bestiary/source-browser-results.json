@@ -1,0 +1,497 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "kind": "moldorm",
+      "samples": [
+        {
+          "tick": 29,
+          "state": "slither",
+          "parts": 5,
+          "x": 5.8515625,
+          "y": 1.6640625
+        },
+        {
+          "tick": 59,
+          "state": "slither",
+          "parts": 5,
+          "x": 7.1640625,
+          "y": 2.375
+        },
+        {
+          "tick": 89,
+          "state": "slither",
+          "parts": 5,
+          "x": 6.390625,
+          "y": 3.21875
+        },
+        {
+          "tick": 120,
+          "state": "slither",
+          "parts": 5,
+          "x": 4.8671875,
+          "y": 2.7578125
+        },
+        {
+          "tick": 150,
+          "state": "slither",
+          "parts": 5,
+          "x": 5.90625,
+          "y": 1.578125
+        },
+        {
+          "tick": 180,
+          "state": "slither",
+          "parts": 5,
+          "x": 6.6015625,
+          "y": 2.9765625
+        },
+        {
+          "tick": 211,
+          "state": "slither",
+          "parts": 5,
+          "x": 6.578125,
+          "y": 4.625
+        },
+        {
+          "tick": 241,
+          "state": "slither",
+          "parts": 5,
+          "x": 6.828125,
+          "y": 5.0703125
+        }
+      ]
+    },
+    {
+      "kind": "mini-moldorm",
+      "samples": [
+        {
+          "tick": 31,
+          "state": "slither",
+          "parts": 3,
+          "x": 6.5234375,
+          "y": 1.8671875
+        },
+        {
+          "tick": 61,
+          "state": "slither",
+          "parts": 3,
+          "x": 6.2265625,
+          "y": 3.2578125
+        },
+        {
+          "tick": 91,
+          "state": "slither",
+          "parts": 3,
+          "x": 7.1953125,
+          "y": 4.0390625
+        },
+        {
+          "tick": 122,
+          "state": "slither",
+          "parts": 3,
+          "x": 6.3671875,
+          "y": 3.1171875
+        },
+        {
+          "tick": 152,
+          "state": "slither",
+          "parts": 3,
+          "x": 7.046875,
+          "y": 4.15625
+        },
+        {
+          "tick": 182,
+          "state": "slither",
+          "parts": 3,
+          "x": 7.515625,
+          "y": 5.3125
+        },
+        {
+          "tick": 213,
+          "state": "slither",
+          "parts": 3,
+          "x": 6.8828125,
+          "y": 4.2265625
+        },
+        {
+          "tick": 243,
+          "state": "slither",
+          "parts": 3,
+          "x": 7.6640625,
+          "y": 5.1953125
+        }
+      ]
+    },
+    {
+      "kind": "desert-lanmola",
+      "samples": [
+        {
+          "tick": 29,
+          "state": "pause",
+          "parts": 7,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 59,
+          "state": "warning",
+          "parts": 0,
+          "x": 5.785714285714286,
+          "y": 1.5
+        },
+        {
+          "tick": 89,
+          "state": "rise",
+          "parts": 7,
+          "x": 5.707589285714286,
+          "y": 1.8125
+        },
+        {
+          "tick": 120,
+          "state": "crest",
+          "parts": 7,
+          "x": 5.465401785714286,
+          "y": 2.78125
+        },
+        {
+          "tick": 150,
+          "state": "crest",
+          "parts": 7,
+          "x": 5.231026785714286,
+          "y": 3.71875
+        },
+        {
+          "tick": 180,
+          "state": "dive",
+          "parts": 7,
+          "x": 5.016183035714286,
+          "y": 4.63671875
+        },
+        {
+          "tick": 211,
+          "state": "dive",
+          "parts": 7,
+          "x": 5.004464285714286,
+          "y": 5.234375
+        },
+        {
+          "tick": 241,
+          "state": "dive",
+          "parts": 7,
+          "x": 5.004464285714286,
+          "y": 5.375
+        }
+      ]
+    },
+    {
+      "kind": "cue-ball",
+      "samples": [
+        {
+          "tick": 29,
+          "state": "patrol",
+          "parts": 0,
+          "x": 6.46875,
+          "y": 3.15625
+        },
+        {
+          "tick": 59,
+          "state": "corner",
+          "parts": 0,
+          "x": 6.46875,
+          "y": 4.953125
+        },
+        {
+          "tick": 89,
+          "state": "patrol",
+          "parts": 0,
+          "x": 5.21875,
+          "y": 4.953125
+        },
+        {
+          "tick": 120,
+          "state": "patrol",
+          "parts": 0,
+          "x": 2.796875,
+          "y": 4.953125
+        },
+        {
+          "tick": 150,
+          "state": "corner",
+          "parts": 0,
+          "x": 1.546875,
+          "y": 4.953125
+        },
+        {
+          "tick": 180,
+          "state": "patrol",
+          "parts": 0,
+          "x": 1.546875,
+          "y": 3.15625
+        },
+        {
+          "tick": 211,
+          "state": "corner",
+          "parts": 0,
+          "x": 1.546875,
+          "y": 1.515625
+        },
+        {
+          "tick": 241,
+          "state": "patrol",
+          "parts": 0,
+          "x": 3.03125,
+          "y": 1.515625
+        }
+      ]
+    },
+    {
+      "kind": "rolling-bones",
+      "samples": [
+        {
+          "tick": 30,
+          "state": "pause",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 61,
+          "state": "approach",
+          "parts": 0,
+          "x": 5.8125,
+          "y": 3
+        },
+        {
+          "tick": 91,
+          "state": "approach",
+          "parts": 0,
+          "x": 4.875,
+          "y": 3
+        },
+        {
+          "tick": 121,
+          "state": "approach",
+          "parts": 0,
+          "x": 3.9375,
+          "y": 3
+        },
+        {
+          "tick": 152,
+          "state": "approach",
+          "parts": 0,
+          "x": 2.96875,
+          "y": 3
+        },
+        {
+          "tick": 182,
+          "state": "push",
+          "parts": 0,
+          "x": 2.46875,
+          "y": 3
+        },
+        {
+          "tick": 212,
+          "state": "wait",
+          "parts": 0,
+          "x": 2.46875,
+          "y": 3
+        },
+        {
+          "tick": 243,
+          "state": "jump",
+          "parts": 0,
+          "x": 1.34375,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "kind": "dodongo-snake",
+      "samples": [
+        {
+          "tick": 29,
+          "state": "pause",
+          "parts": 2,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 59,
+          "state": "crawl",
+          "parts": 2,
+          "x": 6.09375,
+          "y": 3
+        },
+        {
+          "tick": 89,
+          "state": "crawl",
+          "parts": 2,
+          "x": 6.796875,
+          "y": 3
+        },
+        {
+          "tick": 120,
+          "state": "crawl",
+          "parts": 2,
+          "x": 7.5234375,
+          "y": 3
+        },
+        {
+          "tick": 150,
+          "state": "crawl",
+          "parts": 2,
+          "x": 7.640625,
+          "y": 2.4375
+        },
+        {
+          "tick": 180,
+          "state": "crawl",
+          "parts": 2,
+          "x": 7.640625,
+          "y": 1.734375
+        },
+        {
+          "tick": 211,
+          "state": "crawl",
+          "parts": 2,
+          "x": 7.640625,
+          "y": 1.0078125
+        },
+        {
+          "tick": 241,
+          "state": "crawl",
+          "parts": 2,
+          "x": 6.984375,
+          "y": 1.0078125
+        }
+      ]
+    },
+    {
+      "kind": "wizrobe",
+      "samples": [
+        {
+          "tick": 30,
+          "state": "pause",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 61,
+          "state": "appear",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 91,
+          "state": "formed",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 121,
+          "state": "cast",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 152,
+          "state": "cast",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 182,
+          "state": "fold",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 212,
+          "state": "vanish",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "tick": 243,
+          "state": "pause",
+          "parts": 0,
+          "x": 6,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "kind": "ghoma",
+      "samples": [
+        {
+          "tick": 29,
+          "state": "patrol",
+          "parts": 0,
+          "x": 6.25,
+          "y": 3
+        },
+        {
+          "tick": 60,
+          "state": "patrol",
+          "parts": 0,
+          "x": 4.3125,
+          "y": 3
+        },
+        {
+          "tick": 89,
+          "state": "patrol",
+          "parts": 0,
+          "x": 2.5,
+          "y": 3
+        },
+        {
+          "tick": 120,
+          "state": "patrol",
+          "parts": 0,
+          "x": 3.375,
+          "y": 3
+        },
+        {
+          "tick": 150,
+          "state": "patrol",
+          "parts": 0,
+          "x": 5.25,
+          "y": 3
+        },
+        {
+          "tick": 180,
+          "state": "eye-windup",
+          "parts": 0,
+          "x": 5.4375,
+          "y": 3
+        },
+        {
+          "tick": 211,
+          "state": "eye-windup",
+          "parts": 0,
+          "x": 5.4375,
+          "y": 3
+        },
+        {
+          "tick": 241,
+          "state": "recover",
+          "parts": 0,
+          "x": 5.4375,
+          "y": 3
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Frame sequences from the actual demo; not a frame-for-frame comparison with the original.",
+    "Desktop Chrome; physical iOS and controller difficulty remain unverified."
+  ]
+}

@@ -1,11 +1,11 @@
 import {installControlGuards} from '../shared/controls.mjs';
 installControlGuards();
-import {CATALOG,PALETTES,KNOBS,controlsFor,varyRecipe,normalize,readRecipe,settings,palette,drawAsset,STORAGE_KEY,MODE_KEY} from './recipes.mjs?v=journey-1';
-import {loadSkin,renderer} from '../island/art.mjs?v=journey-1';
-import {generate} from '../island/generate.mjs?v=journey-1';
-import {initial} from '../island/model.mjs?v=journey-1';
-import {controller} from '../island/physics.mjs?v=journey-1';
-import {createCombat} from '../island/combat.mjs?v=journey-1';
+import {CATALOG,PALETTES,KNOBS,controlsFor,varyRecipe,normalize,readRecipe,settings,palette,drawAsset,STORAGE_KEY,MODE_KEY} from './recipes.mjs?v=enemy-2';
+import {loadSkin,renderer} from '../island/art.mjs?v=enemy-2';
+import {generate} from '../island/generate.mjs?v=enemy-2';
+import {initial} from '../island/model.mjs?v=enemy-2';
+import {controller} from '../island/physics.mjs?v=enemy-2';
+import {createCombat} from '../island/combat.mjs?v=enemy-2';
 const $=id=>document.getElementById(id);let recipe=readRecipe(),selected='hero',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,tick=0,revision=0;
 const skin=await loadSkin({controls:false}),w=generate('atelier-lookbook'),s=initial(w),p=controller(s),combat=createCombat(w,s);let scene=renderer(w,skin);
 const option=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
@@ -19,6 +19,7 @@ function refresh(){const entry=CATALOG.find(a=>a.id===selected);$('asset-name').
 function changed(){revision++;skin.setStyle($('compare').value,recipe);$('status').textContent='Preview changed. Apply to use this preset in the demos.';}
 function setScene(){s.area=$('scene').value==='vault'?'vault-hub':'world';if(s.area==='world'){const reg=w.regions.find(r=>r.biome===$('scene').value);s.x=reg.anchor.x;s.y=reg.anchor.y;}else{s.x=5;s.y=5;}p.distance=0;scene=renderer(w,skin);}
 $('category').onchange=()=>{selected=CATALOG.find(a=>a.group===$('category').value).id;refresh();};$('scope').onchange=refresh;$('scene').onchange=setScene;$('compare').onchange=()=>skin.setStyle($('compare').value,recipe);
+$('reference-palette').onclick=()=>{recipe.palette='moss';delete recipe.colors;$('palette').value='moss';changed();refresh();};
 $('palette').onchange=()=>{recipe.palette=$('palette').value;delete recipe.colors;changed();refresh();};$('seed').oninput=()=>{recipe.seed=$('seed').value;changed();};$('vary').onclick=()=>{recipe=varyRecipe(recipe,selected);$('seed').value=recipe.seed;changed();refresh();};
 $('reset').onclick=()=>{if($('scope').value==='global')recipe.params=normalize().params;else delete recipe.overrides[selected];changed();refresh();};$('animate').setAttribute('aria-pressed',playing);$('animate').textContent=playing?'Pause animation':'Play animation';$('animate').onclick=()=>{playing=!playing;$('animate').setAttribute('aria-pressed',playing);$('animate').textContent=playing?'Pause animation':'Play animation';};
 function apply(){try{recipe=normalize(recipe);localStorage.setItem(STORAGE_KEY,JSON.stringify(recipe));localStorage.setItem(MODE_KEY,'recipes');$('status').textContent='Applied. Open any demo and choose “Procedural · first batch”. Open demo tabs also update.';}catch{$('status').textContent='Storage unavailable. Export the preset to keep your changes.';}}$('apply').onclick=apply;

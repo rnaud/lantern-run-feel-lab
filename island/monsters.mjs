@@ -1,4 +1,4 @@
-import {NATIVE_MONSTERS} from './native-monsters.mjs?v=journey-1';
+import {NATIVE_MONSTERS} from './native-monsters.mjs?v=enemy-2';
 // Each source entity is assigned explicitly. These are top-down encounter
 // adaptations, not an emulation of the assembly handlers or dungeon scripts.
 // format: IDs | behavior | habitat | counterplay
@@ -20,7 +20,7 @@ const rows=`
 1e|evasive|dungeon|The skeleton hops away from a swing; use a projectile or close after its dodge.
 1f|mummy|dungeon|Slow, durable pursuit. Fire burns away the wrapping into a skeleton.
 20|beetle|dungeon|Sword hits shove it. Push it into a pit rather than trying to drain its health.
-21|wizard|dungeon|Wait for the teleport warning; dodge the cast and hit during the exposed interval.
+21|wizard|dungeon|It appears on the same tile, faces you, and fires one cardinal beam. Attack while it is fully formed.
 23|grabber|dungeon|Avoid the lunge; repeated sword input breaks a grab. Defeat it to recover a swallowed shield.
 24|armored|dungeon|Strike from behind, or pull away the iron mask with the hookshot.
 27|trap|dungeon|Cross its lane to trigger it, sidestep, and pass during its slow return.
@@ -39,9 +39,9 @@ const rows=`
 5b|slime-eye|boss|Sword hits stretch the eye; dash through the split, then finish the two halves.
 5c|genie|boss|Dodge the fireballs. Stun the bottle, lift and throw it three times; then attack the genie.
 5d|slime-eel|boss|Hook the open mouth, then strike the exposed body before it withdraws.
-5e|gohma|boss|Dodge the dash; fire an arrow or hookshot into the open eye.
+5e|gohma|boss|Approach from below to provoke an attack. Dodge the lunge, then shoot or hook the open eye.
 5f|master-stalfos|miniboss|Strike to collapse the skeleton, then bomb it while it is down.
-60|dodongo|miniboss|Place bombs in front of its open mouth; ordinary weapons do not hurt it.
+60|dodongo|miniboss|Place a fresh bomb at its mouth. It must swallow three bombs; nearby explosions do not hurt it.
 62|hot-head|boss|Use the rod while it is above the lava; avoid the splash lanes.
 63|eagle|boss|Dodge diving passes and feather volleys; hit with arrows or hookshot on a low pass.
 65|angler|boss|Swim around the charge, then strike the exposed face during recovery.

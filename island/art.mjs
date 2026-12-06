@@ -1,13 +1,13 @@
-import {editableSkin} from '../atelier/skin.mjs?v=journey-1';
-import {loadMonsters} from './monster-art.mjs?v=journey-1';
-import {ITEMS} from './equipment.mjs?v=journey-1';
-import {transitionAlpha} from './transitions.mjs?v=journey-1';
-import {drawWeapons} from './weapon-art.mjs?v=journey-1';
+import {editableSkin} from '../atelier/skin.mjs?v=enemy-2';
+import {loadMonsters} from './monster-art.mjs?v=enemy-2';
+import {ITEMS} from './equipment.mjs?v=enemy-2';
+import {transitionAlpha} from './transitions.mjs?v=enemy-2';
+import {drawWeapons} from './weapon-art.mjs?v=enemy-2';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=journey-1';
-import {focus} from './model.mjs?v=journey-1';
-import {BIOMES} from './biomes.mjs?v=journey-1';
+import {createRenderer} from './render-core.mjs?v=enemy-2';
+import {focus} from './model.mjs?v=enemy-2';
+import {BIOMES} from './biomes.mjs?v=enemy-2';
 import {grassQuarters} from '../world/terrain.mjs';
 export async function loadSkin(options={}){
  const base=await loadBase(),drawMonster=await loadMonsters(),root=new URL('./reference/',import.meta.url);
@@ -21,7 +21,7 @@ export async function loadSkin(options={}){
  const assembly=(c,ctx,grid,x,y)=>grid.forEach((row,dy)=>row.forEach((id,dx)=>block(c,ctx,id,x+dx*16,y+dy*16)));
  const source=(a,x,y)=>a.studyContext|| (a.id==='world'?BIOMES[a.biomes[y]?.[x]||'prairie'].source:a.context||'in-01-36');
  const water=(c,x,y,time=0)=>base.block(c,'ow-00-81',0x0e,x,y,time,true);
- const native={...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
+ const native={...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing,x:e.x,y:e.y,parts:e.parts},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
  object(c,o,a,s,time,reduced){const ctx=o.context||source(a,Math.floor(o.x),Math.floor(o.y)),x=o.x*16,y=o.y*16;
   if(o.type==='sign'&&a.role==='vault'){block(c,'ow-00-a1',0xd4,x,y);return;}
   if(o.type==='gate'){c.fillStyle='#293b40';c.fillRect(x,y,16,16);c.fillStyle='#cfaa65';for(let n=2;n<16;n+=4)c.fillRect(x+n,y,2,16);c.fillRect(x,y+4,16,2);return;}

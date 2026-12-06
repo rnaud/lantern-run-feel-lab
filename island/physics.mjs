@@ -1,5 +1,5 @@
-import {gateOpen} from './vault.mjs?v=journey-1';
-import {beginTransition,tickTransition} from './transitions.mjs?v=journey-1';
+import {gateOpen} from './vault.mjs?v=enemy-2';
+import {beginTransition,tickTransition} from './transitions.mjs?v=enemy-2';
 export const DT=1/60,SPEED=60,JUMP_TICKS=32,JUMP_HEIGHT=12,BUFFER_TICKS=6;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const tileAt=(w,s,x,y,area=s.area)=>{const t=w.areas[area]?.tiles[y]?.[x];return t==='tallgrass'&&s.cut.includes(`${area}:${x},${y}`)?'grass':t;};
@@ -11,6 +11,14 @@ export function resetController(p,s){Object.assign(p,controller(s),{doorCooldown
 export function requestJump(s,p){if(s.reward||s.dead||p.transition)return false;if(!s.abilities.includes('feather')){s.message='Find the feather in the Wind Garden to jump.';return false;}p.jumpBuffer=BUFFER_TICKS;return true;}
 export function advance(w,s,p,input={},combat={}){
  if(tickTransition(s,p))return;
+ if(combat.capture){
+  const hold=combat.capture,e=combat.enemies?.find(e=>e.id===hold.enemy&&e.hp>0);
+  if(!e){combat.capture=null;combat.grace=Math.max(combat.grace||0,32);}
+  else {p.moving=false;p.jump=null;p.height=0;s.x=e.x;s.y=e.y;const pressed=!!(input.attack||input.attackHeld||input.tool||input.toolHeld);if(pressed&&!hold.held)hold.presses++;hold.held=pressed;
+   if(hold.kind==='like-like'&&hold.presses>=8){combat.capture=null;combat.grace=Math.max(combat.grace||0,32);s.message='Free! Defeat the Like Like to recover a swallowed shield.';}return;}
+ }
+ if(combat.playerStun>0){combat.playerStun--;p.moving=false;return;}
+ if(combat.suction){const {dx,dy}=combat.suction;combat.suction=null;if(fits(w,s,s.x+dx,s.y))s.x+=dx;if(fits(w,s,s.x,s.y+dy))s.y+=dy;}
  if(s.dead||combat.gear?.lock||combat.gear?.dashCharge||combat.deathTimer)return;
  if(s.reward){p.moving=false;p.jumpBuffer=0;p.attackBuffer=0;p.pushHold=0;return;}
  p.tick++;p.doorCooldown=Math.max(0,p.doorCooldown-1);p.moving=false;

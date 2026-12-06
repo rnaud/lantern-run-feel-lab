@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "coverage": {
+    "rosterEntries": 108,
+    "newSourceInformedHandlers": 44,
+    "earlierCommonProfiles": 12,
+    "legacyHandlersStillPending": 52,
+    "nativeEquivalenceVerified": 0,
+    "capturedBodyFrames": 622,
+    "independentComponents": 258
+  },
+  "checks": [
+    {
+      "command": "node island/test-source-enemies.mjs",
+      "result": "Tail-only sword hits; per-axis bounce; stationary casts; swallowed bombs; bar travel; eye opening; teleport destination; capture and eight distinct escape presses; shield protection; real ball misses/hits; charge alignment; replacement AI after transformation"
+    },
+    {
+      "command": "node island/test-monsters.mjs",
+      "result": "108 entries x 600 ticks, native damage-table responses, armor, splits, boss counters and 100 habitat seeds"
+    },
+    {
+      "command": "node island/test-equipment.mjs",
+      "result": "13 equipment categories; ammo, collisions, return/pull, fades, save migration"
+    },
+    {
+      "command": "node survival/test-engine.mjs",
+      "result": "100 deterministic runs and full stress run; champion lured into real wall; finish at tick 18332"
+    },
+    {
+      "command": "node vault/test-engine.mjs",
+      "result": "100 dungeon seeds, gates, room graph, item traversal, rewards and persistence"
+    },
+    {
+      "command": "vault/test-playthrough.mjs play(seed)",
+      "result": "Seven completed seeds: journey-proof, lantern-valley, tideglass, mirror-1, mirror-2, reef-door, moss-copper"
+    },
+    {
+      "command": "node island/test-biomes.mjs",
+      "result": "100 islands; 1995 door approaches and 844 chests"
+    },
+    {
+      "command": "node bestiary/test-browser.mjs",
+      "result": "108 visible roster choices, keyboard, pause, responsive layout, touch release and selection guards"
+    },
+    {
+      "command": "node bestiary/test-source-browser.mjs",
+      "result": "Eight live 8-frame motion sheets; inspected Moldorm, Lanmola, Rolling Bones and Gohma"
+    },
+    {
+      "command": "node atelier/test-browser.mjs",
+      "result": "Reference board/palette control; 67 recipes; 536 bounded parameter cases; sliders, export/import, game apply and mobile layouts"
+    },
+    {
+      "command": "node vault/test-browser.mjs",
+      "result": "3115 frames via actual keyboard/equipment controls; dungeon completed, reward, return shortcut, map and reload; final health 8"
+    }
+  ],
+  "limitations": [
+    "Source-informed adaptations, not verified complete native ports.",
+    "52 roster entries still need individual handler translation.",
+    "No frame-by-frame native behavioral trace comparison or human difficulty/fun evaluation.",
+    "Browser checks use desktop Chrome and emulated touch, not physical iOS Safari.",
+    "Four recipe constructions improved; all-assets replacement remains incomplete."
+  ]
+}

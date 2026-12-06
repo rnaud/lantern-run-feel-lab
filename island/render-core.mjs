@@ -1,4 +1,4 @@
-import {objects as visibleObjects} from './physics.mjs?v=journey-1';
+import {objects as visibleObjects} from './physics.mjs?v=enemy-2';
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
 import {hash,DIRS} from '../world/generate.mjs?v=combat-5';
 import {tileAt,solved,objectsAt} from '../world/game.mjs?v=combat-5';
@@ -132,7 +132,7 @@ export function createRenderer(world,skin=null){
    if(o.type==='player'){
     const lift=visual?.height||0;if(lift){rect(c,o.x*16+4,o.y*16+13,9,2,'#3f593d');c.save();c.translate(0,-Math.round(lift));}
     const gait=visual?.moving?visual.gait||0:0,blink=!combat?.deathTimer&&combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
-    if(!blink){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait,phase:visual?.moving?visual.distance??gait*8:0});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
+    if(!blink&&!['like-like','anti-kirby'].includes(combat?.capture?.kind)){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait,phase:visual?.moving?visual.distance??gait*8:0});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
     if(swing)combatSprite(c,'sword-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);if(lift)c.restore();
    }else if(o.type==='enemy'){
     if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0){if(skin.monster)skin.monster(c,o);else combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);}
@@ -140,9 +140,9 @@ export function createRenderer(world,skin=null){
    }else drawObject(c,o,a,s,time,opts.reduced);
   }
   if(combat?.sockets)for(const q of combat.sockets){c.strokeStyle=q.color;c.lineWidth=2;c.strokeRect(q.x*16+2,q.y*16+2,12,12);c.fillStyle='#263e3e';c.fillRect(q.x*16+4,q.y*16+4,8,8);}
-  if(combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
+  if(combat){for(const p of combat.projectiles){if(p.fuse!==undefined&&skin.item){skin.item(c,'bombs',p.x*16,p.y*16-(p.height||0));}else combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);}for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
   if(opts.lens&&swing){const b=swordBox(combat);c.strokeStyle='#ed718b';c.strokeRect(b.x,b.y,b.w,b.h);}
-  if(s.carrying)drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);
+  if(s.carrying&&s.carrying.type!=='ball')drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);
   if(opts.effect?.kind==='throw'&&time-opts.effect.at<260&&!opts.reduced){const t=Math.max(0,(time-opts.effect.at)/260),from=opts.effect.from,to=opts.effect.to;drawObject(c,{type:'urn',x:from[0]+(to[0]-from[0])*t,y:from[1]+(to[1]-from[1])*t-Math.sin(t*Math.PI)*.8,w:1,h:1},a,s,time,true);}
   if(opts.effect&&opts.effect.kind!=='throw'&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,opts.effect.kind==='cut'?'#a7d45c':opts.effect.kind==='splash'?'#b9e6eb':CREAM);}}
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}

@@ -1,6 +1,10 @@
-import {tickCommon} from './common-enemies.mjs?v=journey-1';
-import {monster,byId,makeEnemy} from './monsters.mjs?v=journey-1';
-import {DIRS,tileAt} from './physics.mjs?v=journey-1';
+import {tickSourceActor} from './source-actors.mjs?v=enemy-2';
+import {tickSourceEnemy} from './source-enemies.mjs?v=enemy-2';
+import {tickSourceBoss} from './source-bosses.mjs?v=enemy-2';
+import {tickCommon} from './common-enemies.mjs?v=enemy-2';
+import {tickSourceMotion} from './source-motion.mjs?v=enemy-2';
+import {monster,byId,makeEnemy} from './monsters.mjs?v=enemy-2';
+import {DIRS,tileAt} from './physics.mjs?v=enemy-2';
 export const aim=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';
 const rand=e=>{e.rng=(Math.imul(e.rng,1664525)+1013904223)>>>0;return e.rng/4294967296;};
 const vector=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return [dx/n,dy/n];};
@@ -14,7 +18,7 @@ const JUMP=new Set(['hopper','gel','slime','water-hop','lava-hop','hopper-bomb']
 const DIVE=new Set(['bat','crow','winged','vire','eagle']);
 const LUNGE=new Set(['duelist','snake','statue','spiked','grabber','hinox','boxer','moblin-king','turtle']);
 const BOSS=new Set(['moldorm','facade','slime-eye','genie','slime-eel','gohma','master-stalfos','dodongo','hot-head','angler','rolling-bones','armos-knight','cue-ball','smasher','creeper','avalaunch','giant-electric','hardhit','nightmare']);
-export function tickMonster(w,s,c,e,p,io){if(tickCommon(w,s,c,e,p,io))return true;const m=monster(e.kind),b=m.behavior;if(b==='shooter')return false;
+export function tickMonster(w,s,c,e,p,io){const source=tickSourceMotion(monster(e.kind).id,e,p,io);if(source)return source;if(tickSourceBoss(monster(e.kind).id,e,p,c,io))return true;if(tickSourceEnemy(monster(e.kind).id,e,p,c,io))return true;if(tickSourceActor(monster(e.kind).id,e,p,s,c,io))return true;if(tickCommon(w,s,c,e,p,io))return true;const m=monster(e.kind),b=m.behavior;if(b==='shooter')return false;
  e.age++;e.phaseAge++;e.gait++;e.timer--;e.iframe=Math.max(0,(e.iframe||0)-1);e.flipped=Math.max(0,(e.flipped||0)-1);e.exposed=Math.max(0,(e.exposed||0)-1);
  const distance=Math.hypot(e.x-p.x,e.y-p.y),v=vector(e,p),move=(dx,dy,speed)=>io.move(e,dx*speed,dy*speed),walk=(speed=.025)=>{e.facing=aim(...v);return move(...v,speed);},warn=(ticks=28)=>{lock(e,p);enter(e,'warning',ticks);},hit=()=>{if(!e.hidden&&e.height<6&&distance<(e.size||1)*.55+.25)io.damage(e);};
  e.height??=0;e.hidden=false;if(b==='creeper'&&!e.formationStarted){e.formationStarted=true;for(let i=0;i<3;i++)spawnChild(c,e,0x19,i);}if(e.carried){e.hidden=true;return true;}if(e.collapsed)e.collapsed--;
@@ -125,8 +129,8 @@ export function tickMonster(w,s,c,e,p,io){if(tickCommon(w,s,c,e,p,io))return tru
 export function spawnChild(c,parent,id,index){if(c.enemies.length>=64)return;const key=parent.id+':child:'+index;if(c.enemies.some(e=>e.id===key))return;c.enemies.push(makeEnemy({...parent,id:key,root:parent.root||parent.id,kind:byId(id),x:parent.x+(index? .45:-.45),y:parent.y,hp:undefined,seed:parent.seed+index+1,onScreen:true,timer:35}));}
 // Original health-group damage table plus state-specific openings from handlers.
 // Timing, arena dimensions and multipart bosses are adapted to this demo.
-export function monsterResponse(e,attack,damage,dir,s){const m=monster(e.kind),b=m.behavior;
- if(e.hidden||e.iframe||e.burn)return {damage:0,block:true};
+export function monsterResponse(e,attack,damage,dir,s,contact=null){const m=monster(e.kind),b=m.behavior;
+ if(e.hidden||e.invulnerable||e.iframe||e.burn)return {damage:0,block:true};
  const from=DIRS[dir]||[0,1],f=DIRS[e.facing]||[0,1],front=from[0]*f[0]+from[1]*f[1]<0;
  if(b==='peahat'&&e.height>0)return {damage:0,block:true};
  if(b==='electric'&&!e.transformed&&attack==='sword')return {damage:0,shock:true};
@@ -144,12 +148,12 @@ export function monsterResponse(e,attack,damage,dir,s){const m=monster(e.kind),b
  if(['trap','turret','emitter','bubble','lava-hop','monkey','flame','thwomp','tile','boulder'].includes(b)){if(b==='thwomp'&&m.id===0xd9&&attack==='boots')return {damage:e.hp};return {damage:0,block:true};}
  if(['moblin-king','turtle'].includes(b)&&!['recover','exposed'].includes(e.state))return {damage:0,block:true};
  if(b==='genie'&&!e.bottleBroken){if(attack==='thrown'&&e.bottleHeld){e.bottleHeld=false;e.bottleHits=(e.bottleHits||0)+1;if(e.bottleHits>=3)e.bottleBroken=true;return {damage:0,stun:30};}if(attack==='sword'&&e.state==='recover'){e.pickable=true;return {damage:0,stun:90};}return {damage:0,block:true};}
- if(b==='smasher'){if(attack==='thrown'&&e.ballHeld){e.ballHeld=false;return {damage:2};}return {damage:0,block:true};}
+ if(b==='smasher'){if(attack==='thrown'&&(e.ballHeld||e.ball?.playerOwned)){e.ballHeld=false;return {damage:2};}return {damage:0,block:true};}
  if(b==='slime-eye'&&!e.split){if(attack==='sword'){e.stretched=true;return {damage:0,stun:20};}if(attack==='boots'&&e.stretched)return {damage:0,split:0x5b,stun:30};return {damage:0,block:true};}
  if(b==='slime-eel'){if(attack==='hookshot'&&e.open){e.exposed=90;return {damage:0,stun:20};}if(!e.exposed)return {damage:0,block:true};}
  if(b==='master-stalfos'){if(attack==='sword'&&!e.collapsed){e.collapsed=120;return {damage:0,stun:45};}if(attack==='bombs'&&e.collapsed){e.collapsed=0;return {damage:4};}return {damage:0,block:true};}
  if(b==='facade')return attack==='bombs'&&e.open?{damage:4}:{damage:0,block:true};
- if(b==='dodongo')return attack==='bombs'&&e.open?{damage:4}:{damage:0,block:true};
+ if(b==='dodongo')return {damage:0,block:true}; // It swallows live bombs; external blasts do not hurt it.
  if(b==='gohma'&&(!e.open||!['bow','hookshot'].includes(attack)))return {damage:0,block:true};
  if(b==='hot-head'&&attack!=='rod')return {damage:0,block:true};
  if(b==='armos-knight'&&!['spin','bow','bombs'].includes(attack))return {damage:0,block:true};
@@ -157,7 +161,7 @@ export function monsterResponse(e,attack,damage,dir,s){const m=monster(e.kind),b
  if(b==='giant-electric'&&!e.transformed)return {damage:0,block:true};
  
  if(b==='nightmare'){if(e.phase===2&&e.tail&&Math.hypot(s.x-e.tail.x,s.y-e.tail.y)>1.8)return {damage:0,block:true};const allowed=[['powder'],['reflected'],['sword','spin'],['spin','boots'],['rod'],['bow','boomerang']][e.phase||0];return allowed.includes(attack)&&(e.phase!==5||e.open)?{damage:attack==='boomerang'?4:1}:{damage:0,block:true};}
- if(b==='moldorm'&&e.tail&&Math.hypot(s.x-e.tail.x,s.y-e.tail.y)>1.8)return {damage:0,block:true};
+ if(b==='moldorm'&&e.tail&&(contact?!contact.weak:Math.hypot(s.x-e.tail.x,s.y-e.tail.y)>1.8))return {damage:0,block:true};
  const index={sword:Math.max(0,Math.min(4,(s.equipment?.levels.sword||1)-1)),spin:Math.min(4,s.equipment?.levels.sword||1),boots:Math.min(4,s.equipment?.levels.sword||1),beam:1,bow:5,hookshot:6,bombs:7,boomerang:8,powder:9,rod:10,thrown:11,bombArrow:12,reflected:5}[attack];
  const n=m.response[index??0];if(n===255)return {damage:0,stun:90};if(n===254)return {damage:0,burn:60};if(n===253)return {damage:0,fairy:true};return {damage:n||0,block:!n};
 }
