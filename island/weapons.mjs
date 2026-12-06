@@ -9,7 +9,7 @@ import {hash} from '../world/seed.mjs';
 export function solidShot(w,s,x,y){const t=tileAt(w,s,Math.floor(x+.5),Math.floor(y+.5));return !t||['wall','cliff','foundation','waterfall'].includes(t)||objects(w,s).some(o=>o.solid!==false&&x+.5>=o.x&&x+.5<o.x+o.w&&y+.5>=o.y&&y+.5<o.y+o.h);}
 export function finishEnemy(w,s,c,e){if(e.finished)return;if(c.capture?.enemy===e.id){c.capture=null;c.grace=Math.max(c.grace,32);}e.finished=true;e.hp=0;const root=e.root||e.id;
  if(e.stolenShield){if(!s.equipment.owned.includes('shield'))s.equipment.owned.push('shield');s.message='Your shield is recovered.';}
- const effect={kind:'death',x:e.x,y:e.y,enemyKind:e.kind,facing:e.facing,parts:e.parts?structuredClone(e.parts):undefined,age:0,life:DEATH_TICKS};c.effects.push(effect);c.events.push({kind:'defeat'});
+ const effect={kind:'death',x:e.x,y:e.y,enemyKind:e.kind,facing:e.facing,parts:e.parts?structuredClone(e.parts):undefined,age:0,life:DEATH_TICKS};c.effects.push(effect);c.events.push({kind:'defeat',x:e.x,y:e.y,enemyId:e.id,elite:!!e.elite});
  if(e.fairy)s.pickups.push({id:e.id+':fairy',area:s.area,x:e.x,y:e.y,kind:'heart',age:-DEATH_TICKS});else spawnDrop(w,s,e.id,e.x,e.y,'enemy',DEATH_TICKS);
  if(!c.enemies.some(q=>q!==e&&q.hp>0&&(q.root||q.id)===root)&&!s.defeated.includes(root))s.defeated.push(root);
 }
@@ -20,9 +20,10 @@ export function hitEnemy(w,s,c,e,damage=1,dir=s.facing,stun=12,attack='sword',co
  if(response.transform){e.kind=byId(response.transform);e.hp=monster(e.kind).hp;e.maxHp=e.hp;e.state='pause';e.timer=24;e.phaseAge=0;e.hidden=false;e.invulnerable=false;e.height=0;e.parts=null;}
  if(response.split){e.split=true;e.kind=byId(response.split);e.hp=response.split===0x5b?4:1;e.maxHp=e.hp;spawnChild(c,e,response.split,1);const child=c.enemies.at(-1);if(child.root===e.id){child.split=true;child.hp=e.hp;child.maxHp=e.hp;}}
  if(response.burn)e.burn=response.burn;if(response.fairy)e.fairy=true;
- const amount=response.damage||0;if(amount){if(e.kind==='moldorm')e.rage=96;if(e.kind==='cue-ball')e.cueHit=true;if(e.kind==='hinox')e.hinoxHit=true;}e.hp-=amount?amount+(s.powers?.bracelet||0)*.35:0;
+ const amount=response.damage||0,damageDone=amount?Math.min(e.hp,amount+(s.powers?.bracelet||0)*.35):0;if(amount){if(e.kind==='moldorm')e.rage=96;if(e.kind==='cue-ball')e.cueHit=true;if(e.kind==='hinox')e.hinoxHit=true;}e.hp-=amount?amount+(s.powers?.bracelet||0)*.35:0;
  e.stun=Math.max(e.stun||0,response.stun??(response.burn?0:stun));e.recoil=DIRS[dir]||DIRS.down;e.recoilTicks=response.push?12:4;if(response.push)e.stun=Math.max(e.stun,12);if(amount&&['moldorm','desert-lanmola'].includes(e.kind)){e.stun=0;e.recoilTicks=0;}
- if(e.hp>0){c.events.push({kind:'hit'});c.effects.push({kind:'hit',x:e.x,y:e.y,life:10});if(amount)e.iframe=6;}else finishEnemy(w,s,c,e);return true;
+ if(damageDone)c.events.push({kind:'hit',x:e.x,y:e.y,enemyId:e.id,damage:damageDone,attack});
+ if(e.hp>0){if(!damageDone)c.events.push({kind:'hit'});c.effects.push({kind:'hit',x:e.x,y:e.y,life:10});if(amount)e.iframe=6;}else finishEnemy(w,s,c,e);return true;
 }
 
 function breakObject(w,s,c,o){if(s.removed.includes(o.id))return;s.removed.push(o.id);c.effects.push({kind:'leaves',x:o.x,y:o.y,age:0,life:32});c.events.push({kind:'cut'});if(o.type==='bush')spawnDrop(w,s,o.id,o.x,o.y,'bush',8);}

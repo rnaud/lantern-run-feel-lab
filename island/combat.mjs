@@ -4,8 +4,8 @@ import {monsterContact} from './monster-hitboxes.mjs?v=world16-1';
 import {monster,makeEnemy} from './monsters.mjs?v=world16-1';
 import {tickMonster} from './monster-ai.mjs?v=world16-1';
 import {weaponState,initEquipment} from './equipment.mjs?v=world16-1';
-import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=world16-1';
-import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=world16-1';
+import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=survival-fx-1';
+import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=survival-fx-1';
 // Adaptation of LADX AnimateRoamingEnemy (03:583C), with bounded local patrols.
 // Original 4-bit fractional velocities: $08 = .5 px/tick; $20 = 2 px/tick.
 import {DIRS} from './generate.mjs?v=world16-1';

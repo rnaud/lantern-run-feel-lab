@@ -29,7 +29,7 @@ export function tickPickups(s,c,player){
   if(p.area!==s.area)return true;p.age++;
   if(p.age<24)return true;
   if(s.mode==='survival'){const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<1.3+(s.powers?.magnet||0)*.65&&d>.05){p.x+=(s.x-p.x)/d*.13;p.y+=(s.y-p.y)/d*.13;}}
-  if((player.height||0)<5&&Math.hypot(s.x-p.x,s.y-p.y)<.7){if(p.kind==='heart')s.health=Math.min(s.maxHealth,s.health+2);else {s.rupees=Math.min(999,(s.rupees||0)+5);if(s.mode==='survival')s.xp+=(p.value||1);}c.events.push({kind:'pickup'});return false;}
+  if((player.height||0)<5&&Math.hypot(s.x-p.x,s.y-p.y)<.7){if(p.kind==='heart')s.health=Math.min(s.maxHealth,s.health+2);else {s.rupees=Math.min(999,(s.rupees||0)+5);if(s.mode==='survival')s.xp+=(p.value||1);}c.events.push({kind:'pickup',x:p.x,y:p.y,pickupId:p.id,pickupKind:p.kind,value:p.value||1});return false;}
   return s.mode==='survival'||p.age<480;
  });
 }

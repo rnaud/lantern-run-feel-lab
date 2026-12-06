@@ -32,3 +32,31 @@ Weapon cooldowns now advance during other attacks, so automatic weapons no longe
 Run `node survival/test-engine.mjs` and `node survival/test-fairness.mjs`. With a local server and isolated Chrome DevTools endpoint, run `CDP_URL=http://127.0.0.1:9341 SITE_URL=http://127.0.0.1:8769/ node survival/test-browser.mjs`.
 
 The same position-only collector/avoidance script was tested over eight fixed seeds for two minutes. Before this tuning, six died before the limit; afterward, all eight reached it and earned their first upgrade in 13–19 seconds (previously 27–78 seconds among runs that earned one). This measures a more forgiving opening under that policy, not human difficulty or enjoyment.
+
+The **full effects** presentation adds CodeManu's CC0 animated hit, magic, fire
+and halo sheets, with custom sword sweeps, projectile trails, damage numbers,
+rupee sparkles, kill-chain milestones and power-up celebrations. Numbers reflect
+resolved HP loss; blocking and harmless stuns do not produce damage numbers.
+Pickup text counts collected XP and combines rapid pickups. The chain is a
+visual celebration, not a hidden XP/damage multiplier. Its timeout is 3.5 seconds
+without a kill. All of this is isolated from simulation RNG and balance.
+
+Effects are capped at 48 bursts, 220 particles and 28 labels. The player's body
+is masked out of opaque effects; enemy firing badges and hostile projectile
+outlines render above celebrations. **Effects: calm** removes particle showers,
+trails and pickup text and reduces bursts. It is the default for reduced-motion
+preferences. There are no full-screen flashes or camera shake. Sound remains
+opt-in; pickup runs climb a pentatonic sequence and milestones play short
+arpeggios, with voice/rate limits. Muting closes the audio context to stop queued
+sounds. The sound check measures an offline render, not physical-device latency.
+
+[Effects preview](effects/) is a separate invulnerable, automated encounter with
+four powered-up loadouts, replay, pause and full/calm comparison. It uses the
+same combat and rendering modules, but is deliberately not a difficulty test and
+does not write scores. [Credits and exact source/license](assets/CREDITS.md).
+
+`node survival/test-spectacle.mjs` checks actual event payloads, truthful numbers,
+chain expiry, effect caps, once-only emission and a 90-second simulation replay
+with/without feedback. `survival/test-spectacle-browser.mjs` checks integrated
+rendering, controls, the preview, asset loading, mobile/reduced motion and audio
+limits. Browser mobile checks use Chrome emulation, not native iOS Safari.

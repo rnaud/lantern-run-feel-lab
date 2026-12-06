@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "Five CC0 sheets load; normal combat produces feedback; pause freezes effects; calm control works",
+    "390px layout fits; system reduced-motion preference defaults to calmer effects",
+    "Offline reward audio has bounded voices, nonzero output and no clipping in a repeated-event burst",
+    "Powered-up preview renders dense actual combat with bounded effects; pause, calm and all four loadouts work",
+    "Firing warning stays above a dense burst; player silhouette stays clear; missing-sheet fallback renders"
+  ],
+  "audio": {
+    "voices": 11,
+    "peak": 0.187515527009964,
+    "rms": 0.017289061890662642,
+    "ended": 0
+  },
+  "browserErrors": 0,
+  "limitations": [
+    "Audio waveform measured offline; not a hardware listening/latency test",
+    "Mobile is Chrome emulation, not native iOS Safari",
+    "Powered-up preview is invulnerable and is not evidence of normal-run difficulty"
+  ]
+}
