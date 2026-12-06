@@ -1,3 +1,5 @@
+[Play the new Field Guide — 108 encounter entries](https://rnaud.github.io/lantern-run-feel-lab/bestiary/) · [Monster coverage and fidelity](island/monster-coverage.md)
+
 [Play Rupee Rush — the new survival mode](https://rnaud.github.io/lantern-run-feel-lab/survival/) · [Equipment and logic audit](island/logic-audit.md)
 
 # Wayfarer · The Manyfold Isle
@@ -10,7 +12,7 @@ Find the forest feather, collect flippers from the waterfall temple, cross the s
 
 All five main pages share this generator with different default seeds: [Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/), [The Far Fields](https://rnaud.github.io/lantern-run-feel-lab/lab/), [Hearthwood](https://rnaud.github.io/lantern-run-feel-lab/rooms/), [Rainbell Isles](https://rnaud.github.io/lantern-run-feel-lab/dungeon/), and [The Fivefold Wilds](https://rnaud.github.io/lantern-run-feel-lab/conservatory/).
 
-**WASD/arrows** move · **J/Z** sword · **K/X/Space** action · **L/C** jump · **M** atlas · **R** reset shrine stone · **Escape** pause. Touch buttons prevent text selection and release interrupted inputs.
+**WASD/arrows** move · **J/Z** sword · **K/X/Space** action · **L/C** jump · **I/V** equipped tool · **O** inventory · **Q/E** cycle tools · **M** atlas · **R** reset shrine stone · **Escape** pause. Touch buttons prevent text selection and release interrupted inputs.
 
 [Main files, controls and tests](island/README.md) · [Coverage, sources and limits](island/biome-study.md) · [Generated atlas](island/quality/lantern-valley-atlas.png)
 

@@ -51,9 +51,9 @@ These are our generated-world rewards, not a reconstruction of the original acqu
 ## Remaining substantial gaps
 
 1. **Dungeon progression:** generated multi-room dependency graphs, small/boss keys, locked doors, room-clear shutters, persistent switch groups, reset rules, compass/map, miniboss and boss rewards. Current dungeon themes are chiefly single-room studies; the shrine is the more complete puzzle.
-2. **Enemy and boss coverage:** only verified Moblin and Octorok sheets/behaviors are used. No complete roster, boss phases, enemy-specific weapon resistance table, grabs, shields, burrowing or flying navigation.
+2. **Enemy and boss fidelity:** the [108-entry roster pass](monster-coverage.md) adds native body art, the original base weapon-response table, distinct behavior families, defenses, transformations and adapted boss counters. Remaining work includes exact source state machines, multipart hitboxes, room scripts, wind/knockout mechanics and side-view physics. Broad roster coverage is not complete assembly parity.
 3. **Player-state parity:** ledge hops, swimming attacks/diving, drowning/fall animation parity, ladders and side-view physics, weapon cancellation exceptions, exact hurt/invulnerability ownership, original camera scrolling and full equipment animation tables.
-4. **World reactions:** bombable wall passages, burnable-tree secrets, dark-room illumination, powder transformations, push direction/one-way rules, timed floors and room-specific scripts. Current rocks, ice and braziers are reusable primitives, not complete puzzle networks.
+4. **World reactions:** bombable wall passages, burnable-tree secrets, dark-room illumination, all room-specific powder transformations, push direction/one-way rules, timed floors and room-specific scripts. Current rocks, ice and braziers are reusable primitives, not complete puzzle networks.
 5. **Campaign:** story flags, trade sequence, follower behavior, dungeon instruments, NPC schedules/dialogue, original shops/minigames, song quests, save/death menus and ending. A new procedural quest graph needs its own design rather than copying flags into unrelated rooms.
 6. **Presentation fidelity:** complete source sound/music/animation sequencing and palette fade arithmetic. This pass adds readable behavior but does not make every effect a native asset or every tick cycle-accurate.
 
@@ -66,6 +66,9 @@ Recommended next work: build one complete generated dungeon with keys, shutters,
 Shared: native actors, physics/collision, weapon projectiles, hit/death effects, pickups, item icons, input guards. Original to this mode: wave director/chase AI, XP curve, upgrade selection, safe self-bombs, passive utility powers and infinite ammunition. It is inspired by survival roguelites; it does not reproduce another game's rules or balance.
 
 ## Verification
+
+- `node island/test-monsters.mjs`: all 108 entries, counters, defenses, splits, boss openings and 100 seeded habitat/save checks.
+- `CDP_URL=http://127.0.0.1:9339 node bestiary/test-browser.mjs`: every encounter renders, plus keyboard/tool input, roster filters, pause and mobile guards.
 
 - `node island/test-equipment.mjs`: every item category, ammo, hits, returning tools, pull endpoints, upgrades, fades, supplies and old-save migration.
 - `node survival/test-engine.mjs`: 100 deterministic seeds, spawn legality, entity bounds, upgrade pause/idempotence, power caps, long all-weapon stress simulation and win/death gates. The stress run disables player damage; it is not a balance or fun measurement.

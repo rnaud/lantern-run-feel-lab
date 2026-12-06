@@ -134,10 +134,11 @@ export function createRenderer(world,skin=null){
     if(!blink){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
     if(swing)combatSprite(c,'sword-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);if(lift)c.restore();
    }else if(o.type==='enemy'){
-    if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0)combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);
+    if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0){if(skin.monster)skin.monster(c,o);else combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);}
     if(o.state==='pause'&&o.aimed&&o.timer>=10&&o.timer<32){rect(c,o.x*16+7,o.y*16-5,2,3,'#fff0be');rect(c,o.x*16+7,o.y*16-1,2,1,'#fff0be');}
    }else drawObject(c,o,a,s,time,opts.reduced);
   }
+  if(combat?.sockets)for(const q of combat.sockets){c.strokeStyle=q.color;c.lineWidth=2;c.strokeRect(q.x*16+2,q.y*16+2,12,12);c.fillStyle='#263e3e';c.fillRect(q.x*16+4,q.y*16+4,8,8);}
   if(combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
   if(opts.lens&&swing){const b=swordBox(combat);c.strokeStyle='#ed718b';c.strokeRect(b.x,b.y,b.w,b.h);}
   if(s.carrying)drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);

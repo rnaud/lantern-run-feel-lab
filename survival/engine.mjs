@@ -1,9 +1,10 @@
+import {byId,makeEnemy} from '../island/monsters.mjs?v=monsters-1';
 import {rng,hash} from '../world/seed.mjs';
-import {initial} from '../island/model.mjs?v=arsenal-1';
-import {controller,advance,fits,DIRS} from '../island/physics.mjs?v=arsenal-1';
-import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=arsenal-1';
-import {giveEquipment} from '../island/equipment.mjs?v=arsenal-1';
-import {useEquipment,tickWeapons} from '../island/weapons.mjs?v=arsenal-1';
+import {initial} from '../island/model.mjs?v=monsters-1';
+import {controller,advance,fits,DIRS} from '../island/physics.mjs?v=monsters-1';
+import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=monsters-1';
+import {giveEquipment} from '../island/equipment.mjs?v=monsters-1';
+import {useEquipment,tickWeapons} from '../island/weapons.mjs?v=monsters-1';
 export const DURATION=60*300;
 export const POWERS={
  sword:{name:'Whirling blade',desc:'An automatic sword swing. Each rank swings faster.',max:5},
@@ -30,7 +31,7 @@ export function arena(seed){const r=rng(seed+':arena'),W=40,H=32,a={id:'world',n
 export function createRun(seed='rupee-meadow'){const w=arena(seed),s=initial(w);s.mode='survival';s.health=s.maxHealth=10;s.wave=1;s.xp=0;s.powers={sword:1};s.equipment.selected='sword';const run={w,s,p:controller(s),c:createCombat(w,s),tick:0,level:1,threshold:5,kills:0,serial:0,spawnIn:30,pending:[],offers:null,status:'playing',timers:{},seed,rng:rng(seed+':waves'),eliteSpawned:false,eliteDead:false};return run;}
 export function offer(run){const random=rng(run.seed+':level:'+run.level),pool=Object.keys(POWERS).filter(id=>(run.s.powers[id]||0)<POWERS[id].max),chosen=[];while(pool.length&&chosen.length<3)chosen.push(pool.splice(Math.floor(random()*pool.length),1)[0]);return chosen;}
 export function choose(run,id){if(run.status!=='upgrade'||!run.offers?.includes(id))return false;const s=run.s;s.powers[id]=(s.powers[id]||0)+1;if(OFFENSE.includes(id)||['shield','feather'].includes(id))giveEquipment(s,id);if(id==='sword')s.equipment.levels.sword=s.powers.sword>=3?2:1;if(id==='vitality'){s.maxHealth+=2;s.health=s.maxHealth;}run.offers=null;run.status='playing';run.c.grace=Math.max(run.c.grace,60);return true;}
-function schedule(run,elite=false){if(run.c.enemies.length+run.pending.length>=(elite?55:54))return false;const {w,s,rng:r}=run;for(let tries=0;tries<48;tries++){const angle=r()*Math.PI*2,dist=6+r()*2,x=Math.round(s.x+Math.cos(angle)*dist),y=Math.round(s.y+Math.sin(angle)*dist);if(Math.hypot(x-s.x,y-s.y)<5||!fits(w,s,x,y)||run.pending.some(e=>Math.hypot(e.x-x,e.y-y)<1))continue;const id='wave-'+(++run.serial);run.pending.push({id,x,y,age:0,elite,kind:elite||r()<.78?'moblin':'octorok',seed:hash(run.seed+id)});return true;}return false;}
+function schedule(run,elite=false){if(run.c.enemies.length+run.pending.length>=(elite?55:54))return false;const {w,s,rng:r}=run;for(let tries=0;tries<48;tries++){const angle=r()*Math.PI*2,dist=6+r()*2,x=Math.round(s.x+Math.cos(angle)*dist),y=Math.round(s.y+Math.sin(angle)*dist);if(Math.hypot(x-s.x,y-s.y)<5||!fits(w,s,x,y)||run.pending.some(e=>Math.hypot(e.x-x,e.y-y)<1))continue;const id='wave-'+(++run.serial);run.pending.push({id,x,y,age:0,elite,kind:elite?'moblin-king':byId((s.wave<3?[9,11,0x19,0x1c]:s.wave<6?[9,11,0x0d,0x14,0x19,0x1a,0x1c,0x29,0xa1,0xc6]:[9,11,0x0d,0x14,0x19,0x1a,0x1e,0x1f,0x21,0x29,0x55,0x57,0xbd,0xe3])[Math.floor(r()*(s.wave<3?4:s.wave<6?10:14))]),seed:hash(run.seed+id)});return true;}return false;}
 const facing=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';
 export function step(run,input={}){if(run.status!=='playing')return;const {w,s,p,c}=run;run.tick++;s.wave=Math.min(10,1+Math.floor(run.tick/1800));
  if(c.hitstop){c.hitstop--;return;}
@@ -49,7 +50,7 @@ export function step(run,input={}){if(run.status!=='playing')return;const {w,s,p
  if(run.tick>=DURATION&&run.eliteDead){run.status='won';return;}
  if(run.tick>=DURATION-1800&&!run.eliteSpawned){if(schedule(run,true))run.eliteSpawned=true;}
  if(--run.spawnIn<=0&&c.enemies.length+run.pending.length<55){const count=Math.min(4,1+Math.floor(s.wave/3));for(let n=0;n<count;n++)schedule(run);run.spawnIn=Math.max(24,80-s.wave*5);}
- run.pending=run.pending.filter(e=>{if(++e.age<45)return true;if(Math.hypot(e.x-s.x,e.y-s.y)<2||!fits(w,s,e.x,e.y)){if(e.elite)run.eliteSpawned=false;return false;}c.enemies.push({...e,area:'world',hp:e.elite?30:1+Math.floor((s.wave-1)/4),homeX:e.x,homeY:e.y,rng:e.seed,state:'pause',timer:55,facing:'down',cycle:0,gait:0,stun:0,recoil:null,arena:{x:1,y:1,w:38,h:30}});return false;});
+ run.pending=run.pending.filter(e=>{if(++e.age<45)return true;if(Math.hypot(e.x-s.x,e.y-s.y)<2||!fits(w,s,e.x,e.y)){if(e.elite)run.eliteSpawned=false;return false;}c.enemies.push(makeEnemy({...e,area:'world',hp:e.elite?30:1+Math.floor((s.wave-1)/4),homeX:e.x,homeY:e.y,rng:e.seed,state:'pause',timer:55,facing:'down',cycle:0,gait:0,stun:0,recoil:null,arena:{x:1,y:1,w:38,h:30}}));return false;});
  // Keep offscreen accumulation bounded during long kiting loops.
  c.projectiles=c.projectiles.slice(-80);if(s.pickups.length>180)s.pickups.splice(0,s.pickups.length-180);
 }

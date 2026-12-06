@@ -1,12 +1,12 @@
-import {ITEMS,initEquipment,equip,cycleEquipment,refill} from './equipment.mjs?v=arsenal-1';
-import {useEquipment,tickWeapons} from './weapons.mjs?v=arsenal-1';
-import {beginTransition} from './transitions.mjs?v=arsenal-1';
-import {BIOMES} from './biomes.mjs?v=arsenal-1';
-import {generate,VERSION} from './generate.mjs?v=arsenal-1';
-import {initial,interact,restoreSave,resetStone} from './model.mjs?v=arsenal-1';
-import {controller,advance,requestJump,resetController} from './physics.mjs?v=arsenal-1';
-import {createCombat,startSword,tickCombat,clearCombat,TICK_MS} from './combat.mjs?v=arsenal-1';
-import {loadSkin,renderer} from './art.mjs?v=arsenal-1';
+import {ITEMS,initEquipment,equip,cycleEquipment,refill} from './equipment.mjs?v=monsters-1';
+import {useEquipment,tickWeapons} from './weapons.mjs?v=monsters-1';
+import {beginTransition} from './transitions.mjs?v=monsters-1';
+import {BIOMES} from './biomes.mjs?v=monsters-1';
+import {generate,VERSION} from './generate.mjs?v=monsters-1';
+import {initial,interact,restoreSave,resetStone} from './model.mjs?v=monsters-1';
+import {controller,advance,requestJump,resetController} from './physics.mjs?v=monsters-1';
+import {createCombat,startSword,tickCombat,clearCombat,TICK_MS} from './combat.mjs?v=monsters-1';
+import {loadSkin,renderer} from './art.mjs?v=monsters-1';
 import {PRESETS} from '../world/generate.mjs?v=combat-5';
 import {installControlGuards} from '../shared/controls.mjs';
 import {playCue} from '../world/audio.mjs?v=island-1';
@@ -14,7 +14,7 @@ const base=new URL('../',import.meta.url),preset=document.body.dataset.world||'l
 document.title=config.name+' · The Manyfold Isle';
 document.body.innerHTML=`<main><header class="masthead"><a class="brand" href="${base}"><span class="brand-mark">✦</span> WAYFARER <span class="edition">THE MANYFOLD ISLE / VOL. 03</span></a><button id="sound" aria-pressed="false">Sound off</button></header>
 <section class="intro"><div><p class="eyebrow">24 ENVIRONMENTS. A NEW ISLAND EVERY SEED.</p><h1>${config.name}<span>From the forest floor to the mountain sky.</span></h1></div><p class="lede">Wade through reed beds. Swim into hidden coves.<br>Follow mountain bridges above the clouds.<br>Every seed contains the island’s complete environment palette.</p></section>
-<nav class="worlds" aria-label="Choose a world">${Object.entries(PRESETS).map(([id,p])=>`<a ${id===preset?'aria-current="page"':''} href="${new URL(paths[id],base)}">${p.name}</a>`).join('')}<a href="${new URL('survival/',base)}">Rupee Rush · Survival ↗</a></nav>
+<nav class="worlds" aria-label="Choose a world">${Object.entries(PRESETS).map(([id,p])=>`<a ${id===preset?'aria-current="page"':''} href="${new URL(paths[id],base)}">${p.name}</a>`).join('')}<a href="${new URL('bestiary/',base)}">Field guide · Encounters ↗</a><a href="${new URL('survival/',base)}">Rupee Rush · Survival ↗</a></nav>
 <section class="workspace"><div class="game-card"><div class="game-top"><span id="place">HEARTHSIDE</span><button id="map">Open atlas <kbd>M</kbd> ↗</button></div><div class="stage" id="stage"><canvas id="game" width="160" height="144" tabindex="0" aria-label="Adventure. Arrows or WASD move. K, X or Space interacts. J or Z swings the sword. L or C jumps after finding the feather. M opens the atlas. Escape pauses."></canvas><div id="overlay"><p class="eyebrow">THE MANYFOLD ISLE</p><h2 id="welcome">An island of distinct places.</h2><p>Find the forest’s feather and the waterfall temple’s flippers.<br>Walk through doorways. Cut bushes. Follow the atlas.<br>Bring the summit shrine’s relic home.</p><button id="start" class="primary">Set out →</button></div></div>
 <div class="controls"><div class="dpad" aria-label="Movement"><button data-action="up" aria-label="Move up">▲</button><button data-action="left" aria-label="Move left">◀</button><button data-action="down" aria-label="Move down">▼</button><button data-action="right" aria-label="Move right">▶</button></div><div class="action-pair"><button id="jump" class="action-button jump-button" aria-label="Jump" aria-keyshortcuts="l c" title="Jump (L or C)">C<span>JUMP</span></button><button id="attack" class="action-button sword-button" aria-label="Swing sword" aria-keyshortcuts="j z" title="Sword (J or Z)">B<span>SWORD</span></button><button id="action" class="action-button" aria-label="Interact" aria-keyshortcuts="k x Space" title="Action (K, X or Space)">A<span>ACTION</span></button></div></div>
 <div class="tool-row"><button id="tool">Use shield · I / V</button><button id="inventory">Equipment pack · O</button><button id="cycle" title="Next tool · E">Next tool →</button></div><div class="pack"><span id="health" role="status"></span><span id="gear"></span><button id="pause">Pause · Esc</button><button id="reset-stone" hidden>Reset stone · R</button></div><p class="key-guide">WASD / arrows move · J / Z sword · K / X / Space action · L / C jump · I / V equipped tool · Q / E cycle · O pack · M atlas</p><div class="message"><span class="message-mark">✧</span><p id="message" role="status" aria-live="polite"></p></div></div>

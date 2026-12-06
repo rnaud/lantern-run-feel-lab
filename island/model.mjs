@@ -1,7 +1,7 @@
-import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=arsenal-1';
-import {grantReward,acknowledgeReward} from './interactions.mjs?v=arsenal-1';
-import {VERSION} from './generate.mjs?v=arsenal-1';
-import {objects,fits,DIRS,resetController} from './physics.mjs?v=arsenal-1';
+import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=monsters-1';
+import {grantReward,acknowledgeReward} from './interactions.mjs?v=monsters-1';
+import {VERSION} from './generate.mjs?v=monsters-1';
+import {objects,fits,DIRS,resetController} from './physics.mjs?v=monsters-1';
 export function initial(w){const s={version:VERSION,seed:w.seed,area:'world',...w.start,facing:'down',dead:false,health:6,maxHealth:6,abilities:[],interactionVersion:1,equipmentVersion:1,rupees:0,pickups:[],reward:null,opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};initEquipment(s);return s;}
 export function focus(w,s){const [dx,dy]=DIRS[s.facing];return objects(w,s).filter(o=>['chest','keeper','sign','bed','bell','seal','stone','well','grave'].includes(o.type)).map(o=>({...o,d:Math.hypot(o.x-s.x,o.y-s.y),dot:(o.x-s.x)*dx+(o.y-s.y)*dy})).filter(o=>o.d<1.65&&o.dot>.2&&(o.type!=='chest'||s.facing==='up'&&Math.abs(s.x-o.x)<.55&&s.y>o.y+.5)).sort((a,b)=>a.d-b.d)[0];}
 export function interact(w,s){if(s.reward){acknowledgeReward(s);return '';}const o=focus(w,s);if(!o){s.message='Face a chest, villager, sign, bed or bell and press A.';return '';}
@@ -14,7 +14,7 @@ export function interact(w,s){if(s.reward){acknowledgeReward(s);return '';}const
 export function resetStone(w,s,p){if(s.area!=='shrine'||s.reward)return;s.stones.shrine={x:4,y:4};s.x=5;s.y=6;resetController(p,s);s.message='The stone returns to its starting place.';}
 export function validSave(w,s){if(!s||s.version!==VERSION||s.seed!==w.seed||!w.areas[s.area]||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!DIRS[s.facing])return false;
  for(const k of ['abilities','opened','removed','seals','solved','cut','lit','levers','defeated','visited','seen'])if(!Array.isArray(s[k]))return false;
- if(![6,8].includes(s.maxHealth)||!Number.isInteger(s.health)||s.health<0||s.health>s.maxHealth||s.abilities.some(a=>!['feather','flippers'].includes(a))||s.defeated.some(id=>!w.encounters.some(e=>e.id===id)))return false;
+ if(![6,8].includes(s.maxHealth)||!Number.isInteger(s.health*4)||s.health<0||s.health>s.maxHealth||s.abilities.some(a=>!['feather','flippers'].includes(a))||s.defeated.some(id=>!w.encounters.some(e=>e.id===id)))return false;
  if(!s.stones?.shrine||![s.stones.shrine.x,s.stones.shrine.y].every(Number.isInteger)||s.stones.shrine.x<1||s.stones.shrine.x>8||s.stones.shrine.y<1||s.stones.shrine.y>6)return false;
  if(s.rupees!==undefined&&(!Number.isInteger(s.rupees)||s.rupees<0||s.rupees>999))return false;
  if(s.pickups!==undefined&&(!Array.isArray(s.pickups)||s.pickups.some(p=>!['heart','rupee'].includes(p.kind)||!w.areas[p.area]||!Number.isFinite(p.x)||!Number.isFinite(p.y)||!Number.isInteger(p.age))))return false;

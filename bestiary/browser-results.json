@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "entries": 108,
+  "checks": [
+    "All 108 entries load through the visible roster, start and render without exceptions",
+    "Actual WASD movement, J sword pose and I bow consume input and ammo",
+    "Pause freezes the encounter and resume continues",
+    "Name search and boss filter match the source roster",
+    "390px touch moves/releases; long press selection guarded; 320px fits; exploration storage untouched"
+  ],
+  "limitations": [
+    "Chrome headless and emulated touch, not native Safari",
+    "600-tick-per-entry logic tests supplement this visual/input smoke test; this is not a human difficulty or fun evaluation"
+  ]
+}

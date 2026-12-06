@@ -1,14 +1,15 @@
-import {ITEMS} from './equipment.mjs?v=arsenal-1';
-import {transitionAlpha} from './transitions.mjs?v=arsenal-1';
-import {drawWeapons} from './weapon-art.mjs?v=arsenal-1';
+import {loadMonsters} from './monster-art.mjs?v=monsters-1';
+import {ITEMS} from './equipment.mjs?v=monsters-1';
+import {transitionAlpha} from './transitions.mjs?v=monsters-1';
+import {drawWeapons} from './weapon-art.mjs?v=monsters-1';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=arsenal-1';
-import {focus} from './model.mjs?v=arsenal-1';
-import {BIOMES} from './biomes.mjs?v=arsenal-1';
+import {createRenderer} from './render-core.mjs?v=monsters-1';
+import {focus} from './model.mjs?v=monsters-1';
+import {BIOMES} from './biomes.mjs?v=monsters-1';
 import {grassQuarters} from '../world/terrain.mjs';
 export async function loadSkin(){
- const base=await loadBase(),root=new URL('./reference/',import.meta.url);
+ const base=await loadBase(),drawMonster=await loadMonsters(),root=new URL('./reference/',import.meta.url);
  const rewards=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('rewards.png',root);});
  const equipment=await fetch(new URL('equipment.json',root)).then(r=>r.json());
  const icons=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('equipment.png',root);});
@@ -17,9 +18,9 @@ export async function loadSkin(){
  const im=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('tiles.png?v=island-1',root);});
  function block(c,ctx,id,x,y){const n=data.contexts[ctx]?.objects[id];if(n===undefined)throw Error('Unmapped biome tile '+ctx+':'+id);c.drawImage(im,n%32*16,Math.floor(n/32)*16,16,16,Math.round(x),Math.round(y),16,16);}
  const assembly=(c,ctx,grid,x,y)=>grid.forEach((row,dy)=>row.forEach((id,dx)=>block(c,ctx,id,x+dx*16,y+dy*16)));
- const source=(a,x,y)=>a.id==='world'?BIOMES[a.biomes[y]?.[x]||'prairie'].source:a.context||'in-01-36';
+ const source=(a,x,y)=>a.studyContext|| (a.id==='world'?BIOMES[a.biomes[y]?.[x]||'prairie'].source:a.context||'in-01-36');
  const water=(c,x,y,time=0)=>base.block(c,'ow-00-81',0x0e,x,y,time,true);
- return {...base,block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
+ return {...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
  object(c,o,a,s,time,reduced){const ctx=o.context||source(a,Math.floor(o.x),Math.floor(o.y)),x=o.x*16,y=o.y*16;
   if(o.grid&&o.type!=='rock'){assembly(c,ctx,o.grid,x,y);return;}
   if(o.type==='house'){assembly(c,ctx,[[0x55,0x5a,0x56],[0x57,0x59,0x58],[0x5b,0xe2,0x5b]],x,y);return;}
@@ -31,7 +32,7 @@ export async function loadSkin(){
  },
  shore(c,a,x,y){if(!['cliff','stairs','foundation','void','pit','quicksand','waterfall'].includes(a.tiles[y][x]))base.shore(c,a,x,y);},
  tile(c,a,s,w,x,y,time=0){const t=a.tiles[y][x],ctx=source(a,x,y),xx=x*16,yy=y*16,draw=id=>block(c,ctx,id,xx,yy);
-  if(a.id!=='world'){
+  if(a.id!=='world'||a.studyContext){
    if(t==='wall'){const left=x===0,right=x===a.w-1,top=y===0,bottom=y===a.h-1;draw(top?(left?0x25:right?0x26:0x21):bottom?(left?0x27:right?0x28:0x22):left?0x23:right?0x24:0xa7);}
    else if(t==='water')block(c,'in-03-7a',0x1b,xx,yy);
    else if(t==='pit')draw(0x01);
@@ -56,7 +57,7 @@ export async function loadSkin(){
  }};
 }
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
- draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8)},{combat,reduced,lens,hudLeft:verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
+ draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8)},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
  drawWeapons(c,skin,s,p,combat,camera,w.areas[s.area]);
  if(s.reward){const q=s.reward;c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);const lift=8+Math.min(16,q.tick)/4;
   if(q.kind==='relic')skin.object(c,{type:'seal',seal:0,x:q.x,y:q.y-lift/16},w.areas[s.area],{...s,seals:[]},0,true);else skin.reward(c,q.kind,q.x*16,q.y*16-lift);c.restore();
