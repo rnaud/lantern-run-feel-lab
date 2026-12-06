@@ -1,10 +1,11 @@
-import {initResidents,talkResident,advanceConversation} from './residents.mjs?v=village-1';
-import {initVault} from './vault.mjs?v=village-1';
-import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=village-1';
-import {grantReward,acknowledgeReward} from './interactions.mjs?v=village-1';
-import {VERSION} from './generate.mjs?v=village-1';
-import {objects,fits,DIRS,resetController} from './physics.mjs?v=village-1';
-export function initial(w){const s={version:VERSION,seed:w.seed,area:'world',...w.start,facing:'down',dead:false,health:6,maxHealth:6,abilities:[],interactionVersion:1,equipmentVersion:1,rupees:0,pickups:[],reward:null,opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};initEquipment(s);if(w.vault)initVault(w,s);initResidents(w,s);return s;}
+import {migrateLayout} from './save-layout.mjs?v=world16-1';
+import {initResidents,talkResident,advanceConversation} from './residents.mjs?v=world16-1';
+import {initVault} from './vault.mjs?v=world16-1';
+import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=world16-1';
+import {grantReward,acknowledgeReward} from './interactions.mjs?v=world16-1';
+import {VERSION} from './generate.mjs?v=world16-1';
+import {objects,fits,DIRS,resetController} from './physics.mjs?v=world16-1';
+export function initial(w){const s={version:VERSION,layoutVersion:w.layoutVersion??2,seed:w.seed,area:'world',...w.start,facing:'down',dead:false,health:6,maxHealth:6,abilities:[],interactionVersion:1,equipmentVersion:1,rupees:0,pickups:[],reward:null,opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};initEquipment(s);if(w.vault)initVault(w,s);initResidents(w,s);return s;}
 export function focus(w,s){const [dx,dy]=DIRS[s.facing];return objects(w,s).filter(o=>['chest','keeper','npc','sign','bed','bell','seal','stone','well','grave'].includes(o.type)).map(o=>({...o,d:Math.hypot(o.x-s.x,o.y-s.y),dot:(o.x-s.x)*dx+(o.y-s.y)*dy})).filter(o=>o.d<1.65&&o.dot>.2&&(o.type!=='chest'||s.facing==='up'&&Math.abs(s.x-o.x)<.55&&s.y>o.y+.5)).sort((a,b)=>a.d-b.d)[0];}
 export function interact(w,s){if(s.conversation)return advanceConversation(w,s);if(s.reward){acknowledgeReward(s);return '';}const o=focus(w,s);if(!o){s.message='Face a chest, villager, sign, bed or bell and press A.';return '';}
  if(o.type==='npc')return talkResident(w,s,o.residentId)?'talk':'';
@@ -27,7 +28,7 @@ export function validSave(w,s){if(!s||s.version!==VERSION||s.seed!==w.seed||!w.a
 }
 
 export function restoreSave(w,old){
- if(!old)return null;const s={...old,rupees:old.rupees??0,pickups:old.pickups??[],reward:old.reward??null};
+ if(!old||old.version!==VERSION||old.seed!==w.seed)return null;old=migrateLayout(w,old);const s={...old,rupees:old.rupees??0,pickups:old.pickups??[],reward:old.reward??null};
  // Newly interactive plants may occupy an old standing spot. Preserve progress
  // and clear only the overlapping new bush, never reset the player's journey.
  if(!old.interactionVersion&&Array.isArray(s.removed)&&w.areas[s.area]){s.removed=[...s.removed];for(const o of w.areas[s.area].objects)if(o.type==='bush'&&Math.abs(s.x-o.x)<.9&&Math.abs(s.y-o.y)<.9&&!s.removed.includes(o.id))s.removed.push(o.id);}

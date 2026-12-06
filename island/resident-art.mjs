@@ -2,8 +2,8 @@
 import {text} from '../dungeon/tiles.mjs';
 const INK='#303a3d',CREAM='#fff0bc';
 export async function loadResidents(){
- const root=new URL('./reference/',import.meta.url),data=await fetch(new URL('residents.json?v=village-1',root)).then(r=>{if(!r.ok)throw Error('NPC manifest unavailable');return r.json();});
- const image=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL('residents.png?v=village-1',root);});
+ const root=new URL('./reference/',import.meta.url),data=await fetch(new URL('residents.json?v=world16-1',root)).then(r=>{if(!r.ok)throw Error('NPC manifest unavailable');return r.json();});
+ const image=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=new URL('residents.png?v=world16-1',root);});
  return function drawResident(c,o,reduced=false){
   const actor=data.actors[o.residentId];if(!actor)throw Error('Unmapped resident '+o.residentId);
   const active=!o.talking&&!reduced,walking=o.activity==='walk',beat=active?Math.floor((walking?o.gait/5:o.workTick/24))%2:0;

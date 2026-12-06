@@ -1,5 +1,5 @@
-import {drawVillageProp} from './resident-art.mjs?v=village-1';
-import {objects as visibleObjects} from './physics.mjs?v=village-1';
+import {drawVillageProp} from './resident-art.mjs?v=world16-1';
+import {objects as visibleObjects} from './physics.mjs?v=world16-1';
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
 import {hash,DIRS} from '../world/generate.mjs?v=combat-5';
 import {tileAt,solved,objectsAt} from '../world/game.mjs?v=combat-5';

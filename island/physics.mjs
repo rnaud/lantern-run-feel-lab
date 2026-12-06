@@ -1,6 +1,6 @@
-import {residentObjects} from './residents.mjs?v=village-1';
-import {gateOpen} from './vault.mjs?v=village-1';
-import {beginTransition,tickTransition} from './transitions.mjs?v=village-1';
+import {residentObjects} from './residents.mjs?v=world16-1';
+import {gateOpen} from './vault.mjs?v=world16-1';
+import {beginTransition,tickTransition} from './transitions.mjs?v=world16-1';
 export const DT=1/60,SPEED=60,JUMP_TICKS=32,JUMP_HEIGHT=12,BUFFER_TICKS=6;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const tileAt=(w,s,x,y,area=s.area)=>{const t=w.areas[area]?.tiles[y]?.[x];return t==='tallgrass'&&s.cut.includes(`${area}:${x},${y}`)?'grass':t;};

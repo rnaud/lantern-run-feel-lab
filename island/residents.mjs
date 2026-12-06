@@ -84,7 +84,7 @@ export function residentObjects(w,s,area=s.area){return (w.residents||[]).filter
 const facing=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';
 export function tickResidents(w,s){
  if(!s.villageLife)initResidents(w,s);if(s.dead||s.reward||s.conversation)return;
- const life=s.villageLife;life.tick++;const phase=villagePhase(s),occupied=(w.residents||[]).map(n=>({id:n.id,area:n.area,...position(life.actors[n.id])}));
+ const life=s.villageLife;life.tick++;const phase=villagePhase(s),occupied=(w.residents||[]).map(n=>({id:n.id,area:n.area,node:life.actors[n.id].node,next:life.actors[n.id].next,...position(life.actors[n.id])}));
  for(const n of w.residents||[]){const a=life.actors[n.id],v=w.villages.find(v=>v.id===n.routeVillage),pos=position(a);
   if(a.phase!==phase){a.phase=phase;a.wait=Math.min(a.wait,45);}
   if(a.wait>0){a.wait--;a.activity=phase==='homecoming'&&!n.indoor?'celebrate':n.work==='play'&&phase!=='arrival'?'practice':n.stations[a.station].activity;a.facing=n.stations[a.station].facing;continue;}
@@ -92,7 +92,7 @@ export function tickResidents(w,s){
   if(!a.next&&a.node===key(goal)){
    a.visits++;a.station=phase==='homecoming'&&!n.indoor?(a.station===n.celebration?0:n.celebration):(a.station+1)%n.stations.length;
   }
-  if(!a.next){const blocked=new Set(Object.keys(v.graph).filter(k=>{const p=point(k);return occupied.some(o=>o.id!==n.id&&o.area===n.area&&Math.hypot(p.x-o.x,p.y-o.y)<.8);}));const route=residentPath(v,a.node,key(n.stations[a.station]),blocked);if(!route?.length){a.activity='yield';continue;}a.next=route[0];a.progress=0;}
+  if(!a.next){const blocked=new Set(Object.keys(v.graph).filter(k=>{const p=point(k);return occupied.some(o=>o.id!==n.id&&o.area===n.area&&(o.node===k||o.next===k||Math.hypot(p.x-o.x,p.y-o.y)<.8));}));const route=residentPath(v,a.node,key(n.stations[a.station]),blocked);if(!route?.length){a.activity='yield';continue;}a.next=route[0];a.progress=0;occupied.find(o=>o.id===n.id).next=a.next;}
   const to=point(a.next),from=point(a.node),delta=.0175,progress=Math.min(1,a.progress+delta),proposed={x:from.x+(to.x-from.x)*progress,y:from.y+(to.y-from.y)*progress};
   // Yield to the player, but remain non-solid so a resident cannot seal a lane.
   const nearPlayer=n.area===s.area&&Math.hypot(proposed.x-s.x,proposed.y-s.y)<.85;
@@ -100,11 +100,11 @@ export function tickResidents(w,s){
   if(nearPlayer||nearResident){a.activity='yield';a.facing=nearPlayer?facing(s.x-pos.x,s.y-pos.y):a.facing;
    // Back out of a contested edge, then choose another free route. Residents
    // do not pass through each other or wait forever in a head-on corridor.
-   if(nearResident){const back=Math.max(0,a.progress-delta),p={x:from.x+(to.x-from.x)*back,y:from.y+(to.y-from.y)*back};if(!occupied.some(o=>o.id!==n.id&&o.area===n.area&&Math.hypot(p.x-o.x,p.y-o.y)<.7)){a.progress=back;if(!back)a.next=null;Object.assign(occupied.find(o=>o.id===n.id),position(a));}}
+   if(nearResident){const back=Math.max(0,a.progress-delta),p={x:from.x+(to.x-from.x)*back,y:from.y+(to.y-from.y)*back};if(!occupied.some(o=>o.id!==n.id&&o.area===n.area&&Math.hypot(p.x-o.x,p.y-o.y)<.7)){a.progress=back;if(!back)a.next=null;Object.assign(occupied.find(o=>o.id===n.id),{...position(a),node:a.node,next:a.next});}}
    continue;}
   a.activity='walk';a.facing=facing(to.x-from.x,to.y-from.y);a.progress=progress;a.gait+=delta*16;
   if(progress>=1){a.node=a.next;a.next=null;a.progress=0;if(a.node===key(n.stations[a.station]))a.wait=150+hash(w.seed+n.id+a.visits)%150;}
-  Object.assign(occupied.find(o=>o.id===n.id),position(a));
+  Object.assign(occupied.find(o=>o.id===n.id),{...position(a),node:a.node,next:a.next});
  }
 }
 function linesFor(n,s){

@@ -1,33 +1,34 @@
-import {installResidents} from './residents.mjs?v=village-1';
-import {buildDestinations,composeEncounters} from './destinations.mjs?v=village-1';
-import {installVault} from './vault.mjs?v=village-1';
-import {encounterKind,byId} from './monsters.mjs?v=village-1';
-import {REWARD_ITEMS} from './equipment.mjs?v=village-1';
-import {connectDrainage} from './drainage.mjs?v=village-1';
+import {installResidents} from './residents.mjs?v=world16-1';
+import {buildDestinations,composeEncounters} from './destinations.mjs?v=world16-1';
+import {installVault} from './vault.mjs?v=world16-1';
+import {encounterKind,byId} from './monsters.mjs?v=world16-1';
+import {REWARD_ITEMS} from './equipment.mjs?v=world16-1';
+import {connectDrainage} from './drainage.mjs?v=world16-1';
 import {rng,hash} from '../world/seed.mjs';
-import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=village-1';
-export const VERSION='island-1',COLS=12,ROWS=8,W=COLS*10,H=ROWS*8,DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
+import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=world16-1';
+export const VERSION='island-1',COLS=16,ROWS=16,W=COLS*10,H=ROWS*8,DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const shuffle=(a,r)=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 const key=(x,y)=>x+','+y;
-export function generate(seed='lantern-valley'){
+export function generate(seed='lantern-valley',{layout=2}={}){
+ const legacy=layout===1,COLS=legacy?12:16,ROWS=legacy?8:16,W=COLS*10,H=ROWS*8,bandHeight=H/BANDS.length;
  seed=String(seed).trim().slice(0,48)||'lantern-valley';const r=rng(seed+':geography'),phase=r()*6.28;
  const a={id:'world',role:'overworld',name:'The Manyfold Isle',w:W,h:H,theme:'garden',tiles:Array.from({length:H},()=>Array(W).fill('grass')),biomes:Array.from({length:H},()=>Array(W).fill('prairie')),regions:Array.from({length:H},()=>Array(W).fill(0)),objects:[],links:[],cliffParts:{},bridgeAxis:{},native:{},currents:{},quicksand:[]};
- const w={version:VERSION,seed,preset:'island',w:W,h:H,cols:COLS,rows:ROWS,areas:{world:a},cells:[],edges:[],routes:[],regions:[],dungeons:[],habitats:[],landmarks:[],encounters:[],safeZones:[],spec:{phase,name:'The Manyfold Isle'}};
+ const w={version:VERSION,layoutVersion:legacy?1:2,seed,preset:'island',w:W,h:H,cols:COLS,rows:ROWS,areas:{world:a},cells:[],edges:[],routes:[],regions:[],dungeons:[],habitats:[],landmarks:[],encounters:[],safeZones:[],spec:{phase,name:'The Manyfold Isle'}};
  const put=(x,y,t)=>{if(x>=0&&y>=0&&x<W&&y<H)a.tiles[y][x]=t;};
- const obj=(type,x,y,props={})=>{const o={id:'isle-'+a.objects.length,type,x,y,w:1,h:1,...props};a.objects.push(o);return o;};
+ const obj=(type,x,y,props={})=>{const o={id:legacy?'isle-'+a.objects.length:`world:${type}:${x},${y}`,type,x,y,w:1,h:1,...props};a.objects.push(o);return o;};
  // Geological bands keep mountains north and sea south. Seeded widths and
  // within-band order alter region extents, neighbors and route distances.
  for(let band=0;band<4;band++){
   let names=BANDS[band].slice();for(const pair of [[0,1],[2,3],[4,5]])if(r()<.5)[names[pair[0]],names[pair[1]]]=[names[pair[1]],names[pair[0]]];
-  const widths=Array(6).fill(1);for(let n=0;n<6;n++){const candidates=widths.map((v,i)=>v<3?i:-1).filter(i=>i>=0);widths[candidates[Math.floor(r()*candidates.length)]]++;}
-  let left=0;for(let n=0;n<6;n++){const biome=names[n],reg={id:w.regions.length,biome,name:BIOMES[biome].name,x:left*10,y:band*16,w:widths[n]*10,h:16};left+=widths[n];reg.anchor={x:reg.x+5+Math.floor(r()*widths[n])*10,y:reg.y+5};w.regions.push(reg);
-   for(let y=reg.y;y<reg.y+16;y++)for(let x=reg.x;x<reg.x+reg.w;x++){a.biomes[y][x]=biome;a.regions[y][x]=reg.id;const f=BIOMES[biome].family,nx=(x-reg.x)/reg.w,ny=(y-reg.y)/16,wave=Math.sin(x*.27+phase)+Math.cos(y*.33-phase);
+  const widths=Array(6).fill(1);for(let n=0;n<COLS-6;n++){const candidates=widths.map((v,i)=>v<(legacy?3:4)?i:-1).filter(i=>i>=0);widths[candidates[Math.floor(r()*candidates.length)]]++;}
+  let left=0;for(let n=0;n<6;n++){const biome=names[n],reg={id:w.regions.length,biome,name:BIOMES[biome].name,x:left*10,y:band*bandHeight,w:widths[n]*10,h:bandHeight};left+=widths[n];reg.anchor={x:reg.x+5+Math.floor(r()*widths[n])*10,y:reg.y+5+(legacy?0:Math.floor(r()*(reg.h/8-1))*8)};w.regions.push(reg);
+   for(let y=reg.y;y<reg.y+reg.h;y++)for(let x=reg.x;x<reg.x+reg.w;x++){a.biomes[y][x]=biome;a.regions[y][x]=reg.id;const f=BIOMES[biome].family,nx=(x-reg.x)/reg.w,ny=(y-reg.y)/reg.h,wave=Math.sin(x*.27+phase)+Math.cos(y*.33-phase);
     let t=BARREN.has(f)?'sand':'grass';
     if(['grassland','woodland','settlement','lowland','field','graveyard','maze','ruins','castle'].includes(f))t=wave>.25?'lush':'grass';
     if(f==='highland'){
-     const lx=x-reg.x,ly=y-reg.y,ww=reg.w-2;t=lx<1||lx>ww||ly<2||ly>12?'void':'sand';
-     if(lx>=1&&lx<=ww&&ly>=2&&ly<=12&&(lx===1||lx===ww||ly===2||ly>=11)){
-      t='cliff';a.cliffParts[key(x,y)]=ly===2?(lx===1?0x80:lx===ww?0x81:0x4d):ly===11?(lx===1?0x2e:lx===ww?0x4e:0x2f):ly===12?(lx===1?0x3e:lx===ww?0x3f:0x3a):lx===1?0x37:0x38;
+     const lx=x-reg.x,ly=y-reg.y,ww=reg.w-2;t=lx<1||lx>ww||ly<2||ly>reg.h-4?'void':'sand';
+     if(lx>=1&&lx<=ww&&ly>=2&&ly<=reg.h-4&&(lx===1||lx===ww||ly===2||ly>=reg.h-5)){
+      t='cliff';a.cliffParts[key(x,y)]=ly===2?(lx===1?0x80:lx===ww?0x81:0x4d):ly===reg.h-5?(lx===1?0x2e:lx===ww?0x4e:0x2f):ly===reg.h-4?(lx===1?0x3e:lx===ww?0x3f:0x3a):lx===1?0x37:0x38;
      }
     }
     if(f==='foothill')t=wave>.25?'lush':'grass';
@@ -35,7 +36,7 @@ export function generate(seed='lantern-valley'){
     if(f==='highland'&&t==='sand'&&wave>.85)t='rocky';
     if(f==='swamp')t=wave>-1.4?'shallows':'grass';
     if(['lake','bay'].includes(f))t=((nx-.52)**2/.19+(ny-.53)**2/.17<1)?'water':'grass';
-    if(f==='castle'){const edge=Math.min(x-reg.x,reg.x+reg.w-1-x,y-reg.y,reg.y+15-y);t=edge>=1&&edge<=2?'water':'grass';}
+    if(f==='castle'){const edge=Math.min(x-reg.x,reg.x+reg.w-1-x,y-reg.y,reg.y+reg.h-1-y);t=edge>=1&&edge<=2?'water':'grass';}
     if(f==='beach')t=ny>.65+.05*Math.sin(x*.23+phase)?'water':'sand';
     if(f==='rapids')t=Math.abs(nx-.5-.10*Math.sin(y*.35+phase))<.18?'current':'grass';
     if(f==='waterfall')t=ny>.3&&ny<.74&&nx>.18&&nx<.85?'water':'grass';
@@ -45,12 +46,12 @@ export function generate(seed='lantern-valley'){
  }
  // A continuous drainage line links the northern basin, rapids, lake and
  // southern inlet before roads are built. Roads crossing it become bridges.
- const drainage=['waterfall','rapids','lake','bay'].map((id,i)=>{const q=w.regions.find(r=>r.biome===id);return {x:q.x+q.w*.52,y:q.y+8};});
+ const drainage=['waterfall','rapids','lake','bay'].map((id,i)=>{const q=w.regions.find(r=>r.biome===id);return {x:q.x+q.w*.52,y:q.y+q.h/2};});
  a.drainage=[];
  for(let y=drainage[0].y;y<=drainage.at(-1).y;y++){
-  const i=Math.min(2,Math.floor((y-drainage[0].y)/16)),p=drainage[i],q=drainage[i+1],t=(y-p.y)/(q.y-p.y),smooth=t*t*(3-2*t);let x=Math.round(p.x+(q.x-p.x)*smooth+Math.sin(y*.35+phase)*.7);
+  const i=Math.min(2,Math.floor((y-drainage[0].y)/bandHeight)),p=drainage[i],q=drainage[i+1],t=(y-p.y)/(q.y-p.y),smooth=t*t*(3-2*t);let x=Math.round(p.x+(q.x-p.x)*smooth+Math.sin(y*.35+phase)*.7);
   // Keep the primary entrances and their dry arrival courts out of the channel.
-  for(const reg of w.regions){const ax=Math.floor(reg.anchor.x/10)*10;if(y>=reg.y&&y<=reg.y+6&&x>=ax&&x<=ax+7)x=ax+9;}
+  for(const reg of w.regions){const ax=Math.floor(reg.anchor.x/10)*10;if(y>=Math.floor(reg.anchor.y/8)*8&&y<=Math.floor(reg.anchor.y/8)*8+6&&x>=ax&&x<=ax+7)x=ax+9;}
   for(let dx=-1;dx<=1;dx++){const xx=Math.max(1,Math.min(W-2,x+dx)),flow=a.biomes[y][xx]==='rapids';put(xx,y,flow?'current':'water');a.drainage.push([xx,y]);if(flow)a.currents[key(xx,y)]=[0,.035];}
  }
  for(let cy=0;cy<ROWS;cy++)for(let cx=0;cx<COLS;cx++){const biome=a.biomes[cy*8+4][cx*10+5];w.cells.push({id:cy*COLS+cx,cx,cy,x:cx*10+5,y:cy*8+5,biome,name:BIOMES[biome].name,role:'explore'});}
@@ -103,7 +104,7 @@ export function generate(seed='lantern-valley'){
  for(const reg of w.regions){const kit=BIOMES[reg.biome],ctx=kit.source;reg.features=[];
   const feature=(id,x,y,ww,hh)=>reg.features.push({id,x,y,w:ww,h:hh});
   if(kit.family==='foothill'){
-   const x=reg.x+1,y=reg.y+9,ww=Math.max(6,reg.w-2),hh=5;
+   const x=reg.x+1,y=reg.y+reg.h-7,ww=Math.max(6,reg.w-2),hh=5;
    for(let xx=x;xx<x+ww;xx++)for(let yy=y;yy<y+hh;yy++)if(!reserved.has(key(xx,yy))&&['sand','grass','lush'].includes(a.tiles[yy][xx])&&(xx===x||xx===x+ww-1||yy===y||yy===y+hh-1)){const id=yy===y?(xx===x?0x80:xx===x+ww-1?0x81:0x4d):yy===y+hh-1?(xx===x?0x2e:xx===x+ww-1?0x4e:0x2f):xx===x?0x37:0x38;put(xx,yy,'cliff');a.cliffParts[key(xx,yy)]=id;}
    // Any route opening is a stair; corners are never repurposed for shore.
    for(let xx=x;xx<x+ww;xx++)for(const yy of [y,y+hh-1])if(reserved.has(key(xx,yy)))put(xx,yy,'stairs');feature('terrace',x,y,ww,hh);
@@ -117,26 +118,26 @@ export function generate(seed='lantern-valley'){
    const x=reg.x+2,y=reg.y+2;
    if(free(x,y,4,4)){const q={x,y,w:4,h:4,cx:x+1.5,cy:y+1.5};a.quicksand.push(q);for(let yy=0;yy<4;yy++)for(let xx=0;xx<4;xx++){put(x+xx,y+yy,'quicksand');a.native[key(x+xx,y+yy)]={context:ctx,id:yy<2?(xx<2?0xcf:0xd0):(xx<2?0xd1:0xd2)};}feature('quicksand',x,y,4,4);}
   }
-  if(reg.biome==='graveyard')for(let y=reg.y+2;y<reg.y+14;y+=3)for(let x=reg.x+2;x<reg.x+reg.w-1;x+=3)if(free(x,y,1,2)){native(x,y,[[0xc5]],ctx,{type:'grave',text:'A quiet resting place. Leave space between the stones.'});put(x,y+1,'grass');}
-  if(reg.biome==='wasteland')for(let y=reg.y+1;y<reg.y+15;y+=3)for(let x=reg.x+1;x<reg.x+reg.w-2;x+=4)if(free(x,y,2,2))native(x,y,[[0xb6,0xb7],[0xcd,0xce]],ctx);
-  if(reg.biome==='ruins')for(let x=reg.x+1;x<reg.x+reg.w-1;x+=3)for(const y of [reg.y+8,reg.y+12])if(free(x,y))native(x,y,[[0x6f]],'ow-00-a1');
-  if(reg.biome==='swamp')for(let y=reg.y+1;y<reg.y+15;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(a.tiles[y][x]==='shallows'&&!reserved.has(key(x,y))&&Math.sin(x*.6)+Math.cos(y*.7)>1.1)a.native[key(x,y)]={context:ctx,id:(x+y)%3===0?0x30:0x51};
-  if(kit.family==='settlement'){for(let x=reg.x+1;x<reg.x+reg.w-3;x+=5){const y=reg.y+9;if(free(x,y,3,4)){const id='house-'+reg.id+'-'+x;obj('house',x,y,{w:3,h:3,context:ctx,roof:'blue',to:id,doorX:x+1,doorY:y+2});const room=interior(id,reg.name+' House','in-10-a3',{x:x+1,y:y+3});room.objects=[{id:id+'-bed',type:'bed',x:2,y:2,w:1,h:2}];for(let xx=x;xx<x+3;xx++)put(xx,y+3,'paving');}}}
-  for(let y=reg.y+1;y<reg.y+15;y+=2)for(let x=reg.x+1;x<reg.x+reg.w-2;x+=2){const wave=Math.sin(x*.3+phase)+Math.cos(y*.5-phase),density=kit.family==='woodland'?-1.2:kit.family==='grassland'?.9:1.3;
+  if(reg.biome==='graveyard')for(let y=reg.y+2;y<reg.y+reg.h-2;y+=3)for(let x=reg.x+2;x<reg.x+reg.w-1;x+=3)if(free(x,y,1,2)){native(x,y,[[0xc5]],ctx,{type:'grave',text:'A quiet resting place. Leave space between the stones.'});put(x,y+1,'grass');}
+  if(reg.biome==='wasteland')for(let y=reg.y+1;y<reg.y+reg.h-1;y+=3)for(let x=reg.x+1;x<reg.x+reg.w-2;x+=4)if(free(x,y,2,2))native(x,y,[[0xb6,0xb7],[0xcd,0xce]],ctx);
+  if(reg.biome==='ruins')for(let x=reg.x+1;x<reg.x+reg.w-1;x+=3)for(const y of Array.from({length:Math.floor((reg.h-8)/4)},(_,i)=>reg.y+8+i*4))if(free(x,y))native(x,y,[[0x6f]],'ow-00-a1');
+  if(reg.biome==='swamp')for(let y=reg.y+1;y<reg.y+reg.h-1;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(a.tiles[y][x]==='shallows'&&!reserved.has(key(x,y))&&Math.sin(x*.6)+Math.cos(y*.7)>1.1)a.native[key(x,y)]={context:ctx,id:(x+y)%3===0?0x30:0x51};
+  if(kit.family==='settlement'){for(const houseY of (legacy?[reg.y+9]:[reg.y+9,reg.y+25]))for(let x=reg.x+1;x<reg.x+reg.w-3;x+=5){const y=houseY;if(free(x,y,3,4)){const id=legacy?'house-'+reg.id+'-'+x:`house-${reg.biome}-${Math.floor((y-reg.y)/8)}-${Math.floor((x-reg.x)/5)}`;obj('house',x,y,{w:3,h:3,context:ctx,roof:'blue',to:id,doorX:x+1,doorY:y+2});const room=interior(id,reg.name+' House','in-10-a3',{x:x+1,y:y+3});room.objects=[{id:id+'-bed',type:'bed',x:2,y:2,w:1,h:2}];for(let xx=x;xx<x+3;xx++)put(xx,y+3,'paving');}}}
+  for(let y=reg.y+1;y<reg.y+reg.h-1;y+=2)for(let x=reg.x+1;x<reg.x+reg.w-2;x+=2){const wave=Math.sin(x*.3+phase)+Math.cos(y*.5-phase),density=kit.family==='woodland'?-1.2:kit.family==='grassland'?.9:1.3;
    if(!BARREN.has(kit.family)&&!['swamp','graveyard','ruins','maze'].includes(kit.family)&&wave>density&&free(x,y,2,2,kit.family==='woodland'?0:1))native(x,y,[[0x25,0x26],[0x27,0x28]],ctx,{type:'tree'});
    else if(kit.family==='beach'&&free(x,y,2,2)&&r()<.15)native(x,y,[[0xb6,0xb7],[0xcd,0xce]],'ow-00-f0');
    else if(kit.family==='desert'&&free(x,y)&&r()<.22)native(x,y,[[0x69]],ctx,{type:'cactus'});
    else if(kit.family==='highland'&&free(x,y)&&r()<.14)obj('rock',x,y);
   }
-  if(['field','maze','woodland','lowland','grassland'].includes(kit.family))for(let y=reg.y+1;y<reg.y+15;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(free(x,y)&&Math.sin(x*.47+phase)+Math.cos(y*.5)>1){if((x+y)%3===0)obj('bush',x,y,{cuttable:true,context:ctx});else put(x,y,'tallgrass');}
-  if(['field','maze'].includes(kit.family))for(let y=reg.y+2;y<reg.y+15;y+=3)for(let x=reg.x+2;x<reg.x+reg.w-1;x+=3)if(free(x,y)){put(x,y,'pit');feature('jump-pit',x,y,1,1);}
+  if(['field','maze','woodland','lowland','grassland'].includes(kit.family))for(let y=reg.y+1;y<reg.y+reg.h-1;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(free(x,y)&&Math.sin(x*.47+phase)+Math.cos(y*.5)>1){if((x+y)%3===0)obj('bush',x,y,{cuttable:true,context:ctx});else put(x,y,'tallgrass');}
+  if(['field','maze'].includes(kit.family))for(let y=reg.y+2;y<reg.y+reg.h-1;y+=3)for(let x=reg.x+2;x<reg.x+reg.w-1;x+=3)if(free(x,y)){put(x,y,'pit');feature('jump-pit',x,y,1,1);}
   if(reg.biome==='signMaze'){let n=0;for(const c of w.cells.filter(c=>c.biome===reg.biome)){obj('sign',c.x+2,c.y-1,{text:'Trail marker '+(++n)+'. The open lane continues to the next clearing. Jump the side holes to explore.'});put(c.x+2,c.y-1,'grass');}}
   // Reward alcove, always with a clear approach, rather than empty containers.
-  const x=reg.x+reg.w-4,y=reg.y+12;if(free(x,y,1,2)){obj('chest',x,y,{reward:'rupees'});put(x,y+1,'grass');}
+  const x=reg.x+reg.w-4,y=reg.y+reg.h-4;if(free(x,y,1,2)){obj('chest',x,y,{reward:'rupees',...(!legacy?{id:'treasure-'+reg.biome}:{})});put(x,y+1,'grass');}
  }
  // An arena must fit without erasing a route or cliff. Smaller regions use
  // the same complete four-quadrant basin with one tile per quadrant.
- const desert=region('desert');if(!a.quicksand.length){outer:for(let y=desert.y+1;y<desert.y+14;y++)for(let x=desert.x+1;x<desert.x+desert.w-2;x++)if(free(x,y,2,2)){const q={x,y,w:2,h:2,cx:x+.5,cy:y+.5};a.quicksand.push(q);for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){put(x+dx,y+dy,'quicksand');a.native[key(x+dx,y+dy)]={context:'ow-00-ce',id:dy?(dx?0xd2:0xd1):(dx?0xd0:0xcf)};}break outer;}}
+ const desert=region('desert');if(!a.quicksand.length){outer:for(let y=desert.y+1;y<desert.y+desert.h-2;y++)for(let x=desert.x+1;x<desert.x+desert.w-2;x++)if(free(x,y,2,2)){const q={x,y,w:2,h:2,cx:x+.5,cy:y+.5};a.quicksand.push(q);for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){put(x+dx,y+dy,'quicksand');a.native[key(x+dx,y+dy)]={context:'ow-00-ce',id:dy?(dx?0xd2:0xd1):(dx?0xd0:0xcf)};}break outer;}}
  for(const o of a.objects.filter(o=>o.type==='chest'))reserved.add(key(o.x,o.y+1));
  connectDrainage(w,reserved);
  // Do not place hostile villagers: combat uses only the byte-verified enemy sheets.

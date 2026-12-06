@@ -1,10 +1,10 @@
-import {monsterNear} from './monster-hitboxes.mjs?v=village-1';
-import {monster,byId} from './monsters.mjs?v=village-1';
-import {monsterResponse,spawnChild} from './monster-ai.mjs?v=village-1';
-import {ITEMS,initEquipment,weaponState} from './equipment.mjs?v=village-1';
-import {DIRS,objects,tileAt,fits,requestJump} from './physics.mjs?v=village-1';
-import {spawnDrop,DEATH_TICKS} from './interactions.mjs?v=village-1';
-import {beginTransition} from './transitions.mjs?v=village-1';
+import {monsterNear} from './monster-hitboxes.mjs?v=world16-1';
+import {monster,byId} from './monsters.mjs?v=world16-1';
+import {monsterResponse,spawnChild} from './monster-ai.mjs?v=world16-1';
+import {ITEMS,initEquipment,weaponState} from './equipment.mjs?v=world16-1';
+import {DIRS,objects,tileAt,fits,requestJump} from './physics.mjs?v=world16-1';
+import {spawnDrop,DEATH_TICKS} from './interactions.mjs?v=world16-1';
+import {beginTransition} from './transitions.mjs?v=world16-1';
 import {hash} from '../world/seed.mjs';
 export function solidShot(w,s,x,y){const t=tileAt(w,s,Math.floor(x+.5),Math.floor(y+.5));return !t||['wall','cliff','foundation','waterfall'].includes(t)||objects(w,s).some(o=>o.solid!==false&&x+.5>=o.x&&x+.5<o.x+o.w&&y+.5>=o.y&&y+.5<o.y+o.h);}
 export function finishEnemy(w,s,c,e){if(e.finished)return;if(c.capture?.enemy===e.id){c.capture=null;c.grace=Math.max(c.grace,32);}e.finished=true;e.hp=0;const root=e.root||e.id;

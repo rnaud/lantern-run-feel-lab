@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Old 96-screen save migrates on load, keeps campaign/relationships, backs up original, and starts in town",
+    "Real keyboard walk crosses x=120 into the added eastern screens; simulation advances normally",
+    "Added southern row is playable; full atlas and eight distinct seed previews preserve 5:4 tile aspect; mobile page has no horizontal overflow"
+  ],
+  "browserErrors": 0,
+  "limitations": [
+    "Chrome with emulated mobile viewport; not native iOS Safari",
+    "Connectivity and frame checks do not establish exploration pacing or fun"
+  ]
+}

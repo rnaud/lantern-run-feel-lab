@@ -4,8 +4,8 @@
   "seeds": 100,
   "distinctGeographies": 100,
   "biomes": 24,
-  "reachableDoors": 1995,
-  "rewardChests": 844,
+  "reachableDoors": 2618,
+  "rewardChests": 866,
   "mechanics": [
     "swimming gate",
     "automatic water entry",
@@ -14,5 +14,11 @@
     "persistent equipment reward",
     "cave shortcut",
     "clear shrine pushing stance"
-  ]
+  ],
+  "screens": 256,
+  "tiles": [
+    160,
+    128
+  ],
+  "layoutVersion": 2
 }

@@ -1,14 +1,14 @@
-import {drawConversation,loadResidents} from './resident-art.mjs?v=village-1';
-import {editableSkin} from '../atelier/skin.mjs?v=village-1';
-import {loadMonsters} from './monster-art.mjs?v=village-1';
-import {ITEMS} from './equipment.mjs?v=village-1';
-import {transitionAlpha} from './transitions.mjs?v=village-1';
-import {drawWeapons} from './weapon-art.mjs?v=village-1';
+import {drawConversation,loadResidents} from './resident-art.mjs?v=world16-1';
+import {editableSkin} from '../atelier/skin.mjs?v=world16-1';
+import {loadMonsters} from './monster-art.mjs?v=world16-1';
+import {ITEMS} from './equipment.mjs?v=world16-1';
+import {transitionAlpha} from './transitions.mjs?v=world16-1';
+import {drawWeapons} from './weapon-art.mjs?v=world16-1';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=village-1';
-import {focus} from './model.mjs?v=village-1';
-import {BIOMES} from './biomes.mjs?v=village-1';
+import {createRenderer} from './render-core.mjs?v=world16-1';
+import {focus} from './model.mjs?v=world16-1';
+import {BIOMES} from './biomes.mjs?v=world16-1';
 import {grassQuarters} from '../world/terrain.mjs';
 export async function loadSkin(options={}){
  const base=await loadBase(),drawMonster=await loadMonsters(),drawResident=await loadResidents(),root=new URL('./reference/',import.meta.url);
@@ -73,5 +73,5 @@ export function renderer(w,skin){const r=createRenderer(w,skin);return {
  return camera;},
  atlas(c,s,lens=false){r.atlas(c,s);const sx=c.canvas.width/w.w,sy=c.canvas.height/w.h;c.font='bold 11px system-ui';c.textAlign='center';
  for(const reg of w.regions){const x=(reg.x+reg.w/2)*sx,y=(reg.y+1)*sy;c.fillStyle='#132923e8';const label=reg.name.replace('Tal Tal ','').replace(' & Face Shrine','').replace('Waterfall & Manbo’s Pond','Falls & pond'),lines=[''];for(const word of label.split(' ')){const n=lines.length-1,test=lines[n]+' '+word;if(c.measureText(test).width>reg.w*sx-10&&lines[n])lines.push(word);else lines[n]=test.trim();}const width=Math.min(reg.w*sx-4,Math.max(...lines.map(t=>c.measureText(t).width))+8);c.fillRect(x-width/2,y,width,lines.length*12+4);c.fillStyle='#fff4cf';lines.forEach((t,i)=>c.fillText(t,x,y+12+i*12));if(lens){c.strokeStyle='#fff6ce66';c.strokeRect(reg.x*sx,reg.y*sy,reg.w*sx,reg.h*sy);}}
- for(const [label,o]of [['FEATHER',w.feather],['HOME',w.home],['SHRINE',w.areas.shrine.outside],['FLIPPERS',w.areas.angler.outside]]){c.fillStyle='#20382c';c.fillRect(o.x*sx-26,o.y*sy-14,52,13);c.fillStyle='#fff4cf';c.fillText(label,o.x*sx,o.y*sy-4);}
+ for(const [label,o]of [['FEATHER',w.feather],['HOME',w.home],['SHRINE',w.areas.shrine.outside],['FLIPPERS',w.areas.angler.outside]]){const x=Math.max(26,Math.min(c.canvas.width-26,o.x*sx)),y=Math.max(14,o.y*sy);c.fillStyle='#20382c';c.fillRect(x-26,y-14,52,13);c.fillStyle='#fff4cf';c.fillText(label,x,y-4);}
  }};}

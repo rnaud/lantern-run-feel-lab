@@ -1,11 +1,11 @@
 {
   "passed": true,
   "pages": [
-    "http://127.0.0.1:8766/",
-    "http://127.0.0.1:8766/lab/",
-    "http://127.0.0.1:8766/rooms/",
-    "http://127.0.0.1:8766/dungeon/",
-    "http://127.0.0.1:8766/conservatory/"
+    "http://127.0.0.1:8767/",
+    "http://127.0.0.1:8767/lab/",
+    "http://127.0.0.1:8767/rooms/",
+    "http://127.0.0.1:8767/dungeon/",
+    "http://127.0.0.1:8767/conservatory/"
   ],
   "previousCompactVersion": "region-1",
   "browserErrors": 0

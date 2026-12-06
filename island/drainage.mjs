@@ -4,7 +4,7 @@ export function connectDrainage(w,reserved){
  const a=w.areas.world,W=a.w,H=a.h,blocked=new Set();for(const o of a.objects)if(o.solid!==false)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked.add(y*W+x);
  for(const o of a.objects.filter(o=>o.type==='chest'))for(let y=o.y-1;y<=o.y+2;y++)for(let x=o.x-1;x<=o.x+1;x++)blocked.add(y*W+x);
  const wet=t=>['water','current','bridge'].includes(t),key=(x,y)=>x+','+y;
- const anchors=['waterfall','rapids','lake','bay'].map(id=>{const r=w.regions.find(q=>q.biome===id),pts=[];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)if(wet(a.tiles[y][x])&&!blocked.has(y*W+x))pts.push({x,y,d:Math.abs(x-r.x-r.w*.52)+Math.abs(y-r.y-8)});return pts.sort((a,b)=>a.d-b.d)[0];});
+ const anchors=['waterfall','rapids','lake','bay'].map(id=>{const r=w.regions.find(q=>q.biome===id),pts=[];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)if(wet(a.tiles[y][x])&&!blocked.has(y*W+x))pts.push({x,y,d:Math.abs(x-r.x-r.w*.52)+Math.abs(y-r.y-r.h/2)});return pts.sort((a,b)=>a.d-b.d)[0];});
  const paths=[];
  for(let segment=0;segment<anchors.length-1;segment++){
   const start=anchors[segment],end=anchors[segment+1],goal=end.y*W+end.x,dist=new Float64Array(W*H).fill(Infinity),prev=new Int32Array(W*H).fill(-1),heap=[];

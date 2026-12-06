@@ -1,4 +1,4 @@
-import {EQUIPMENT_REWARDS,giveEquipment,ITEMS} from './equipment.mjs?v=village-1';
+import {EQUIPMENT_REWARDS,giveEquipment,ITEMS} from './equipment.mjs?v=world16-1';
 // Stateful rewards: grant once and persist the acknowledgment in the same save.
 import {hash} from '../world/seed.mjs';
 export const REWARD_READY=38,DEATH_TICKS=44;

@@ -1,4 +1,4 @@
-import {byId} from './monsters.mjs?v=village-1';
+import {byId} from './monsters.mjs?v=world16-1';
 import {hash} from '../world/seed.mjs';
 export const DESTINATIONS={
  turtle:['Ember Mouth','turtle-room','Read the lava lanes; bring the rod back to frozen obstacles.'],
@@ -35,7 +35,7 @@ export function buildDestinations(w){
   if(!point){
    // Choose a reward already composed with the region when possible.
    treasure=a.objects.find(o=>o.type==='chest'&&o.x>=reg.x&&o.x<reg.x+reg.w&&o.y>=reg.y&&o.y<reg.y+reg.h);
-   if(!treasure){const candidates=[];for(let y=reg.y+2;y<reg.y+14;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(pass(a.tiles[y][x])&&pass(a.tiles[y+1][x])&&!occupied(x,y)&&!occupied(x,y+1)&&!w.routes.some(r=>r.cells.some(([rx,ry])=>rx===x&&ry===y)))candidates.push({x,y,score:Math.abs(x-reg.anchor.x)+Math.abs(y-reg.anchor.y)});candidates.sort((p,q)=>p.score-q.score||p.y-q.y||p.x-q.x);if(candidates[0]){const {x,y}=candidates[0];treasure={id:'destination-reward-'+reg.biome,type:'chest',x,y,w:1,h:1,reward:'rupees'};a.objects.push(treasure);}}
+   if(!treasure){const candidates=[];for(let y=reg.y+2;y<reg.y+reg.h-2;y++)for(let x=reg.x+1;x<reg.x+reg.w-1;x++)if(pass(a.tiles[y][x])&&pass(a.tiles[y+1][x])&&!occupied(x,y)&&!occupied(x,y+1)&&!w.routes.some(r=>r.cells.some(([rx,ry])=>rx===x&&ry===y)))candidates.push({x,y,score:Math.abs(x-reg.anchor.x)+Math.abs(y-reg.anchor.y)});candidates.sort((p,q)=>p.score-q.score||p.y-q.y||p.x-q.x);if(candidates[0]){const {x,y}=candidates[0];treasure={id:'destination-reward-'+reg.biome,type:'chest',x,y,w:1,h:1,reward:'rupees'};a.objects.push(treasure);}}
    if(treasure)point={x:treasure.x,y:treasure.y+1};else point={...reg.anchor};
   }
   const d={id:'destination-'+reg.biome,name,biome:reg.biome,...point,interior,reward:treasure?.id||w.areas[interior]?.objects.find(o=>o.type==='chest')?.id||null,hint,feature:reg.features?.[0]?.id||interior||'lookout'};w.destinations.push(d);

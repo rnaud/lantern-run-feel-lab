@@ -1,13 +1,13 @@
-import {monsterContact} from './monster-hitboxes.mjs?v=village-1';
-import {monster,makeEnemy} from './monsters.mjs?v=village-1';
-import {tickMonster} from './monster-ai.mjs?v=village-1';
-import {weaponState,initEquipment} from './equipment.mjs?v=village-1';
-import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=village-1';
-import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=village-1';
+import {monsterContact} from './monster-hitboxes.mjs?v=world16-1';
+import {monster,makeEnemy} from './monsters.mjs?v=world16-1';
+import {tickMonster} from './monster-ai.mjs?v=world16-1';
+import {weaponState,initEquipment} from './equipment.mjs?v=world16-1';
+import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=world16-1';
+import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=world16-1';
 // Adaptation of LADX AnimateRoamingEnemy (03:583C), with bounded local patrols.
 // Original 4-bit fractional velocities: $08 = .5 px/tick; $20 = 2 px/tick.
-import {DIRS} from './generate.mjs?v=village-1';
-import {walkable,tileAt,objects} from './physics.mjs?v=village-1';
+import {DIRS} from './generate.mjs?v=world16-1';
+import {walkable,tileAt,objects} from './physics.mjs?v=world16-1';
 import {SWORD_BOXES} from '../world/action-data.mjs?v=combat-5';
 export const TICK_MS=1000/60,SWING_TICKS=14;
 export const swordPhase=t=>t<3?0:t<6?1:2;

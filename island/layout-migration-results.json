@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "world": {
+    "screens": [
+      16,
+      16
+    ],
+    "tiles": [
+      160,
+      128
+    ],
+    "count": 256
+  },
+  "oldWorld": {
+    "screens": [
+      12,
+      8
+    ],
+    "count": 96
+  },
+  "migratedSeeds": 100,
+  "mappedSurfaceTreasures": 75,
+  "checks": [
+    "dimensions and unique object IDs",
+    "campaign, inventory and relationship preservation",
+    "semantic treasure mapping",
+    "pending reward migration without duplication",
+    "old geography discovery reset",
+    "idempotent restoration",
+    "unchanged interior resume"
+  ]
+}

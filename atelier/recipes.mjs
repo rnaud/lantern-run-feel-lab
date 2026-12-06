@@ -1,4 +1,4 @@
-import {clusterProp,clusterHero} from './cluster-art.mjs?v=village-1';
+import {clusterProp,clusterHero} from './cluster-art.mjs?v=world16-1';
 // Original, editable pixel recipes. No image inputs, ROM bytes or traced masks.
 import {hash} from '../world/seed.mjs';
 export const RECIPE_VERSION=1,STORAGE_KEY='wayfarer:asset-recipes:1',MODE_KEY='wayfarer:art-mode';

@@ -2,11 +2,21 @@
 
 [Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Compare every environment with its source](https://rnaud.github.io/lantern-run-feel-lab/island/quality/) · [Coverage and source study](biome-study.md)
 
-Every seed contains 24 outdoor environment families, spread over 96 screens (120×64 logical tiles), plus nine dungeon visual themes and three cave environments. This is an original procedural island using native reference graphics. Its layout is generated; it does not assemble copies of the original screens.
+Every seed contains 24 outdoor environment families, spread over **256 screens: 16×16 screens, or 160×128 logical tiles**, plus nine dungeon visual themes and three cave environments. This is an original procedural island using native reference graphics. Its layout is generated; it does not assemble copies of the original screens.
 
-The original overworld is 16×16 screens (256), or 160×128 logical tiles. Our
-current 12×8-screen world has 37.5% as many screens; full original map size has
-not yet been implemented.
+The overworld now matches the original map’s dimensions. Tile and screen sizes
+are unchanged; the extra 160 screens contain generated terrain, routes and
+encounters. The 24 geographic regions span the full map, with larger settlements,
+forests, watersheds, shores and mountain plateaus. This matches the footprint,
+not the original authored layout or its amount of unique content.
+
+Old 96-screen journeys migrate automatically. Equipment, currency, dungeon
+completion and resident relationships persist; claimed treasures are matched to
+their new counterparts by purpose and biome. Outdoor discovery, cut vegetation
+and defeated outdoor enemies reset for the new geography. An old surface
+position returns to Hearthside; unchanged interior positions support explicit
+resume. The original save is also kept locally under its key plus
+`:layout-1-backup`, when browser storage permits.
 
 Adventure pages now **start in Hearthside by default on every launch**, including
 when loading an existing journey. Equipment, money, opened treasures, quests and
@@ -49,6 +59,7 @@ Touch controls retain selection, context-menu and interrupted-input guards. Brow
 | `equipment.mjs`, `weapons.mjs`, `weapon-art.mjs` | Item ownership, ammunition, active tools, projectile state and visible effects. |
 | `transitions.mjs` | Fade-out, black-room swap, fade-in and input ownership. |
 | `combat.mjs` | Existing native sword phases, bush cutting, native roster sprites, twelve refined common profiles, indoor room activation, grouped pressure, hit response, death effects and drops. |
+| `save-layout.mjs` | Reconstructs the previous 96-screen layout for semantic save migration; separates campaign progress from changed terrain. |
 | `model.mjs`, `interactions.mjs` | Save validation, inventory, progression and once-only chest rewards with acknowledgment. |
 | `art.mjs` | Context-owned native color tiles and assemblies, reward sprites, swimming occlusion and map labels. |
 | `render-core.mjs` | Terrain cache, depth order, camera, actors, effects and atlas drawing. |
@@ -65,11 +76,14 @@ Run from the repository root:
 
 ```sh
 node island/test-biomes.mjs
+node island/test-layout-migration.mjs
+node island/test-residents.mjs
 python3 -m http.server 8765 --bind 127.0.0.1
 # With an isolated Chrome DevTools endpoint already running:
 CDP_URL=http://127.0.0.1:9339 node island/test-browser.mjs
 CDP_URL=http://127.0.0.1:9339 node island/test-interaction-browser.mjs
 CDP_URL=http://127.0.0.1:9339 node island/test-biome-browser.mjs
+CDP_URL=http://127.0.0.1:9339 SITE_URL=http://127.0.0.1:8765/ node island/test-world16-browser.mjs
 CDP_URL=http://127.0.0.1:9339 node island/capture.mjs
 ```
 
