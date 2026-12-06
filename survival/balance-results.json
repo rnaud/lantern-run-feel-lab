@@ -1,0 +1,152 @@
+{
+  "policy": "Position-only pickup collector with local enemy avoidance; 8 fixed seeds, 120 seconds, no damage overrides.",
+  "before": [
+    {
+      "seed": "balance-0",
+      "seconds": 47,
+      "level": 2,
+      "kills": 8,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": 27
+    },
+    {
+      "seed": "balance-1",
+      "seconds": 61,
+      "level": 2,
+      "kills": 19,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": 50
+    },
+    {
+      "seed": "balance-2",
+      "seconds": 40,
+      "level": 1,
+      "kills": 10,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": null
+    },
+    {
+      "seed": "balance-3",
+      "seconds": 70,
+      "level": 3,
+      "kills": 18,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": 51
+    },
+    {
+      "seed": "balance-4",
+      "seconds": 120,
+      "level": 2,
+      "kills": 18,
+      "health": 4,
+      "status": "playing",
+      "firstUpgradeSeconds": 44
+    },
+    {
+      "seed": "balance-5",
+      "seconds": 120,
+      "level": 2,
+      "kills": 13,
+      "health": 9,
+      "status": "playing",
+      "firstUpgradeSeconds": 78
+    },
+    {
+      "seed": "balance-6",
+      "seconds": 54,
+      "level": 3,
+      "kills": 25,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": 27
+    },
+    {
+      "seed": "balance-7",
+      "seconds": 73,
+      "level": 2,
+      "kills": 10,
+      "health": 0,
+      "status": "dead",
+      "firstUpgradeSeconds": 67
+    }
+  ],
+  "after": [
+    {
+      "seed": "balance-0",
+      "seconds": 120,
+      "level": 6,
+      "kills": 57,
+      "health": 14,
+      "status": "playing",
+      "firstUpgradeSeconds": 18
+    },
+    {
+      "seed": "balance-1",
+      "seconds": 120,
+      "level": 6,
+      "kills": 54,
+      "health": 12,
+      "status": "playing",
+      "firstUpgradeSeconds": 15
+    },
+    {
+      "seed": "balance-2",
+      "seconds": 120,
+      "level": 6,
+      "kills": 58,
+      "health": 12,
+      "status": "playing",
+      "firstUpgradeSeconds": 19
+    },
+    {
+      "seed": "balance-3",
+      "seconds": 120,
+      "level": 6,
+      "kills": 56,
+      "health": 14,
+      "status": "playing",
+      "firstUpgradeSeconds": 13
+    },
+    {
+      "seed": "balance-4",
+      "seconds": 120,
+      "level": 6,
+      "kills": 57,
+      "health": 14,
+      "status": "playing",
+      "firstUpgradeSeconds": 16
+    },
+    {
+      "seed": "balance-5",
+      "seconds": 120,
+      "level": 6,
+      "kills": 56,
+      "health": 18,
+      "status": "playing",
+      "firstUpgradeSeconds": 13
+    },
+    {
+      "seed": "balance-6",
+      "seconds": 120,
+      "level": 6,
+      "kills": 56,
+      "health": 12,
+      "status": "playing",
+      "firstUpgradeSeconds": 17
+    },
+    {
+      "seed": "balance-7",
+      "seconds": 120,
+      "level": 5,
+      "kills": 42,
+      "health": 16,
+      "status": "playing",
+      "firstUpgradeSeconds": 15
+    }
+  ],
+  "limitations": "Scripted difficulty comparison, not a human playtest or evidence of fun."
+}

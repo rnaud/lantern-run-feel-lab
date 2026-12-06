@@ -1,3 +1,4 @@
+import {cameraFor} from './view.mjs?v=survival-2';
 import {drawVillageProp} from './resident-art.mjs?v=world16-1';
 import {objects as visibleObjects} from './physics.mjs?v=world16-1';
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
@@ -118,9 +119,9 @@ export function createRenderer(world,skin=null){
 
  function draw(c,s,time,visual,opts={}){
   const combat=opts.combat,swing=combat?.sword;const a=world.areas[s.area],px=visual?.x??s.x,py=visual?.y??s.y;
-  const camera={x:a.id==='world'?Math.round(Math.max(0,Math.min(a.w*16-160,px*16-80))):0,y:a.id==='world'?Math.round(Math.max(0,Math.min(a.h*16-128,py*16-64))):0};
-  c.imageSmoothingEnabled=false;rect(c,0,0,160,144,INK);c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);c.drawImage(floor(a,s,time),0,0);
-  const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+160)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+128)/16));
+  const camera=cameraFor(a,px,py,world.view),{width,height}=camera;
+  c.imageSmoothingEnabled=false;rect(c,0,0,width,height+16,INK);c.save();c.beginPath();c.rect(0,0,width,height);c.clip();c.translate(-camera.x,-camera.y);c.drawImage(floor(a,s,time),0,0);
+  const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+width)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+height)/16));
   for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)if(['water','current','bridge','door'].includes(a.tiles[y][x]))drawTile(c,a,s,world,x,y,opts.reduced?0:time);
   if(skin?.pickup)for(const pickup of s.pickups||[])if(pickup.area===a.id)skin.pickup(c,s.mode==='survival'?{...pickup,age:Math.min(300,pickup.age)}:pickup);
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
@@ -129,7 +130,7 @@ export function createRenderer(world,skin=null){
   for(const o of objects.filter(o=>['rug','socket','inlay','village-prop'].includes(o.type))){if(o.type==='village-prop')drawVillageProp(c,o);else drawObject(c,o,a,s,time,opts.reduced);}
   if(combat)objects.push(...combat.enemies.filter(e=>e.hp>0&&(e.area||'world')===a.id).map(e=>({...e,type:'enemy',w:1,h:1})));
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
-  for(const o of objects){if(['rug','socket','inlay','village-prop'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
+  for(const o of objects){if(['rug','socket','inlay','village-prop'].includes(o.type))continue;if(o.x*16>camera.x+width+16||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+height+16||o.y*16+o.h*16<camera.y-16)continue;
    if(o.type==='player'){
     const lift=visual?.height||0;if(lift){rect(c,o.x*16+4,o.y*16+13,9,2,'#3f593d');c.save();c.translate(0,-Math.round(lift));}
     const gait=visual?.moving?visual.gait||0:0,blink=!combat?.deathTimer&&combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
@@ -138,6 +139,7 @@ export function createRenderer(world,skin=null){
    }else if(o.type==='npc'){skin.resident(c,o,opts.reduced);
    }else if(o.type==='enemy'){
     if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0){if(skin.monster)skin.monster(c,o);else combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);}
+    if(o.rangedWindup>0){rect(c,o.x*16+4,o.y*16-11,8,12,'#293d42');rect(c,o.x*16+7,o.y*16-9,2,5,'#fff0be');rect(c,o.x*16+7,o.y*16-3,2,2,'#fff0be');}
     if(o.state==='pause'&&o.aimed&&o.timer>=10&&o.timer<32){rect(c,o.x*16+7,o.y*16-5,2,3,'#fff0be');rect(c,o.x*16+7,o.y*16-1,2,1,'#fff0be');}
    }else drawObject(c,o,a,s,time,opts.reduced);
   }
@@ -150,7 +152,7 @@ export function createRenderer(world,skin=null){
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}
   if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint)||world.destinations?.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
   const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x,s.y).find(o=>o.type==='waystone')||objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false||o.type==='waystone'||o.type==='cat'),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST',urn:'LIFT',waystone:'TRAVEL',cat:'GREET'}[target.type]);
-  c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,opts.hudLeft??(s.carrying?'A: THROW':s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:tileAt(world,s,s.x+dx,s.y+dy)==='tallgrass'?'A: CUT':['water','shallows','spring'].includes(tileAt(world,s,s.x+dx,s.y+dy))?'A: SPLASH':'B: SWORD'),4,133,'#f1d999');text(c,opts.hudRight??`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
+  c.restore();rect(c,0,height,width,16,'#263e3e');rect(c,0,height,width,1,'#a3bb92');text(c,opts.hudLeft??(s.carrying?'A: THROW':s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:tileAt(world,s,s.x+dx,s.y+dy)==='tallgrass'?'A: CUT':['water','shallows','spring'].includes(tileAt(world,s,s.x+dx,s.y+dy))?'A: SPLASH':'B: SWORD'),4,height+5,'#f1d999');text(c,opts.hudRight??`RELICS ${s.seals.length}/3`,width-65,height+5,'#f5e7bd');return camera;
  }
  function atlas(c,s){const a=world.areas.world;const cv=floor(a,s,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);const scale=c.canvas.width/cv.width;c.save();c.scale(scale,scale);c.drawImage(cv,0,0);for(const o of [...a.objects,...(skin?.decorations?.(a,s)||[])].filter(o=>!s.removed.includes(o.id)&&['tree','bush','house','shrine','well','rock','waystone','assembly','grave','cactus'].includes(o.type)).sort((l,r)=>(l.y+l.h)-(r.y+r.h)))drawObject(c,o,a,s,0,true);c.restore();
   const sx=c.canvas.width/world.w,sy=c.canvas.height/world.h;

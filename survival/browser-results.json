@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "320×256 world view; real keyboard play earns XP, pauses for three offers and applies an upgrade",
+    "Pause/resume, 390px canvas fit, long touch movement, no text selection or stuck input",
+    "Real Wizzrobe handler renders a visible warning outside the old viewport, then releases a slower projectile after 36 ticks",
+    "Player weapon effects render beyond both former viewport edges"
+  ],
+  "browserErrors": 0,
+  "limitations": [
+    "Chrome mobile emulation, not native iOS Safari",
+    "Scripted play and renderer fixtures do not replace player feedback"
+  ]
+}

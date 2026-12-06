@@ -4,10 +4,10 @@ import {loadPixelLabSkin} from '../atelier/pixellab-skin.mjs?v=pixellab-1';
 import {loadMonsters} from './monster-art.mjs?v=world16-1';
 import {ITEMS} from './equipment.mjs?v=world16-1';
 import {transitionAlpha} from './transitions.mjs?v=world16-1';
-import {drawWeapons} from './weapon-art.mjs?v=world16-1';
+import {drawWeapons} from './weapon-art.mjs?v=survival-2';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=world16-1';
+import {createRenderer} from './render-core.mjs?v=survival-2';
 import {focus} from './model.mjs?v=world16-1';
 import {BIOMES} from './biomes.mjs?v=world16-1';
 import {grassQuarters} from '../world/terrain.mjs';
@@ -64,13 +64,13 @@ export async function loadSkin(options={}){
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
  draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',npc:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
  drawWeapons(c,skin,s,p,combat,camera,w.areas[s.area]);
- if(s.reward){const q=s.reward;c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);const lift=8+Math.min(16,q.tick)/4;
+ if(s.reward){const q=s.reward;c.save();c.beginPath();c.rect(0,0,camera.width,camera.height);c.clip();c.translate(-camera.x,-camera.y);const lift=8+Math.min(16,q.tick)/4;
   if(q.kind==='relic')skin.object(c,{type:'seal',seal:0,x:q.x,y:q.y-lift/16},w.areas[s.area],{...s,seals:[]},0,true);else skin.reward(c,q.kind,q.x*16,q.y*16-lift);c.restore();
   if(q.tick>=38){c.fillStyle='#193c35';c.fillRect(5,87,150,38);c.strokeStyle='#f9efbc';c.strokeRect(6.5,88.5,147,35);text(c,{feather:'FEATHER FOUND',heart:'HEART CONTAINER',relic:'SHRINE RELIC',flippers:'FLIPPERS FOUND',rupees:'50 RUPEES'}[q.kind]||(ITEMS[q.kind.replace(/2$/, '')]?.name||q.kind).toUpperCase().slice(0,22),13,95,'#fff2c3');text(c,q.kind==='feather'?'C JUMPS ACROSS GAPS':q.kind==='heart'?'MAX HEALTH INCREASED':q.kind==='flippers'?'WALK INTO WATER TO SWIM':q.kind==='rupees'?'A TREASURE FOR THE ROAD':q.kind==='relic'?'BRING IT HOME':'O: OPEN EQUIPMENT PACK',13,105,'#fff2c3');text(c,'A: CONTINUE',13,115,'#fff2c3');}
  }if(s.swimming&&!p.height){const a=w.areas[s.area];c.save();c.beginPath();c.rect(Math.round(s.x*16-camera.x),Math.round(s.y*16-camera.y)+9,16,7);c.clip();skin.water(c,Math.round(s.x*16-camera.x),Math.round(s.y*16-camera.y));c.restore();}
  drawConversation(c,s);
- const alpha=transitionAlpha(p);if(alpha){c.fillStyle=`rgba(0,0,0,${alpha})`;c.fillRect(0,0,160,144);}
- if(combat.deathTimer||s.dead){c.fillStyle=`rgba(0,0,0,${s.dead?.85:(60-combat.deathTimer)/80})`;c.fillRect(0,0,160,128);if(s.dead){text(c,'THE JOURNEY RESTS',31,52,'#fff2c3');text(c,'A: RETURN HOME',37,67,'#fff2c3');}}
+ const alpha=transitionAlpha(p);if(alpha){c.fillStyle=`rgba(0,0,0,${alpha})`;c.fillRect(0,0,camera.width,camera.height+16);}
+ if(combat.deathTimer||s.dead){c.fillStyle=`rgba(0,0,0,${s.dead?.85:(60-combat.deathTimer)/80})`;c.fillRect(0,0,camera.width,camera.height);if(s.dead){text(c,'THE JOURNEY RESTS',31,52,'#fff2c3');text(c,'A: RETURN HOME',37,67,'#fff2c3');}}
  return camera;},
  atlas(c,s,lens=false){r.atlas(c,s);const sx=c.canvas.width/w.w,sy=c.canvas.height/w.h;c.font='bold 11px system-ui';c.textAlign='center';
  for(const reg of w.regions){const x=(reg.x+reg.w/2)*sx,y=(reg.y+1)*sy;c.fillStyle='#132923e8';const label=reg.name.replace('Tal Tal ','').replace(' & Face Shrine','').replace('Waterfall & Manbo’s Pond','Falls & pond'),lines=[''];for(const word of label.split(' ')){const n=lines.length-1,test=lines[n]+' '+word;if(c.measureText(test).width>reg.w*sx-10&&lines[n])lines.push(word);else lines[n]=test.trim();}const width=Math.min(reg.w*sx-4,Math.max(...lines.map(t=>c.measureText(t).width))+8);c.fillRect(x-width/2,y,width,lines.length*12+4);c.fillStyle='#fff4cf';lines.forEach((t,i)=>c.fillText(t,x,y+12+i*12));if(lens){c.strokeStyle='#fff6ce66';c.strokeRect(reg.x*sx,reg.y*sy,reg.w*sx,reg.h*sy);}}

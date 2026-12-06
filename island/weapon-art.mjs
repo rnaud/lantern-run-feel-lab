@@ -1,6 +1,6 @@
 import {DIRS} from './physics.mjs?v=world16-1';
 // Native inventory/action sprites, with independently drawn chains and effect particles.
-export function drawWeapons(ctx,skin,s,p,c,camera,area){const g=c.gear;if(!g)return;ctx.save();ctx.beginPath();ctx.rect(0,0,160,128);ctx.clip();ctx.translate(-camera.x,-camera.y);
+export function drawWeapons(ctx,skin,s,p,c,camera,area){const g=c.gear;if(!g)return;ctx.save();ctx.beginPath();ctx.rect(0,0,camera.width??160,camera.height??128);ctx.clip();ctx.translate(-camera.x,-camera.y);
  const item=(id,x,y)=>skin.item(ctx,id,x*16,y*16);
  for(const key of s.dug||[]){const [area,xy]=key.split(':');if(area===s.area){const [x,y]=xy.split(',').map(Number);ctx.fillStyle='#726438';ctx.fillRect(x*16+4,y*16+10,8,3);}}
  for(const b of g.bombs){if(b.age<65||Math.floor(b.age/3)%2)item('bombs',b.x,b.y);}

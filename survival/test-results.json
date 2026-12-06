@@ -1,7 +1,7 @@
 {
   "passed": true,
   "seeds": 100,
-  "stressKills": 605,
+  "stressKills": 103,
   "finishTick": 18000,
   "checks": [
     "determinism",
