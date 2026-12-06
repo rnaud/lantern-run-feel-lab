@@ -9,7 +9,7 @@ export async function loadResidents(){
   const active=!o.talking&&!reduced,walking=o.activity==='walk',beat=active?Math.floor((walking?o.gait/5:o.workTick/24))%2:0;
   // The four-direction tables use down 0/1, up 2/3, right 4/5, left 6/7.
   // Limited source tables retain their real poses, without fabricated backs.
-  let variant=actor.frames.length===8?({down:0,up:2,right:4,left:6}[o.facing]||0)+beat:actor.frames.length===3?(o.activity==='sweep'&&!o.talking?beat:2):['bera','moss'].includes(o.residentId)?(o.facing==='left'?2:0)+beat:(o.facing==='up'?2:0)+beat;
+  let variant=actor.frames.length===8?({down:0,up:2,right:4,left:6}[o.facing]||0)+beat:actor.frames.length===3?(o.activity==='sweep'&&!o.talking?beat:2):['bera','moss'].includes(o.residentId)?(o.facing==='right'?2:0)+beat:(o.facing==='up'?2:0)+beat;
   const n=actor.frames[variant],x=Math.round(o.x*16),y=Math.round(o.y*16),hop=active&&['practice','celebrate'].includes(o.activity)?Math.max(0,Math.round(Math.sin(o.workTick/11)*2)):0;
   c.drawImage(image,n%16*16,Math.floor(n/16)*16,16,16,x,y-hop,16,16);
   if(o.talking){c.fillStyle=INK;c.fillRect(x+5,y-7,6,5);c.fillStyle=CREAM;c.fillRect(x+6,y-6,4,3);c.fillRect(x+7,y-2,1,1);}
