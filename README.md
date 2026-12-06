@@ -22,6 +22,8 @@ The static site needs no build. Serve the repository root with `python3 -m http.
 
 ## Asset direction and enemy checks
 
+The optional **PixelLab · selected batch** asset pack replaces 11 static roles and adds a four-direction animated Octorok. Select it in the Artwork menu, [play with the pack](https://rnaud.github.io/lantern-run-feel-lab/island/?art=pixellab), or [review the assets and animation](atelier/pixellab-expansion/). The original reference artwork remains the default for new visitors. Unconverted roles retain reference art; the generated hero walk is a preview until its other directions and combat poses are complete. [Coverage and validation](atelier/pixellab-expansion/README.md).
+
 The atelier includes a [Higgsfield Moss & Copper reference board](atelier/references/moss-copper.webp), with its prompt and model recorded in [provenance](atelier/references/provenance.json). The palette and hero/tree/bush/house recipes draw on that direction; the concept image is not a runtime sprite sheet. Shapes remain editable Canvas constructions.
 
 Run `node island/test-source-enemies.mjs` for actual tail hits, swallowed bombs, capture/escape, mirrored teleport and thrown-ball collision. `CDP_URL=http://127.0.0.1:9339 node bestiary/test-source-browser.mjs` records eight live animation sequences; these complement, rather than replace, the full roster and progression checks.

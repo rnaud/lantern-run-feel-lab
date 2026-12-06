@@ -1,0 +1,8 @@
+{
+  "bush": 8,
+  "tree": 3,
+  "rock": 25,
+  "chest": 11,
+  "enemy": 20,
+  "hero": 24
+}

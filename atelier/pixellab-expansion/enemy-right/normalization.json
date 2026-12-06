@@ -1,0 +1,5 @@
+{
+  "palette_remap": "nearest RGB to the approved three-color palette",
+  "horizontal_mirror": true,
+  "reason": "Side result visibly faced left; mirrored to right. Preserve native pixel positions otherwise."
+}

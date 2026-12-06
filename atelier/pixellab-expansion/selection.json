@@ -1,0 +1,42 @@
+{
+  "static": {
+    "tree": 3,
+    "bush": 8,
+    "rock": 25,
+    "sign": 3,
+    "well": 2,
+    "flowers": 1,
+    "urn": 7,
+    "bombs": 0,
+    "shield": 26,
+    "feather": 16,
+    "heart": 0
+  },
+  "enemy_frames": {
+    "down": [
+      0,
+      3
+    ],
+    "right": [
+      0,
+      1
+    ],
+    "up": [
+      0,
+      3
+    ],
+    "left": "mirrored right"
+  },
+  "hero_preview_frames": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hero_preview_y_offsets": [
+    0,
+    0,
+    1,
+    0
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "endpoint": "/animate-with-text-v3",
+  "kind": "animation",
+  "size": [
+    16,
+    16
+  ],
+  "palette": [
+    "#000000",
+    "#10ad42",
+    "#ffbd8c"
+  ]
+}

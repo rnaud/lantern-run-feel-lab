@@ -1,0 +1,8 @@
+# Local API receipts and account information; publish reviewed images/prompts.
+**/request.json
+**/submission.json
+**/response.json
+**/rejected-rate-limit.json
+balance-after.json
+summary.json
+__pycache__/

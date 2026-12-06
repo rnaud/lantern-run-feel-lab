@@ -1,0 +1,8686 @@
+{
+  "bombs": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08096366137928433
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "09be820814fe6ec2ef25a60d3cf9a7ff5cfb5017e6c50b6aed586231df8ff808"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ea9d81d281a134dbee01a873c7c16d7d6440a7552bd121dd8d801ba9d273ea7a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "034f6f9150e92bd95f80960e97be20bf4e4c0feec26dbd07c903df79b39c1501"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          0,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "59c15a2bdbf7a329c306d99591fd00203b938fd20b3f4db85c8f573fe54e9cfc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c9eb62bf446820b5fe1df5eb8aa3d7162e1648f1a88f42b97e20970fa6627adc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a61e2fb4360a7689282b2d96aa97ab16b6577b47237748d85c11ead1357467d7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "59bfbc9fc2975231c304949d19eb334a1b741eb89a6e6c0fba9c19c1842580d0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f9efd64207966b95a34bb2af8cfce872acf39bc967a4499979bd3ea6dd242748"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d7a0137a466978d1a681111f5bf51b4003ff3ce46643cf30392d1139306295fd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aec8ffcde54c3a457dd906365090bd196217a654175bcfec1a1119a17e4e4700"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aa8c26e322809844df267233a4e7beb2cf2bc5883f41c0e5a82fc2fcc6458a66"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0844bbb18abd1a35c77a9e6320bcbe518350b4243bf342313383f83331df14c7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d7ff240b499c3054f3a9b034874798a453a8d1abe423b701a0698863fcf2654c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          4,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a1dba4203bccb0a69eb8f0922b1e7cfb94cbea87e6aa8f23e9854c65cc10e6a7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ef6da5b9d1807eb22de4ad503e8a8fe2f0ca6ca51c332d7e6476f499d264e7fb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6352ad1f32baa46852abcfa36f59fa293a54cb588680fe1fc8fd8857a999fffb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "728d6a33e61b59e43780bf93339739f1991d20442a2c741272f7938e972cced4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          4,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8504daa97cc2cf7fb49449c1894a05cb39b8981c4fde4a0ed5e52fe821857e07"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4c535c526f7ab0e8d2456e895b90aa356c8b1d256f79d4804cb24712b29b3b5e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "76f99312a5403572befe5f7b63990182c67680e7decdc7d7e8ab447cb89281a5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f6b59ab45e9ed22cd2fc512b532c1b21b5b2b7b144ef03ce39a18a2af78f5a4e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "17c2f9d0f0ade2e9a2e2d819ba6022acc6ffec35819a5e23fade0194760a3187"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a45a93c1d56537c905897b42683eda10afbda7843b1fc8aaa268049ec8146e8e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b4baa79f4bbc4315b1b4ebb27e13d30ea85e59f90fb948ed7333c17504d1ebbb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0b2dfc16ebfee9970c3ef3c935cae48962ebafa77eb14e64df49c7041ea087c3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b129d98a090ec679f5122971b035d495ca8e79783bfe8e101aff99d01241ac86"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a9a8d3a21d152f4f4994fbdcef93ab8ecab9fd1b2ba8ee18a9ac756753eeb11b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          0,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5515747f2b7dfe4b40a385208f217df1f3ee8963bc515dcaf85213f3442ed080"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b64227282b059b20d4d9c00559cb65e3012505a24c6be50c2d21e3126ec7bbd2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "128c4ae93e6d6bd42c8f2d30130f9bbf74d099e482b6b2acda73e12984231e0d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "21e2b3fc67ecca5916715c3deb4c53b0730aeb4145ea7f28d7b4c67e56f2bd65"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1099c4bafc8b565479aa70a9f8d483e27bdbe4b04308ab5e5498b56593ac1899"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f3137ed802e9cb45f06d5f0b706f8e6b5f9082863fa639df40eb63ed45951fc6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b478df5bff4331d4b9a8704467484b73d105b65e128a4e69307411a4a0825584"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "69b02188171e437817fe1ff12fc9401757f18d308a6aeaf2aabb2a977135820a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "058ec882a6128fceb2d4078f184a11cd1caf573bd55aa8a131b2b2b7dd65ef7b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "16acc322930bb75e65f852f4947cf1fed7b88629658acc0b51d4085553bdd860"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a419d7f0186d8d6a0732a8970252898ab8522ba3cc89cb899b6880ec8a798b60"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "acf25d22e84598bc9ead5a4917baa7f3eb701b9cefa459e19c4511665525b659"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a168749510e9b71d8d4a14796bba3ddda801b6a4d2e5133c3d72d59507a22c2b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bcaf687ff7a7888b2b323151db70f29109ca3a2e94163e5fad08aee654dd2538"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fef936a3619acd706a77acc6707f2eb82120bffc4a4cf42a67b95b5be10aa4dc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "175ad471f8fc14f6df54ca6dc9e79374f1115b80c899f5cda75e3534416c2bc7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "077504c77387b37f07c1fc65ebdb425541097419e05510f8c2b92d756f93f10c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3c30009402ba6934cba819d4c75c18c96bcfeaae69cd1c372c21f61cc978e7d3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d99ad9b87a7554123dcf880fba3dbd1664eecafdc92fb6eb4e0a6f742a200fe0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b059137b1a697fed736f529b0c1809f48534d7913a8980ba0b9ee236b72900db"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7e433816997437444327a8a13721bcba64616d36e7bd0ed6adcee8b68e828bc7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6716a2525ad057534a39497288882305f382887f51dbb4e79ec49928140eba60"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          3,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1dc813cb3f7d0f2a83f668c3764b844a1755a0fdc555b51a02ceada3bcddc679"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          3,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4454cee86065451b79aec2bf3b2a6cceafdee07679f794cec0577587287516e5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "94b9e4e2980b175b33376a338625acfb659fd9098c390cec8b79236165fe88d5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3e5d98cf7d8cc81281bb0518c079509a24b842411bc8bb3a42f9c3be8936b7ef"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "31c748c8d5ca46da69d51f14568431e40b11f1a461ff4d495d40aebf4788fa55"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4de40645883f39071e28625fb45a10e4cf9c859746b82bd29c3f402a62a928bd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "09a01f987d31a827948c131e97dc0cf9725c2ca9b493bf3807dd34accceded8c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d7f1ac1972c9d65674c89f91ca8af826af88afbe4c400425b5e5d01e09cc6bf8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7aca051409320994aa8f99114ca757362b26717a5da5a1fcb86557bdb7af38a1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4693c46307c74a0346a104a423b9cf02e55f92fb50f9c9e36400b19f1802c25c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ae0a11c721ebd2a173cdda6cd3c6aecfb187c7696c85f2a7afa1100eeb0d1fbb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          3,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "15d791137d5e2ab7ca06510f3ba329fdd8ed0ba5359b44de25e4a1d66484f100"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4dd2ea22829928ad12ed7562250e696eaa870b97f947cfc93f9effd71a4860ec"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          2,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b068bdeea39c33f0da6ce484e992af152e0e610ec483f447c106ed8ad45d49ce"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          0,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "888c8286eedd26e5ba94af3a99861318eda0e3ef39377734f247ac3c3c7c2f02"
+      }
+    ]
+  },
+  "enemy-right": {
+    "kind": "direction",
+    "count": 1,
+    "usage": {
+      "type": "usd",
+      "usd": 0.011179869896835752
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          13,
+          15
+        ],
+        "colors": 7,
+        "off_palette": 130,
+        "partial_alpha": 0,
+        "sha256": "9287215c362e84bb14dd42112a5c568ba79dcbec969332c67c777903707c05c4"
+      }
+    ]
+  },
+  "enemy-up": {
+    "kind": "direction",
+    "count": 1,
+    "usage": {
+      "type": "usd",
+      "usd": 0.010885344121191238
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          1,
+          16,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 98,
+        "partial_alpha": 0,
+        "sha256": "caaf217b1e394b71d974161ce51504e93208b48eaaeb8a634f8cf37a74f8159e"
+      }
+    ]
+  },
+  "enemy-walk-down": {
+    "kind": "animation",
+    "count": 5,
+    "usage": {
+      "type": "usd",
+      "usd": 0.021182895024617513
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          1,
+          16,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bfe21acf96957144ec327b050f91cc5d7fddcc250d3f324d70806df96d28914f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e9bf73267cb638cab0847cb80bbf8f9297d60b7f06fd5c7382304d6c6d5633d4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0aa5d857b40fa15b9aadb821590c6713372cc2b256a378e46bfe634eba0e98a9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e178fdcc8518f2084b965754453685cb1c3d386e7e1ea9765856e6112df4dc4b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          1,
+          16,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "92376e79d7f603b640bef7f2b2d05131e2309861bdf62bf447bd9ddbbf9fe14b"
+      }
+    ]
+  },
+  "enemy-walk-right": {
+    "kind": "animation",
+    "count": 5,
+    "usage": {
+      "type": "usd",
+      "usd": 0.016703399929735394
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e3634cc599ac0ad3d9f03c1440fe3b03ddf906213cff4d978c5d667e53ab8008"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f7a8312267232f20c0a21ef3936e7e2887072219c3b358d6df88cd9160acf57e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          14,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cf238af491e937fc950050fe642641ecbe4b8cd6dfb1787a91f681c48ca59166"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f3812c46169bfc4255527cd7977205f08b05c8745c1f889405b5078dd5cc9e63"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e3634cc599ac0ad3d9f03c1440fe3b03ddf906213cff4d978c5d667e53ab8008"
+      }
+    ]
+  },
+  "enemy-walk-up": {
+    "kind": "animation",
+    "count": 5,
+    "usage": {
+      "type": "usd",
+      "usd": 0.02105594387319353
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          1,
+          16,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fe9e5d2564de39d5feba15dfa0649a5f449e3a368e1e3b7d478105a193867b17"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f5b09440bb26f51f783e47e1612bb98990dfa7a3a100077f8616db198530fd59"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          2,
+          14,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "92044ad198cc8e2738f6b3ca06c9879cab73f4f4e1af2c2d92918590cdf31f0f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "86af4eb8e61e25c5825a74090858d395b78c3e177cf403673850214f55b6ce1a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          1,
+          16,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2dc05a2ca404771abd9f4c65f76243aaf92a2aa0dec8348da76d4ba8326485ab"
+      }
+    ]
+  },
+  "feather": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08177879272566901
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c2c9bef17849e03c500baede25e5452775599100392879099e51091407bf97df"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8307bb0dd372ed19d231639ebbfdea397db2e051dcaa2524b57a042b77f916cf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c33c02cf15222ed3d4a8f876e0cd0d848e91dd36bd0a4b4db77bd2fad4d45731"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "516bb3f440b47f4e50c6686dc0c0a8d6aec4e86b88348600d66c31d9e2eb01f8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "387e85407ff73fb6e2110828c63eaf9a3616c4b663579f2bfa0b7aaedfe7eadf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c996d06622c001e5615a87c4857c095ebd8c0f65b9ab16c9cf240b2ad9bd8f32"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "27fe8a4097f50b620c24f89311e47a7510780dce41497f8c394f6a32eddac58f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8c67451ecf4519065f95c5ccb74248af1630d6786c7dbf7a1ea7e1d840399d65"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9f66091c0b1b9200293097dd905aff74be5ffebe943d5498f9bd160e7f9d5501"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c6dba4d61e723c90e4d31a1707a9e24eb7e78899b84357bb6fd239f4cd678ba4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "58509f73479acda040c2103c07900b1e29af1c264a804bd3adf9e4991611a5b5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9f375c5c67e19abfde68bce03f47d5742b29d7b4e15b7fe6a9fad5d8201aa1e5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c66d16e292e3c84113d08e14341cbe6866a2852b47d64262a44b98b0f9ca8d5a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c855207eaa92d4fafdbb8e9521001182103b7bfbbb83f8e534a3f960829556a8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b3a933aee1fc758e8c48780bb0de4242719f998a521425fdd02ce3a6377e1fb0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "18879630adb3f2cb152b16250bc1f1469f67a4def99ed8e4c78431ad3952f3c4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5d8570a49d22c92d97e8d337fcbe63dbca369ba7d2f1e8be86ddebbe887c7ce7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "56d65f6b4fedbff6a64276e00f5e919aebd9f18b1c5d10b2266c7da3d43425de"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3a6fb63c6a0912ff7d437e0d7f5f56278a25472c2e2706efe133d804cb706ea9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8a7bbebee1fce813474eb266238910c74b9bb44e18e8afa63b07114889204602"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1303ff727541ab2f487de45f938a91496e6754c8a3be26e3256e4162df437b40"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "967c01a34dc528601237bf757b2bcb7c9dd7048fd26071025523066587ce3d49"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "384ba5315371a5ebecd1d995653a3fd3b7d778a8e4170438a05ec811a5ad98ea"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "78b85fb6e673f2a3c2492d0a2fbe85647578354608d75ad6373f3c0801f7ff00"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f7622a600763c146fd6e3ba7658645692cb9387471975d761a4f5244430c4d17"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "af9c32c161ebda8945ee2b5641e77fc995139370db92289b861601e999d4c2ed"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "273c32a60328e1b54c07975866fbdda709d5c3761f28993e198d3d190b026253"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "193e1d380a69e538dff1b06a8c9da6c369996352498450d08814af703fdfea42"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5a9feca90ffa45a0c65d02bb3b1de059a483777cc3df19f016c877375723f0bc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "56d31ed1b8bc914abb9c3f039e9923da970a00435b7fa3c3cc55f81325208fc5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "335dafb3e7bd02b8432bd7cb0696dfa3cc4aa7d3a0a36f1efdc46d43c3035bea"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c63f14c604855e7cdf55dafb8e9806d41ea75099595d56dea9c545525406ec18"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "979c9d91dfcf07dc77e58029e860a2291ce75a2becddb5731facd1d82d54ba8c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d487369cbe8afbd2b8dc849beb4807f770b83c5ece7ab94cc866e2a0281e2c8a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "defccec2e4d9f7f4f2450695021d0ef17021c9f2d6cd7d1a801c6016f986f89e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1d61ae9a00414d3c0b28ecdf125263ea5f0a94bd8a641f3f4003dee484e2a9ca"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3b19832cde714d88f8682c1ba93f1363c01c188ab9631d1d7f1acaf95f0baf34"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "796f1a9281a87e39a8e0423dc6f6d706dcbee13638d48fa1f0f6b63ebaab00f8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2827b63570982e51bfeb0c94e1c79bf6bf85b2ff7bb7c7776c0f052b04ef4505"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "23ea390b602baf80e8c4a86a54b41a28e8752f3889f885543a80ab2ea7f818b8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "eaa4c2c4abe24ad25141d35f18853869d40cac33f21159ee434febc15f0b09cd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5518e47f0bb78c029aab2ac073557a1c3c7d106e5c0535cc6d3e6ec954b8162f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f9b53a347b14ae88363388f24bef1d00130dc4bf4559bbc47a8b18944ee5a7be"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9558ed8e32a2da7ce07b972ad414b634ecf06e90c65b4c1c9174440bf446294f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ed92ea86bb93f6f6a1d7117610203ca2ac1a87cbc18d02b2c01bb5551d2a5a42"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1fe72fde49bcb2509d057781bd17e8a32be2cf851cfc932e46a40dc836fbb912"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "263fea43d51efdb14716e5060704411600da5fa015e7b4e23fc0e3950504d29d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "036cb5e0bb1dd7235cab383c59ed4e25116f2db60a697ae1fa1cadeceb190d34"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "77923206ecb281eefc4e45d0f19bed07746e5ebba957196d6866d23d57f6f438"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2e57d5a766694f4de24e2aa32042aacb8865884cb61408d3a50f6c57d86b0b98"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "88cef5804cf9165dde5aac128a0c6475406ac69a6620f5b6ac90c5252b72f322"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ae6241aec8ffb7ee2e773cda501a51370fcef2fdc7481218cff678ae05d41f0b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "63792e6d56406ce3ae67caafbc4063a22519a4e954e964257b89d5c6aadc71b5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "281657aff1155799c070988f7b4080bf3513f17d7f2eea270396d3a81ff454d8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "344395a5e90ba144bd512f41c72587bb5111d3967bb8ada52192f2ae37901eb0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3b74bf4101d3ba6a68f6d4bc1ac54cc5d9c11a2c9083f975635f57dcf9f4ea6a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "127e2f33503c25abe1bd8d552e5b8a19b89ec706a9ca12d383d40e5aada65af5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "08a0c983c533a3ac2bb7e08e2be1d6e0c2eb3fa19564881c20eb9c08d21671ee"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d890e41a472d74e4d95c15b4f4f03556412c9b1672cd38bc3e6b7d6bd6a0bc93"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ed940a4b76b1b422024b70ec81d0acfd3f41de55b267e97be2fc5f1fd15b8421"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9c31bcdfaab9e227bdb83bfbbca06278d6274b1bb8131c46a0d1e9d024677e49"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ba8ccd4ab107611eed86a670b8c8fdd25f4b7a73ad721d3f4ba7d4a0671e6f37"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          1,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8c2b95f21fb9155c8d97220983aefd83081b12803d879522e62bb4847796e478"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          0,
+          12,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "29bcdf158ee863435e44791978b32535c707ecec4d03362afe9a9ac08766458d"
+      }
+    ]
+  },
+  "flowers": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08199922031826443
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          16,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "918765a010e81654b4519d3b1d7fcfcc0c3f25790ed6a20c438a61bac5da59e0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8565de37471785187c2e2ff67f19c931e312ab1fb7bd4de10e40683da47e7cd2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0396021dc91f0992ebb336ce06d8500d7ad88ca969aa33986a5206e821460ff0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9cb53e4e5e62c0fb73734af83827f71b6aec57146e6b13175986b4c8c29dd27b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a3c082d450a8a19966434d0fafe3814d2709c13952501c950a7f4040aab4884a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "eeb70bf5811a5667de5c801fbf52134a227dfd72caeed27fce576855a02a2f63"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2c6c04a09cec18d204d204f389b625bcddff8f6060cfb53fc3b9394ff4e57c78"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "09f1fea4140a2826a802066359d9624196c39c6406c221abb54ea150f0f664cb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "27d33fdb7bded19be25dc97b5a07dfb53c427d1595054a19cfea51d47eb91d41"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "969096530c24a181597caf301c6b6b730f41e9ec74febf0e6aa182fe3cd16a26"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2fc12d86fc31554fd03c204fefec3514f6d81a45f9aa799ee6ed58f16ffce00e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "33a6dacffc797df48fb7f17de16fc60f82a47ba394fa890d7d8c855d759fd30e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e8ad35f49678ff4f443028880380a42b34e3bc495329b09353abde6d67b1567a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f7db54c324a2b87993fc0139df15f160e977833c9c9c3797edc580cf3c1b7902"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "815ba5e674aa2f9ff287b77af8e0132476d7ba4ba7dae66cce5c54dd2fc5f830"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "72a04ebf320625b81469ab76e4e595ed011a4b60785b3559f2827cb8d365d3d2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a41e53ff0ced4aa19d3ddf62262a3dcc1553bffd05549e6e1631533c18c54dc5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "712ad117aa634884f74d94066d5756c6a4d5f2bc8d02838026b261d4101541c7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "182fb82761aa9844a332c5debca2e3101dc999cfce0157fc1e31091594fc98dc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b8bab805fab120e7c21992cd1cfd34b627e3979d8e344322c1edf3e36113041b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9692bd473a772c1c96ef1d3d812d878cf387536fae2ee7f7bb78bb9390786da1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2c537755cebfc5b4090994fb63e06d647f1cb25ce727385505867b7d220e0100"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "35c3f1681f6e07de561a107b35c4832f924fa46213ffe0c5ed929f0b929dde43"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          14,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4211549d9b1a6d4c048be6e06a3e223b695f71d4c8b3d013afb2527a36582fab"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4f107f300e996e8c7ad192d1c5d73d3b27db1a4ec58b4bff011d78ad1594a343"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e8550bcd0fe2f2eae02bde05b4924233928cfca94c98ed90b5836ddf3830e804"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "218133b5da5fa659a014fd0790fe57fc903ebbc6bf6c18f637962b78980c99a6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bd29a1788354678c2ca82b6930990495b0e9c3ec08a8b6becba2186882239331"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          4,
+          14,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "41dec5a7be950dc7dad0b23b615443bc60bf6148e51b5c5e67b69edd6fc2c16e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ebc10f6f2dd2b3fea041e4cda0d72584f81fdf1d1488a8303be837746c7f7bfa"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "148b556cdc82c5ccbad9e966af2690854b7fa1ff6afa2efc7c56147c46396947"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          14,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9b5806b39c8d30a9b4eb4b91b969c5d55a1076536f4c832d2367c487f0c0942f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a8b8296d3020480b3888d8fc48a2e81441691af45ec331e608f432d776b51696"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d6b525eda80f3a542c09b6a32698a61b1c533dbdbf7e8269c06ae7726ee34795"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a8c54832eac4da5f9d8c865d794d435c4a1d07fd5664ced019aabd1aefdb4566"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fa11a8345d200496af7bf311cb001758b3ac12b5e85b8fcd6d5580496441dd18"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9b5a60507f38015fe6995ffe29581ae5d350c38e69808ee5903f7135f495bbd7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fe669d42882cac44e214a5a29d3823cc49ee9e22e83cbeee027c9cc19cfd3933"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "88411f23dcf7a33addae3eafa0146dbda67ee89a504a3b8a6b636cd47739188b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bf5a990ebc6893dde7c6677d84c18974f36cfea41f0b55250f7d0e6957ec7e44"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "35c974f4e3a0ee2e5329c83939f313f5cc4a38e392b96d43053c1e0b434709c5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b638c41ac35c05806159648a49fc2d9d7b7c6eec8ece5d7eaffabfd40d0754e4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "274dfb0adc07ee560312e81be98af8f8becc7afd2ec2e84b52178a3a561a6fe6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1ccac8c96b94e0997b634d03bbefd0b40ae0e37da97f4056098f5aa42f4ebacf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "caca9792614515d55f3fe9487ced8606ad5a943a50d17e34452e9e246217ca0c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "42ccadbd31b4a2c587d945060114ff11d9e3e94e0315523cf7ed2ab4b180cdb9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9520948125d07833e8441a13ea371acda73bb1d910ce5039cfcc82fabbc28a70"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0f66b9828d5e2c96ed33c7ab7780458ba33afb6cf019ea6b84ee645cb31ee6b9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "db2891f8db3f8fb7556e945d819ecae35099f5ea2a41567c9164e85c0feeadeb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cdd04703012ac0099388739d67bf2b02c6fb050c67b45b5734c3727fadc2f018"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9fc9d6a0df031fedee9642765c820e91501213e6757e2a25e0fad93a026b400c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4ae374a7b05808aac4dd493a88c84280d58dde4c89060048423bfe01afe4a5e8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "50a46dc5bf23660f2f4bd01e8d044615ff8b40b961a9ce39412c3ad9675cd76d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5294964319ed3361ea2a1063998065eaf556919180957a61605c579c628e10bf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ee0178c7651672606a6b81779f27c7ebe15f2d50e35c12456f7a28f2f459331d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "47085d4ae05cd64c3f8e8f91eb0fcaeb791b196393ae8e9d390fc08ac67489b7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          16
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7d2713b46da05b710a2dcc766a9bf07293ac6a5114c8eb7a9c0df3a8eecfe513"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c01700c45a76932beef21a400312de67aeb0c47e438f2ed0c61f48c42d098544"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "21828cf88475318134ce8aaa8a72aaf30b317527f263476df4fbd43fd2352fc3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          16
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "96e2656eefccc77b5beeba5eeb17d4383a641c567e902ec7c45ab0f8e64adea6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "90233898959512a4e338b57fefbfff01bea4c004c5f7933a2a5548c40a4d7fe6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9e98ee4ea2f6a09def8d9e41e9c09ad75249bd9af7ccaa97b7a244aafc68ed30"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b4ce1ae69d86cb204394271d3d1dd71b14a677d9ac7b7c427875e142036a115c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "534c6cb525c8adcae835d3959c86036b38ea80d60fb63f50c2cc605c6f924b66"
+      }
+    ]
+  },
+  "heart": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08116962133513557
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ed4bb7c2a8ad8a9763b2f9f76fbd97e7a116256d351e57773643701c71bffdbe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d1b95dd57952dea06b59f1efb02add50cd9ae59cef923d4dbec04de948342217"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6c205b43c7d06df1cbac3fc8e549f7e22170d43f126f5dc92da22ad143591163"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d284a45f1d05be9b72a718ebad2af7a2badffc85d07d63513dd7e21346ed14ff"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dd2eb90494862258e51b24a084af532d81979f07147dd66a50c05a49e5028431"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "320c597bf9d0691c1f542fc5e1852708c56e5271bf8e3fd425f9b29df8f106c8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b0750df6861bd6ee71c2d858624fad93e894bba3b77decdfd41d98874df511f2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "74879bf1c3eea8af0106d5e3de268b0dd6c320d95ba2aa288db4d1f1ef7a20fe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2e702385bacc0d9f052e6cb2a1356af5232407512f9786e874cc1849935ab15c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2d4d2c798adca9c3ae85a7344dfc3b4db48589c3c9985dbaa68c4d4d68bc764a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0dd43c164cdb4a656ebb172ba4d305832ad46bbdfd37025e2914165421fb4414"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dcd353b6ff9d46987154f39502ef2e48b3b1f0019b552d25c866a5f0ac39b251"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "97f800716ba0e89eec6b9d944017b9dbf948ee6e8ed603ed8d852c1605f236e3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "97f800716ba0e89eec6b9d944017b9dbf948ee6e8ed603ed8d852c1605f236e3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7caa034bb3052a471fafaf92e664fe78a8dc72dbf8c3263773d59ae135969f1b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c18932b9cda30c9cba006e94176d3cc4b49a3fe862c32bad63e516ff4ad7cc0f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4a1cfaf99f888ae1a3ab32866e6d3f88ba8e899c9fd23f378dcb7410ee84780e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0ccb67aa5f1ff1529311506779aad6122f2405866d5f88b2d0d3f1d22367af14"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e06f7d2f11fa0efab01c6d7cec6e99b8342d49aaed574d5d7171a9ffa4d71320"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4ee0c8df2ba4dd23d197ccb8f868b2364dd4b6b34e589d935fb71b3761885ca7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7927c0b53540413d90c5b0160ace61ed939f3c1974d29284a91365b0333db45b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "93336e772108b70f53f9233dc4cb933a9c98a085f2cc8b0f77aa7782e430d835"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5106aa4b355899b46478286495af47fa12d7e54f5ae79ff19cc21ed1f384daee"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "adf81a13c2f8e9f1ae39b936e771fe69fa781063aa660a4ffc1fec6886a96692"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          2,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7a28cc0b97d01531af8e56a3577d07aeb03092833287909fa32a19a9fb5221fc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4ee0c8df2ba4dd23d197ccb8f868b2364dd4b6b34e589d935fb71b3761885ca7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1691b41c03bbf5296dd7131a362e3fc101377ef448ed19649362f439f199e16e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "52a913ba0113048afb6c2e64d059f02730ae59bd225d169ef7afa8d3b93a6051"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2a4f0ecf4a1e763e91cb6423c09cf690f38ac975feb9104daf40d5af75ea13da"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "431967a16f829381ead0a0e3d54c64b5708f5618a6917f589b06ba618c083e6e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a65b74d268aa616f34fb142ee64ec0da28cf26f1290b1c3a2e8d98defe56fd95"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f5547884621a2a7acf4cdd12cd7de0e78ffc0c58545d2877238fe7bfe4d0420c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1f8f42b42a25f056d776c6232e2b80135876c9759bc9ac7c38017c30607c59ca"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e408c79bf28abd61fc877d1d07738b773d605bafc331c981f5b5ca481fabc40e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e224bbc7a7ba403c2aa4c94b300b6a92b46a05d20fdff33edd0c2f7ecbf959da"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "900169b6d94021951c0d2cbabdfb6f87b541c05f2daa11597c1835fad8106e55"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "adfe73f7a5f6cce2e71566e47250206a156931e73b6cc7b44f544c8909dfe958"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3e9d4701f70a14868271eda030ef581e58b14a2a8cc2c5106dbcf86b431aed77"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fbe97d1679922a06966c5592a7083f143074b6c80e9e490a123ba7859e4fd280"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6afd6ccf98d91b78102b96dd1033cc64a6d7a48fb7f97b0c27a1dc32eafee17a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7d803f048831fe1c46ee54138e5ae1359f177ef29ea96fa0b37936159bd93d11"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6b9fb4753225e6b71fd61794df07354f5dff0bf73ab7092e7beec62658bb39f6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ec2c06ef475b7e6a93396d209cd9d8067591b63ecb26ea9be01a204afd3d7f7d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a978d8e1bc52df9484c711751937251edcff27d34ce9aca1ff856933e5245715"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "087ee089c330404efee8164e92d934f825845fc2511cfdd352c2bcef60c83f89"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0186b126ec905639dcb0291689f42cbf052be1fc593811adf8aba5e13be4528a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ece7be411b573daf3aa1f61da22c06645b3c90be441cc84abd80cc26e4e85631"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5b85aad034a3beb35ff12242fb86e4075d6f6b5249fdd6f5750a85e73342a849"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2f8d191761fc12d032b052942ce76785943e8afa7890ec80952d15d7800913ab"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8571f631211c84f7556e98e042b487ad61cd5a75f5e2193296c1d6530379a171"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "51cb5040b61241c455e85fe15711cabfdc06f1f222eaaaf75338ce94a28a689c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "af6dcecf39298d70ee37a3b0459e12d61e97c87fe00bcfc919ec8ebe78163538"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fb2fcd30b225ea2b70f34f520dc079ecf0169cacc1e07baee09ba2325b1b6acd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b774b1d5ed21df176f40c97692fac23a005c129b626f173418c92074ad1a57a3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0303dc16d6cf4dae9095d1036d0c20cbbbb9baaf3ec586b4021bfb34e8c4fa61"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "766769555a0eb4a42a606f20d24fb771759fea8d79e2e2906a6a5c5d7d94afe9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3d792104b51f6dbda337859028044e1f71781504f3a89fec5510f10e7adfb2ec"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "09094d448c309cd6700bec82f426319fd3b71ddae79e5693abf097ac0a04408d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bd2c00b1004f76bb82f16f5b21de463866846f7b4ad66ed797eb98e71412b096"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3aa21c092a4e9906d358926b307446b07c493c3d9d854b826a08a044a0b3dddf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9747f6816243a6ebc17e99234ebfb9ad94cced4c80e257cc63058b75e64a38d3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e2d8997cf1cf79946d9b7b9c364426275d5997b08d907ff77c470e2e4e67b0c4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "084ca4447544149d171efef8705019c6022553e953fa9fcc04a8e84e2c9e6657"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          2,
+          15,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "767b24ce90c9a57917ebd09f592763b2eb7d40aea93670145f182c6eca403a91"
+      }
+    ]
+  },
+  "hero-walk-down": {
+    "kind": "animation",
+    "count": 5,
+    "usage": {
+      "type": "usd",
+      "usd": 0.015771057625611623
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2c30b7f2daa66a49f12ae7580f175abd8922db655ace39c47c15fe308d8b16ae"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          1,
+          14,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f3130f587634882173960b3b8d6fdf84efdcd57f356edba835ecab5cae75c3e0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bc54c22bb1a2d5fcf33a9fb5f959ad6598367b93e7117c154db3de9b6032b873"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4e18db6931b32d41a3e165db47afea100b140e91d0293405472faf078442d238"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cac172bca095c20887eb7a09ffb8418f954174cce59b4dd8a52bc6bde95ea29b"
+      }
+    ]
+  },
+  "shield": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08113879028956096
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dc5bda250655d686bbf5a942681115528e9bb257948ebe018e931eaf156a610b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "62a3471b5a2e5f6a0a1b641b744ebc9a1727d751fd04eb20c91f12a4fff91db2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a0bdc71b0e4d94fcd779c6027010328eddb7413a8034947e9237c428643c0e51"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d9e3710d60cf5cc8c8965487a4bb832001850c731d7aae5c12c44033df63a1be"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9abac58a8cffc53b182ad9c856b560a50a9600069efcd20f7a1a24a5d5c0aac1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "707b0385c172b5774ad78443fdb77bbff3e4e1664cf8d327052b612b4dd4a039"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d7a84159c2e0c4fab9e67e7d26d0f49022686fcaa2b91047e91f51de26195c7a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "862940329065c5107ea42d47bcaac606c04fc53a95d7011d78cf8367080e6216"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d8ca4df11691897221e356bb8e58756304bba1e0b7a3fa63d851daf28d7bf2d9"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0da596fb5fe3e0c6b9012dea2a28ad12947bb3ec5cfdcfe663be5e0dffd7af30"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b16e9bded2f0ed86c4fc4404a4d0f080fbda61022a585d40ed677d901d1b6157"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e152d9e0c9475671d3e5dfd99d85ca2d2df20930c510be56d386c092c20233ab"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "48c8a44fea6906abc7b0f49b83f65d1beceea088fff589939e639b1a2abf6b19"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6d16427df7152cca6a5fd537a5b191f7dbde8f95a4eee0291440807e07164975"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "22e091c6b09a857da1e29fee3458ac6456eca0147788124cb624837ec30f2b98"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4978c44394af2fc79ec69f9e25c00eead52210c1aff08db4c7073f0bf8fc68f2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "af3015d19cec77e6e04ba21d8356276e17b607b70c870f96164c52aca1fb1c93"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3dc1f20cd6f12dc92799f95aa62e994c9b74248ca6a9c7ebd26f5246f476f18b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "629eb5e707af64a4e8ec98d95a05057337a31ed91c95d434faf14bdc2ea3d5e2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0857140fc30d9ccb33850da72bc8d45e4b2ae2db329b0471e14483002539c2b0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b2808ad08a9806c7544b7538eb008f9c61374ce47e10ca1a48b7b3196596e338"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0eccf6aba6ecc7ad801951d757af75356d41628ff4a25cfaf801dbfb60473227"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e5fc192af5c9cd6c38c48bc6c179a91ee1961507d82b5657bbcc99d565ab8384"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "35f12d9439934bad74680d721c75f75c09e39ca4358a09b578c3fa169571a147"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bc65f4ef55ae4a0936c0e32c19500f737246e270dd0bd422b35c0f0c7a1cc7e4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "25adfe7e053327af58988b6a7fccd87c0c4713af1f8de78abb2dc15a803886c4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5c3e973d5b603d4d67f4496df3c27f93d80c5370b9d75f547c5ca5c24a918cc0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8b18d37b10c99ece6d611cc66bb244e542cf9ebb782be7be6f924fd598cb5db1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e288db5d424c296010bc789174e76a304ab11a5de57746656c91ed7e51ab4af3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7e28684d5f551fcd58e36c1d0c5b5e7a87a6bc6c2fd61eb6495539862f1eb9f5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f4f8776f00c9c573774036a256719d91bc78c1b857e13c39bdd479e0f57e2a98"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "57af2efb929b20a63ab669c5364867152f8a074b5bf1c5df8d49891eb8e1e5fa"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "45c4a46933b280b49542a5b6a14b16b043cd0c6108a238e889051d376e6c91fe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "77bfb5664b4ac83ee0cfcbded0bbca4da4568ed7fc919733f1f835eb941745d5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a5f393c326f13a668f12d1d3f40dafba1ab6065491f4061e009b7495c413ec53"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "691e329ad420048119241970053be09da4a27c2dc2310a4022e1de6f4608698d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8b8daba497529aa8e166c79322b81bb6ae282807dace3d6059d59e74294116a8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c50014889e4b223bfe9356108f3247854555ce24fbdd5a4f12def4fbfb7c23d8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          13
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "219dc65a614297a5bd9f7f6ae29dcb324a24234fc82bb3d3fef5ce49534433d1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aa21cee998d58515d224e9867b55d2488486bc0d14acf4277f17f5601a40e104"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a9ad8880ebce74c02e5614bb6951b691441855feca7f309336aa8479190c0050"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "03e2f818aa6830047a4c1e1b4f5b8eef2f372231acbd39d1064e93e191638b10"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "821f7a31937ac8ba1f21454bc27d84a850d315e531659511c831b38c03d9e810"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "435c48ecb05214c1e9472ffcdf74ef037d7c26a4241854b290ecbb6625738796"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          13,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0c331ed90d4c381c46860c164f1b1f0b73ca92e96de9c073981c43ca53ec9db0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d0291a165d4abe395458bad23b91db787d779371ef521e3c217a25a479d3ad2b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f1e746848952a00cb335de1a2d0406f759b2cae7037d5dbdfc40e811078214bf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "520dbd91ea8390ec4d2dce68791058faf5eb91e74567edb91bf91fc3704d7881"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3baf8e2723e2c860c05eff6147374ff75451c12aec04c1c5b1b3d5fb23183e62"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6a803320af2074d9bc369917b8b2a7013eae794f582ec9468875be0ba71d2e40"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          11,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "772a65b6f7b3f733ac66aad414aafe1e90b44148b897b47ef969e3f942d955ec"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6f1d90245d626953adafe205e03997a058c7b7b06ff846ee27bd4ef1eeb7e721"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4bb3efa38f52252d25dfac8c3548626366b41dde683a2f11976e090d9561966a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7334a31db7831ffcf92c542b35cdc35cae567b2c8f75d88ec22a900ac1925553"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "eda094d54ca3ed61331bcfe7de51e45745537bdd23665c5dacc23088d562cd0c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "30a29829ba11e1f973dc04f2534a5332c38c884850101246aa07c8c8e9aded84"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          5,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ccbb0a549a7f6a21c1d87a354ee802478ebdb501386e7d94e21934bb4a590c0c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "db7d78f03129126d40734c3c2c71028d42efc3a6faac5e5a0ea3386c5944ae1f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          13,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c591c7c11b407d42970280ecaff54225b9608d233e5c6e55038a934bd0619d3e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "eb73d49f6b0380a3019c1be881e87440ffde4272972d4cc8ef543a71dd4f1dbc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ccc7218cb7a68417101f045ca4f0bbce9f9ec20179aa26b5dc97a6ec66c3a1ab"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          3,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6e75d92e99c6c9a7919cb9ae3445d85719deb0d51dc889aedff823aa230d8974"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3c62e87f0c716e6d57796127ed730293014e49fbc43293940c77e7748d98c923"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          4,
+          4,
+          12,
+          12
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "74fa4dcfa2f50a12b64026879dcb8b67a1947541e3be3c149f10d5e6a9e60597"
+      }
+    ]
+  },
+  "sign": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08101854538917541
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "13cd6f3a270b400a11d033542cadffaabb7ee796028b24048d9e2bac17c155a8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "afcd38741b70a87806a43ba5d796d807833f8a01e28f001a08276234ad936003"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "29750bbb8b034291c6a31904d8e99b0d7a7d04ef1f0994c2f996389f5b623133"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dc824a8e82dccdebf8ab1e0931adf1930c863e24fbd70998ba02dee2a024283e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e50b5027a5be72e9ab30f929eaaa550e5f7a81894324af5c8554e6682e8f86ec"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a392c04f952579a34549b9aa5a8f03fa6cf682bd785a827c1f76df477db6e80e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dc97e818332fa6bbe1f512ae20ff2c629f4473ecfa44d1a3d37970d96b7bc2b0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1cf10919cb6bf9fc0148f672fb11fa12cda773e61d266d8f9760669d9f309dac"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1fd63b7814b0407fef4a8a7e079249b600b510ae675a005b522beca41a21d9e3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2119cc7b4e1257de52e12fc28024f8eacafbd6a4de4ef07b45a806dba81a8ef5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cf9f472cae8834b3eb91bde24b691203cc749a515db2fa41ed3581b93ab9c1c7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d26e6b8a677f8ee46f53b9ed8cf87636519862dfd340c4121f620b0ea12e8fb5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "39a19ff21106d3417ca669fb6f0b4da41e4a74410839555bc2f3475f73c3d9ee"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bc009e2dfdea18db497be3862eb5c909138da2db24c64a279af3049884f771fe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "08056d219deae5f2ae04c5b39ce8d6e322415708af1a11ef792c2caea4fcaae2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5d0163b2a188c59713781cde5164a0eef7439d8fd9d1aba7791abe7755c24e47"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "25fe6c15ada1f389e8b032158d08b658064d21e4ee435b8241f8d6c348917e96"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9a01790e1fbdea0b7d02c21a9e1b0bc0c4b6ebf458c701d770e7f1b4faed4d65"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "86272c7fa6207a6caae16da6c6916845c46e836106d1d9e96f2f5c81d0be11fa"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "95251cb9f3bc418ea8b1ccaf8094e0a17d861c01af738b226dfb72b5c7e09442"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "47121763b57560b71b3d0dff289f96979a9fb5977c889847286d195e968a924a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e47f00f5995c443656e2ce4463c24964b51ce5f382df37a4dd7db473228af936"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9a01790e1fbdea0b7d02c21a9e1b0bc0c4b6ebf458c701d770e7f1b4faed4d65"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3088a4d634c62075fc5a3792d83835a3cbd7d0eb4b2b3d3cdcac530d8809b817"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dabe746d6979671356caead414ad554ea577e8ed246f9dfa99cceab4282507d5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9b7b6859712bd85b9794bf56797ad6522c362b8aa46fd61e41c175bf9493975a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bc009e2dfdea18db497be3862eb5c909138da2db24c64a279af3049884f771fe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "57c3004de288d5cf8f7d5b7dfc8a33a08f50d9b8b775e67c6d25daac25a1a663"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b78fcb87faf6f434659ee3bdb467f22c0f8979b10ae800829a012fc57253ad9d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6a7a253f6ff8515a0793d8175ff53a084f65388158e5e647baaa5aca2deff665"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9a7d9cfe7a4c4476b85ef2d99a7f92d98b530a0952139c1e0a15c082cab0ea55"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f4ef9fdec57b8923468c2083abc7ed9cb95dd8c3e9a716d7e82e476ed0907c83"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cd2bb300b2b35fe591466167f39ef0e80a56a9e2682e59b25affc2fc32a939f5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ee1375e1c1a75678d35daa9db3d2a803a52670b4b14a15bb15823179b83e3cbf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0d98a387c88c5be5e59760aca6a3fcd5024850427ea3b93cc36d935dfaab30ea"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "893262efb7d403e1e1eb05b458c299793a8f5c49fd5c5c75c8ffbd191c9f8caf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6e298c257ad7d4824d525628dc1a7a8133a4c249e87d315d89c849472c12e030"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6bb05b182b4479d45470cd8c1905d78f18136086c3dedab165acf605746d57d6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b950438afe01af1a787ad561a390b959fc1129cfae74247acbd9ea40a49c1a68"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b77984d38df720ca2e108a6b12504cf2635253ac5021e3a08c907c8da55a6700"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1e323c9c0af49a57a1ff57a0bff86d6d0060aa14bca744809035b702b7c6f476"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e50b5027a5be72e9ab30f929eaaa550e5f7a81894324af5c8554e6682e8f86ec"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4332da6721ffa92e08b3fc92e99c978dfd779a8161c9eeaef8e738c94ce7157a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "45ddbef5f59406a867db6968ec25ec9b0df8cc08093f33cbc9c7849a5f547607"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "eebdbdd693cf1115f8374c55ffa7e69c910134b6a1d1845e9ec76e2f263a5818"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "58c98773168aa21db8b1ac4847b826800e3b6ad75a780010c954ddccc699f3d0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "516508a64e4625b43857c1efc9959ae65685eb365224cfda1552050327a145b1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5827b42c0f0810ea4f8868b9aec52b2da08a40e1ab4132e540d68890c0f774cb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "285d89dc247f8f67eb11c13a97c00be21d1cead4b6a6b8936e80034ce146cf0c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2e0620c9e1b573ebe4d2b0349f0434dea8eff6481a634fc70e233da2b9e78375"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1fd63b7814b0407fef4a8a7e079249b600b510ae675a005b522beca41a21d9e3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "56abcb988ece52f939f864093150623994aeef0e8948e8511c070006dbdc3bcc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6ffd360a74bc839e4ba62e67796f8e44370e58c2305fcb1ccfb93a5e58c4087d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5827b42c0f0810ea4f8868b9aec52b2da08a40e1ab4132e540d68890c0f774cb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b463dcb148bc9ef92caa85d8b9521e8749c9e9b4d94a7235b39202d36fac10a4"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2c87e68c944ee7d27bf92318ebb00bbdc593975135f383f33a862fe9b35f98bc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "91d47711040d752ed80d4d0a06a0e5b709d9f5a58b0984c79b18243ada20cf52"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1ef43d48844c65c959d8ab2861de2527e95e31ef677e98ab7fb802d63a55695c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "10903444c8228aa0df10795c0076626a6512d36ce9309420fa018c0d0bb11dbc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a693c36ad73ed8a7183beca864b0e9edfa7801a742ddfe112d72fafc2fac2353"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "58c98773168aa21db8b1ac4847b826800e3b6ad75a780010c954ddccc699f3d0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "10fd91be1d04874a5fb0a887d019f76a2b0957c88b229267dd2e0f2b4bd49e2b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "66a50ca22c52166e71a2974ecd514eb849849634bc5d87aa50613cb8d3c91224"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          1,
+          13,
+          14
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8497c2f11507430afd6f078d9913b7874a8956e653117420149dc1a659eac776"
+      }
+    ]
+  },
+  "urn": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08106341965993245
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "78830cf7efa7f50405fce15fa7ebb8f7e4c34cccd6f4165fdb56b3005acb06bb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "efd257aa48b55bedb9a6bccc53488b9ca7449587ad029bf9b6622439642d5ee0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a55f1545146ef6cfe458f6f6f9fe8674138925661da534797261404f7f171387"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fc9945bc2e18d8ff23328fb8dba3404ec1c6db82ebade4269b82f25ae55f249f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5ec24fdec4df481fbe9a4d3fc206093193f121a49e8dd3845cece495468bcbad"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "12c57349b41ae55acc5e4d73ef97e4f27396292398435d5960d4d7f2ff72dbbf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8eba626ab37e5e5759dda8123c5cca8509cc88a0df506c3df4707b44e5ac0266"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "73b1ac258911294b44e0baa42513964534d7356bbd4f736d15841cb8a435e4dd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d03cdfae82f04f55bb99405cd609b93c0b3d816ba8d85600f7ce53110b1163a7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "183acde0aa338d655dcefe3938a585202c460730fd7908dc2a7c9bba691831c8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "56b7475342317d7ac216a07a3e3844b9e98e67e34cc41a6db6c26ec7ff6cf6e2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "291fcdc362aa6be30b9c283af5d0dc18d0aff972b305a19ffbd13fae64bf6004"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "63ef6f2efe574224c5941f00b23789a914ac0a1ea7ad7b430bc6a1f00610c647"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0f836caad546f35c3e479a9854181263608af4b31a8177dceb4c2b4c9e23e5d5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fa060e9fa4fa0e355f722224a9ad9ff4df8b6a83832283140d395cdd0dcce5fd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cfec9720a018eab28a7624a4ac4c9e6863f8ee5be1cf5b6714c3015766699403"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b8d7dee0c8ff443cc579579a028b395dd1fd880bbbb74e5ac8ae62348e28b7e8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "498e2aca9fd2875cfc84753787597cd3f5ed16bd121776bb342917289a210c70"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9d058aa6d0511dd741eca5d2474072e8f8db1db2da5396b53a386bbb2bfb98f0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          3,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e3284b4fd278e170847bb77b325a2a57cd2b2b79964f4e260402aa78c29e9cd7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bf6f6e999622316300ee358c1e7eda29b0254a396981db37a708c419434b4d84"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "41052a099b983cb48134463e2f24948fc5dbb876366b381e5b6d5169b90df725"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "69e73622eb0f0af75ef24ae708f1beb1f785d48e90c0c6601fd013a255a07e41"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "418959d99c5c55dbb5431db5fc6a542d76e19ded8b77e47c2519372a3eee5a63"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "edd2150030542d50cefb531aa6f614cfbcfadf92df6a029e1bb9d05e1a5471ef"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "56dece60817c01012a14dea31ce4a57cda6deb7b316306914346949775cd47cc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0a5ed2cd9baaa43f9963cfda061bde262c813402d959ea7405232da8a03af950"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b12c10db3bb1aedbc045e89e5600322f9fcb6856b07e509d546bbed5331c764a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "493712bb4fbc8e70370977e7ba17eb6eaff2e8d5cf4cd7c33179d5e2c102e5fb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0dfb12dc6ea53676ea8d98951cfafeabe8d8762d753e46faa76e9a7ac90b42cf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "814770c2e667bf81b8e562383aa823b7006510c2c6b0a36738fd834dd385f329"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "28db80a7efc6f29acfc3cb28d815b17dc6386ed94746aa5f4f2a6e79862b6565"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f04cd0bc7e469d6cbb94b54ed0aae0ca300314a72e2037fcc3f0f5604813037a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "46e360db501ee54c13ebd5e22a23e8601b0db32e304e42e3375e74dbcb0b066c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          0,
+          13,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "30e894cca560aea8df5495d51e911dbf3a52bcae9ba60e549ffb5c9d89d49c92"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          3,
+          0,
+          13,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6b051e458f7b7eb76a78db53dea66f73fac5105dba3d4ffd62a3715ffd212774"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "24ec018d614f5e5492b5591e130b286c46002565ebd84ccba9b49e55bb5025d7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "53034c1bb5cb0b4719fc25dc3ebc95b8e1751fa87e0ab4815c00fe291d88133e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          0,
+          14,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0aa00d864fd1769908adf3aa515e6c30d2e333a775b41a78b7164dd7d7443662"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "9adaa00793d2de6ab84587e8e58d105dbe4e5c4653eac24b4a1c7de04804530a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f70ee2c7897ced5e9b2bb101583c4c17c408d857a2f33331716ed0c009d7b693"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "341ab90a0c5af28547dca21d0ac8d2be2f35e337a81f5109b889cdf41761be92"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "97ff7473bd1e967722d9dad383bcf69dd64378a0bff7e83911dce15c0a42cd89"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "808694f58d4c85b20e5fa2990da8133c6d60ee0e6670b800c249d15fb16da05f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fbca589972ccc280b42af9e36c6df4d7555e2ea1464185d2010e57115fd52174"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3a78ab2f1c5c4543ce91ced57c463e6db4eb104cc96d34c01600e62e693c51c3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d5e110a47d07df1105de0fc43106fa701f72ad74828c3ed022b92a774ef6e2b5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "357bcb3d0bb97825d77341b7c091f8236ac886aadf54b741d95770d704a58b65"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "317fe2a702294dec3bae1c93278e212d4d4c1b9f8b5eca4af0e7db0699cce455"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0bf7a6380a8478d06128dbe474cf4c559e15e0b2659fc75641a9021847fe9900"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bd4684377f7d09ba4af3629ddf7f7b4b74eaed8952e0c242c9dc4c535eb37931"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aefc7c472ce0f0b82b2d579689904919e98b374c8c6d13f17878e27a395d3d06"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3baf4e535ab638918005a1b48fea52e47cddba46d0ad7b67535fce3f83d36565"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c84d09124148a2c9601d93d06c933a1fb1dcb1c73a69b4fb905ba580ef3c0941"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4fe8cb0350841d5acd599dafd8e131fabfa5dce5facf0bbe8568c728182a41c3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b6c034cd70fe25d51401c7345cea906a8e3068e8dd07c670439dd27cdba7e4b6"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a9b7e3f63fb6f69899865df2c42087301e50eadc82c99228ab8bc7d88c91de85"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c7efe71a443123aa89e25ece0cd754024c83e387cc9a657a3d8f7acc09110afe"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a1eccd69b4d7329dfb63e79f050433e74ee3c2f144a984e94fabd121b69873d5"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "523115328db3c8fc59b7b3ff58297a9dd8750ae62bc42922d2b9de0233f0e233"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          2,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "66ea37fda0a61ab54b9b278f67a3d8400c7b3226fee5612d15bc49979b69b8d2"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "429eccd64d9469790c9849392d5a9c8f03b47fcbf6f46e54f478935027dcc9dd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          16,
+          16
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "63d7bbb34a3c0e36e7bf8f1367c7d32a9b712ac766307ec6c9be6cbd14f3a4d7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4cf3053f6196a2ef527af4843dba12602b0e6611199f7aeb3805e4a1d7403121"
+      }
+    ]
+  },
+  "well": {
+    "kind": "static",
+    "count": 64,
+    "usage": {
+      "type": "usd",
+      "usd": 0.08146221494674682
+    },
+    "frames": [
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "360a9946addec02a8b48bcf71254b66c704f0a8d86b42203acf6c6542c6ef944"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "82589ab4212a84ff705fd002ecc04046981f86a46922fdb204642c0d082d9053"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "216ced6fe9eb70b1cd0d5a2830aa12fbecafd79d2cb835c1cce4af0b09dbe900"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fad3702af9b019f0fca47d7e71065ac58fa07fbe3d602a988cd92e741ee50923"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fa1a03ee2a19d338c04d57072e0fb87940da24068d9b61d20c4865dcf5102d4d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b0851c692a8fd19b91180529cbc27c89fa91db90e12d677dc6c135669747830c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "528b1575f1c50e352feff4892464632041c61fcec62a15dea01f3aed52b666bf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dd954cd85b6cd402ae8dcbf59436dc8797c4415d325eeaa5138eccbd870370dd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "3b9fb333873edba2444e3590d817f4eb79f8e82c7db333a77a687f53bb1d36db"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7b4a27030bf7692e3ff67ae706ccf872ad954bb6baa1efc7a8ebce6a50e55356"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "578564c15c86c8feb36529387c00498151cc47c349a2741ca91bb1e17b79d8e3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "222aba731c060f22680cdd4c38ba3906de019389eaaea1c301496f8deb7b81cf"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "729f4a71201beb1ae6e0bc238f0aa066917387196cf575eb5e8cbaa8ba041041"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7e66ed74baceeea7765bd6db4a3d82191fe8ccc0cdcb249dd9a0caed2ea24792"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e249eab4e9773c28ce626ba7a2b844037f6364ee47c13f03132f1537c8a20244"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "25efec1f45331bcbb85b6ae79d0c0c534a4efbc59ee48b6dc08a06f32ba15c6f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7b6a3fbb68be44f95038ed5488af779dd19fe91e4ae7caccb6e92b7ff10ba3ae"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "20cc22b56ef053b909ff0ffe74f88e918fa60b7df0dddc06a95e74c980ceb969"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a45e83576786d811e354cf7006ccdc0a44471d919810a50d8a442015d417c191"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0c2802148ec6f4432ab82336dc13071955ddd69e17d24634cabd8b938851ec78"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "52b1c0aea0556d7afb157fbb2c78beec24f95d1b1d09aaaf38bd076343cafd94"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e8110c1777c5eca1eb19687276ad7da6904be32e8a11d30ef0692e8d09d60564"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "a5c704d7f58775b7a4337af1231c373c79f345f1a0ec6b0ee4834fd68fbe9138"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "34553c29e8674ebe7d07be9cdf39edab2cd4a69bef1b26f653dfb514dda84b7e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "69a6cde466abe8da7bb7e3f57ca5b42d14f6fc6cb3b36ff0558b58ea237acc6e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "d85c9c1d0d048d7cf96c846e7c8f2d880982b974fd0c230af6d8abae6ab6dc69"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "5351d699f2227c235820e52d5884050cf96bc4a37b99da200b5501403ab079e8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fde0fdf67bef50bbf3b478ab115bf36f4fddadccc2c1f6b903aea451a0f12e1a"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aa730740ec143500ea7e7eac170fd89232fa2f5e1bc92c8579adfc4c0f6cfea7"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "141389564ef30fbbfae2f9326f306961de9269ca386103fc97579c84e732f4cb"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7918258636380ae843b653bc7ccc1e1c092e420ba0a7268c83ffe343281801f1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "8df352c59dbf9bb6eb014fab422b06206e2fdcd20dc56d20b72dad8231659a8b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "c71b55afd541ce38fc8becfaae82d8c58fdbd6d8cf60977354c36680ea61174b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "af5cdfa6fbde08f70a8144d6e592515f5e9990a5928170fdf26fc557f8fe94a8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2739f2585cb4df5f0f4b4e1314d259962e0c899591ea8aed277443de2c187c7f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "6d87a5bf75a36789520e9b57eec59ac799b8b381bbff45816e6551fcb342ad9f"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "17275869be53de62837e1d460ec563fdf992854f8b3d3dd590ac567d0d1eab31"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e3b958d617a7cea7bc9db2d0ad9ab92947a153ea7b055630c680d232c6fb3698"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "76e4b2f1697ab304fe89fcbfdae2e10716987eb13246b366b747e31d65a0a722"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "053b013e530511e001207aef04bc9d265b0f14a3d77f77b3e430329d49eba3c1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f0897c758e0b2c8101f6dc6debdbc2300fc52b6e6627de1e0709adc475ff1159"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "10d235464567166c12c6dc55d460302207ba7d1eabe7fd28ab2f9527d3d16de3"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "0a1d13e0f46dc382c75c79f44cff02c6e512573b4b63751175cca0d7eb669da1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "81ed1aea106b29133ac7ee8462a28a3383cd0c36a38a1cf41e7a74296130d9cc"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "aae15dda1e7c2432e7c739693c4ef455d0eea83c9f634c4f0f77e6ffbda9c230"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7c608b9827579b44cc0f29da62620e2eac1dd0ccb7d118be2ea7618c193bb092"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "f6fee126ef3f91b4c4c722929d007118117e3fff82c845a42dd4d360e7254c60"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4cf5dd339385279a2f90b61b619da7bec914f15cdccdd69369ba455e93c8fb4b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "fe5e8e164e313ea396aebcc9ca3a94a6694de9a27a8a61751ead3b6829681d8d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          0,
+          0,
+          16,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "1fa78aff8477211df249c1f2529de41b59f168a0bd2b2faac1c1164631a04da8"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "4d2038613bd1c9575b698531f610eef5ccf668110805f5e531e0c129a3990d2b"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 4,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "e862c68bfa9045232c07e37231cde24c62964588fe75404074ce4e2e373d7aac"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "b9f9f69ce0074b1723e0f8e1abb1b8c36390821b6f5b72ac91ec934cfe57f6b0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ac8cc7e970bf6e10b3c6366ac0e6f36c01cdd1b3e6433cc3cf22a0a3a249bc35"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "de8b1d92410e2486c650be385c28c83acb41b24615da29fcfad0c90f0714529d"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "edab2649611c00d5545dfc650aa51eceafc2a15128281b0c184080a64fe25205"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "dec2064f49123a39909407f6570a25a730b80406f0ab3c0d39d366d91cb4e7f1"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "7d7277894193713876ef24011365ff4b5101cb955f916febda5d53b46ef07082"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          16
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "619f170d7a905fc998d8883989f2ba5188db36bfe62b8f6bf68129e89fba5abd"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          0,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "2009679b4a5d5e633f112b34f197c32c54f6403e43550094b2094187daaa46f0"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 2,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "bb0a4a04edf8150738b5d1d4655d1012d46278a5d3c0cb312a607d96e1ef337e"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "ee5f8c0adfedb77112b15f03394fd346d9b1e9b96d1ae58b505bb0dca9784451"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "cd9d2f58a30f2612b51e681093fba270ad1d7453b5283b4a68778b8cadd2cb0c"
+      },
+      {
+        "size": [
+          16,
+          16
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "colors": 3,
+        "off_palette": 0,
+        "partial_alpha": 0,
+        "sha256": "23b1bab3e540c9c8c409201f0d2cbd3e0f9074672f8264939262dde33fb531fd"
+      }
+    ]
+  }
+}

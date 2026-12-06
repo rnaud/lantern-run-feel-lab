@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "checks": [
+    "Review animation pauses and steps a frame",
+    "Review gallery fits 390px width",
+    "All three live art modes switch without altering gameplay state",
+    "Four enemy directions animate, stop cleanly, hide when carried/hidden, and do not mutate entities",
+    "Seven prop replacements and four item rewards render; hero and unconverted enemies preserve reference fallback",
+    "Live Octorok encounter advances and accepts sword input with the new skin"
+  ],
+  "fixture": {
+    "results": [
+      {
+        "facing": "down",
+        "animated": true,
+        "idleStable": true,
+        "replaced": true,
+        "hidden": true,
+        "carried": true,
+        "noMutation": true
+      },
+      {
+        "facing": "right",
+        "animated": true,
+        "idleStable": true,
+        "replaced": true,
+        "hidden": true,
+        "carried": true,
+        "noMutation": true
+      },
+      {
+        "facing": "up",
+        "animated": true,
+        "idleStable": true,
+        "replaced": true,
+        "hidden": true,
+        "carried": true,
+        "noMutation": true
+      },
+      {
+        "facing": "left",
+        "animated": true,
+        "idleStable": true,
+        "replaced": true,
+        "hidden": true,
+        "carried": true,
+        "noMutation": true
+      }
+    ],
+    "fallback": {
+      "hero": true,
+      "moblin": true
+    },
+    "props": [
+      {
+        "type": "tree",
+        "replaced": true
+      },
+      {
+        "type": "bush",
+        "replaced": true
+      },
+      {
+        "type": "rock",
+        "replaced": true
+      },
+      {
+        "type": "sign",
+        "replaced": true
+      },
+      {
+        "type": "well",
+        "replaced": true
+      },
+      {
+        "type": "flowers",
+        "replaced": true
+      },
+      {
+        "type": "urn",
+        "replaced": true
+      }
+    ],
+    "items": [
+      {
+        "id": "bombs",
+        "visible": true
+      },
+      {
+        "id": "shield",
+        "visible": true
+      },
+      {
+        "id": "feather",
+        "visible": true
+      },
+      {
+        "id": "heart",
+        "visible": true
+      }
+    ]
+  },
+  "limits": [
+    "Headless desktop Chrome and emulated 390px viewport",
+    "No full quest playthrough or hardware GBC validation"
+  ]
+}

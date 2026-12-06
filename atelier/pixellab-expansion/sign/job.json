@@ -1,0 +1,14 @@
+{
+  "endpoint": "/generate-with-style-v2",
+  "kind": "static",
+  "size": [
+    16,
+    16
+  ],
+  "palette": [
+    "#000000",
+    "#733121",
+    "#ce7321",
+    "#ffff8c"
+  ]
+}

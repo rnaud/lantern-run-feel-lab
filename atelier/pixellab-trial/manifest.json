@@ -1,0 +1,94 @@
+{
+  "endpoint": "https://api.pixellab.ai/v2/generate-with-style-v2",
+  "source": "../../world/reference (Nintendo LADX reference pixels; see its README for provenance)",
+  "assets": [
+    {
+      "asset": "bush",
+      "size": [
+        16,
+        16
+      ],
+      "palette": [
+        "#000000",
+        "#084a29",
+        "#21b54a"
+      ],
+      "description": "A small round leafy shrub with a new leaf arrangement, a cuttable overworld bush. Match the reference footprint and leaf-cluster size.",
+      "seed": 20261206
+    },
+    {
+      "asset": "tree",
+      "size": [
+        32,
+        32
+      ],
+      "palette": [
+        "#000000",
+        "#084a29",
+        "#21b54a",
+        "#733121",
+        "#ce7321",
+        "#ffff8c"
+      ],
+      "description": "A round-canopy deciduous overworld tree with a short visible trunk and a new arrangement of foliage clusters. Match the reference canopy-to-trunk proportions and footprint.",
+      "seed": 20261207
+    },
+    {
+      "asset": "rock",
+      "size": [
+        16,
+        16
+      ],
+      "palette": [
+        "#000000",
+        "#3a1952",
+        "#9c7ba5"
+      ],
+      "description": "A small angular liftable overworld stone with a slightly different faceted silhouette. Match the reference scale and shading economy.",
+      "seed": 20261208
+    },
+    {
+      "asset": "chest",
+      "size": [
+        16,
+        16
+      ],
+      "palette": [
+        "#000000",
+        "#420021",
+        "#bd0029",
+        "#ffff8c"
+      ],
+      "description": "A closed wooden treasure chest with a metal clasp and a subtly different lid design. Match the reference perspective, proportions and footprint.",
+      "seed": 20261209
+    },
+    {
+      "asset": "enemy",
+      "size": [
+        16,
+        16
+      ],
+      "palette": [
+        "#000000",
+        "#ff0829",
+        "#ffbd8c"
+      ],
+      "description": "A small round red woodland monster facing south, with two eyes, a short snout and four short feet. A new enemy design matching the reference body proportions and pixel-cluster scale. Single idle pose.",
+      "seed": 20261210
+    },
+    {
+      "asset": "hero",
+      "size": [
+        16,
+        16
+      ],
+      "palette": [
+        "#000000",
+        "#10ad42",
+        "#ffbd8c"
+      ],
+      "description": "A small adventurer facing south, wearing a green hood and tunic, with a visible face and two short boots. A new hero design matching the reference head-to-body proportions and footprint. Single standing idle pose, empty hands.",
+      "seed": 20261211
+    }
+  ]
+}

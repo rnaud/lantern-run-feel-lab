@@ -1,0 +1,13 @@
+{
+  "endpoint": "/rotate",
+  "kind": "direction",
+  "size": [
+    16,
+    16
+  ],
+  "palette": [
+    "#000000",
+    "#ff0829",
+    "#ffbd8c"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "bush": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small round leafy shrub with a new leaf arrangement, a cuttable overworld bush. Match the reference footprint and leaf-cluster size.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#084a29",
+          "#21b54a"
+        ],
+        "name": "LADX bush reference colors",
+        "max_colors": 3
+      },
+      "seed": 20261206
+    }
+  },
+  "chest": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A closed wooden treasure chest with a metal clasp and a subtly different lid design. Match the reference perspective, proportions and footprint.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#420021",
+          "#bd0029",
+          "#ffff8c"
+        ],
+        "name": "LADX chest reference colors",
+        "max_colors": 4
+      },
+      "seed": 20261209
+    }
+  },
+  "enemy": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 16,
+          "height": 16
+        },
+        {
+          "image": {
+            "file": "reference-1.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small round red woodland monster facing south, with two eyes, a short snout and four short feet. A new enemy design matching the reference body proportions and pixel-cluster scale. Single idle pose.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#ff0829",
+          "#ffbd8c"
+        ],
+        "name": "LADX enemy reference colors",
+        "max_colors": 3
+      },
+      "seed": 20261210
+    }
+  },
+  "hero": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 16,
+          "height": 16
+        },
+        {
+          "image": {
+            "file": "reference-1.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small adventurer facing south, wearing a green hood and tunic, with a visible face and two short boots. A new hero design matching the reference head-to-body proportions and footprint. Single standing idle pose, empty hands.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#10ad42",
+          "#ffbd8c"
+        ],
+        "name": "LADX hero reference colors",
+        "max_colors": 3
+      },
+      "seed": 20261211
+    }
+  },
+  "rock": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small angular liftable overworld stone with a slightly different faceted silhouette. Match the reference scale and shading economy.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#3a1952",
+          "#9c7ba5"
+        ],
+        "name": "LADX rock reference colors",
+        "max_colors": 3
+      },
+      "seed": 20261208
+    }
+  },
+  "tree": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference-0.png"
+          },
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "description": "A round-canopy deciduous overworld tree with a short visible trunk and a new arrangement of foliage clusters. Match the reference canopy-to-trunk proportions and footprint.",
+      "style_description": "Match these native Game Boy Color reference pixels: identical pixel density, near-black one-pixel outlines, compact connected highlight and shadow clusters, same top-down adventure perspective. Hard pixel edges, no antialiasing, no gradients, no extra detail, no cast shadow or ground.",
+      "no_background": true,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#084a29",
+          "#21b54a",
+          "#733121",
+          "#ce7321",
+          "#ffff8c"
+        ],
+        "name": "LADX tree reference colors",
+        "max_colors": 6
+      },
+      "seed": 20261207
+    }
+  }
+}

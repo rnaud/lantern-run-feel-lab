@@ -1,0 +1,324 @@
+{
+  "bombs": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small round bomb with a short curved fuse, inventory icon. Match the reference size and compact silhouette.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120604,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#0000ff",
+          "#73adff"
+        ],
+        "max_colors": 3
+      }
+    }
+  },
+  "enemy-right": {
+    "endpoint": "/rotate",
+    "request": {
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "from_image": {
+        "file": "reference.png"
+      },
+      "color_image": {
+        "file": "reference.png"
+      },
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south",
+      "to_direction": "east",
+      "direction_change": 90,
+      "image_guidance_scale": 3,
+      "seed": 2026120650
+    }
+  },
+  "enemy-up": {
+    "endpoint": "/rotate",
+    "request": {
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "from_image": {
+        "file": "reference.png"
+      },
+      "color_image": {
+        "file": "reference.png"
+      },
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south",
+      "to_direction": "north",
+      "direction_change": 180,
+      "image_guidance_scale": 3,
+      "seed": 2026120651
+    }
+  },
+  "enemy-walk-down": {
+    "endpoint": "/animate-with-text-v3",
+    "request": {
+      "first_frame": {
+        "file": "reference.png"
+      },
+      "last_frame": {
+        "file": "reference.png"
+      },
+      "action": "Walk in place facing south throughout. A short seamless four-frame stepping cycle with alternating feet. Keep the body centered and the feet on the same ground line, with at most one pixel of vertical bob. Preserve the exact character, proportions, outline, three-color palette and native pixel scale. No turning, stretching, translation, effects or shadow.",
+      "frame_count": 4,
+      "seed": 2026120620,
+      "no_background": true,
+      "enhance_prompt": false,
+      "drift_threshold": 0
+    }
+  },
+  "enemy-walk-right": {
+    "endpoint": "/animate-with-text-v3",
+    "request": {
+      "first_frame": {
+        "file": "reference.png"
+      },
+      "last_frame": {
+        "file": "reference.png"
+      },
+      "action": "Walk in place facing east (right) throughout. Short seamless four-frame stepping cycle. Alternate the small feet, keep the head and body silhouette stable and centered, feet on the same ground line. Preserve exact proportions, native pixel size, three-color palette. No turning, stretching, translation, shadow or effects.",
+      "frame_count": 4,
+      "seed": 2026120670,
+      "no_background": true,
+      "enhance_prompt": false,
+      "drift_threshold": 0
+    }
+  },
+  "enemy-walk-up": {
+    "endpoint": "/animate-with-text-v3",
+    "request": {
+      "first_frame": {
+        "file": "reference.png"
+      },
+      "last_frame": {
+        "file": "reference.png"
+      },
+      "action": "Walk in place facing north (away from camera) throughout. Short seamless four-frame stepping cycle. Alternate the small feet, keep the head and body silhouette stable and centered, feet on the same ground line. Preserve exact proportions, native pixel size, three-color palette. No turning, stretching, translation, shadow or effects.",
+      "frame_count": 4,
+      "seed": 2026120671,
+      "no_background": true,
+      "enhance_prompt": false,
+      "drift_threshold": 0
+    }
+  },
+  "feather": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A single curved magic feather with a visible shaft, inventory icon. Preserve the narrow silhouette and reference size.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120606,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#084a29",
+          "#21b54a"
+        ],
+        "max_colors": 3
+      }
+    }
+  },
+  "flowers": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A tiny patch of three meadow flowers, with short green stems and pale petals. Match the reference sparse arrangement and footprint.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120602,
+      "target_palette": {
+        "colors": [
+          "#316b29",
+          "#ffff8c"
+        ],
+        "max_colors": 2
+      }
+    }
+  },
+  "heart": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A heart-shaped collectible with two rounded lobes and a pointed bottom. Match the reference footprint and bold outline. No surrounding decoration.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120607,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#de0000",
+          "#ffb531"
+        ],
+        "max_colors": 3
+      }
+    }
+  },
+  "hero-walk-down": {
+    "endpoint": "/animate-with-text-v3",
+    "request": {
+      "first_frame": {
+        "file": "reference.png"
+      },
+      "last_frame": {
+        "file": "reference.png"
+      },
+      "action": "Walk in place facing south throughout. A short seamless four-frame stepping cycle with alternating feet. Keep the body centered and the feet on the same ground line, with at most one pixel of vertical bob. Preserve the exact character, proportions, outline, three-color palette and native pixel scale. No turning, stretching, translation, effects or shadow.",
+      "frame_count": 4,
+      "seed": 2026120621,
+      "no_background": true,
+      "enhance_prompt": false,
+      "drift_threshold": 0
+    }
+  },
+  "shield": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small wooden shield with a metal rim and central boss, inventory icon. Match the reference size and angle.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120605,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#0000ff",
+          "#73adff"
+        ],
+        "max_colors": 3
+      }
+    }
+  },
+  "sign": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small wooden signboard on a single short post, with two short dark writing marks. Match the reference size, perspective and outline. No readable text.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120600,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#733121",
+          "#ce7321",
+          "#ffff8c"
+        ],
+        "max_colors": 4
+      }
+    }
+  },
+  "urn": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small liftable ceramic dungeon pot, a rounded body, narrow neck and clearly open rim. Match the reference proportions and perspective.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120603,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#733121",
+          "#bd945a",
+          "#ce7321"
+        ],
+        "max_colors": 4
+      }
+    }
+  },
+  "well": {
+    "endpoint": "/generate-with-style-v2",
+    "request": {
+      "style_images": [
+        {
+          "image": {
+            "file": "reference.png"
+          },
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "description": "A small round stone well with a clearly visible dark opening and a thick rim. Preserve the reference footprint and top-down viewing angle.",
+      "style_description": "Native Game Boy Color pixels. Match reference pixel density, near-black single-pixel outlines, connected highlights and shadows, sparse detail and three-quarter top-down perspective. No antialiasing, gradients, floor or shadow. Same on-screen scale.",
+      "no_background": true,
+      "seed": 2026120601,
+      "target_palette": {
+        "colors": [
+          "#000000",
+          "#3a1952",
+          "#9c7ba5",
+          "#ffff8c"
+        ],
+        "max_colors": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "passed": true,
+  "sprites": {
+    "tree": {
+      "size": [
+        32,
+        32
+      ],
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "colors": 6,
+      "sha256": "e1cd436abda19d24585d579462361a8185055dd8c544e68c020ca08f165622a2"
+    },
+    "bush": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "colors": 3,
+      "sha256": "47415477024080873eb5d56d4cf31d0cd2fe39a9f337b93fbd96ab859e79d842"
+    },
+    "rock": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        16,
+        16
+      ],
+      "colors": 3,
+      "sha256": "e91151fd0d678aa95ff52a4b724f35f359ee30c92168ebf1bb392658ba373949"
+    },
+    "sign": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        3,
+        1,
+        13,
+        14
+      ],
+      "colors": 3,
+      "sha256": "dc824a8e82dccdebf8ab1e0931adf1930c863e24fbd70998ba02dee2a024283e"
+    },
+    "well": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "colors": 3,
+      "sha256": "216ced6fe9eb70b1cd0d5a2830aa12fbecafd79d2cb835c1cce4af0b09dbe900"
+    },
+    "flowers": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "colors": 2,
+      "sha256": "8565de37471785187c2e2ff67f19c931e312ab1fb7bd4de10e40683da47e7cd2"
+    },
+    "urn": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        0,
+        16,
+        16
+      ],
+      "colors": 4,
+      "sha256": "73b1ac258911294b44e0baa42513964534d7356bbd4f736d15841cb8a435e4dd"
+    },
+    "item-bombs": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        3,
+        1,
+        13,
+        14
+      ],
+      "colors": 3,
+      "sha256": "09be820814fe6ec2ef25a60d3cf9a7ff5cfb5017e6c50b6aed586231df8ff808"
+    },
+    "item-shield": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        4,
+        3,
+        12,
+        12
+      ],
+      "colors": 3,
+      "sha256": "5c3e973d5b603d4d67f4496df3c27f93d80c5370b9d75f547c5ca5c24a918cc0"
+    },
+    "item-feather": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "colors": 3,
+      "sha256": "5d8570a49d22c92d97e8d337fcbe63dbca369ba7d2f1e8be86ddebbe887c7ce7"
+    },
+    "item-heart": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        2,
+        15,
+        14
+      ],
+      "colors": 3,
+      "sha256": "ed4bb7c2a8ad8a9763b2f9f76fbd97e7a116256d351e57773643701c71bffdbe"
+    },
+    "octorok-down-0": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        0,
+        1,
+        16,
+        15
+      ],
+      "colors": 3,
+      "sha256": "bfe21acf96957144ec327b050f91cc5d7fddcc250d3f324d70806df96d28914f"
+    },
+    "octorok-down-1": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "colors": 3,
+      "sha256": "e178fdcc8518f2084b965754453685cb1c3d386e7e1ea9765856e6112df4dc4b"
+    },
+    "octorok-right-0": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        3,
+        1,
+        15,
+        15
+      ],
+      "colors": 3,
+      "sha256": "e3634cc599ac0ad3d9f03c1440fe3b03ddf906213cff4d978c5d667e53ab8008"
+    },
+    "octorok-right-1": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        2,
+        1,
+        15,
+        15
+      ],
+      "colors": 3,
+      "sha256": "f7a8312267232f20c0a21ef3936e7e2887072219c3b358d6df88cd9160acf57e"
+    },
+    "octorok-up-0": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        0,
+        1,
+        16,
+        15
+      ],
+      "colors": 2,
+      "sha256": "fe9e5d2564de39d5feba15dfa0649a5f449e3a368e1e3b7d478105a193867b17"
+    },
+    "octorok-up-1": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "colors": 2,
+      "sha256": "86af4eb8e61e25c5825a74090858d395b78c3e177cf403673850214f55b6ce1a"
+    },
+    "octorok-left-0": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        13,
+        15
+      ],
+      "colors": 3,
+      "sha256": "53ec4be6d68bd03e99f0bdf37b39cc39f9423945a0c93fa3a5d83f3ef34fa53d"
+    },
+    "octorok-left-1": {
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        1,
+        14,
+        15
+      ],
+      "colors": 3,
+      "sha256": "5710e82983e9e118e6e05a27ff528bfbea78348db61de3c17885119489887aef"
+    }
+  },
+  "provenance": {
+    "tree": {
+      "source": "pixellab-trial/tree/candidates/03.png",
+      "candidate": 3,
+      "local_edits": []
+    },
+    "bush": {
+      "source": "pixellab-trial/bush/candidates/08.png",
+      "candidate": 8,
+      "local_edits": []
+    },
+    "rock": {
+      "source": "pixellab-trial/rock/candidates/25.png",
+      "candidate": 25,
+      "local_edits": []
+    },
+    "sign": {
+      "source": "pixellab-expansion/sign/candidates/03.png",
+      "candidate": 3,
+      "local_edits": []
+    },
+    "well": {
+      "source": "pixellab-expansion/well/candidates/02.png",
+      "candidate": 2,
+      "local_edits": []
+    },
+    "flowers": {
+      "source": "pixellab-expansion/flowers/candidates/01.png",
+      "candidate": 1,
+      "local_edits": []
+    },
+    "urn": {
+      "source": "pixellab-expansion/urn/candidates/07.png",
+      "candidate": 7,
+      "local_edits": []
+    },
+    "item-bombs": {
+      "source": "pixellab-expansion/bombs/candidates/00.png",
+      "candidate": 0,
+      "local_edits": []
+    },
+    "item-shield": {
+      "source": "pixellab-expansion/shield/candidates/26.png",
+      "candidate": 26,
+      "local_edits": []
+    },
+    "item-feather": {
+      "source": "pixellab-expansion/feather/candidates/16.png",
+      "candidate": 16,
+      "local_edits": []
+    },
+    "item-heart": {
+      "source": "pixellab-expansion/heart/candidates/00.png",
+      "candidate": 0,
+      "local_edits": []
+    },
+    "octorok-down-0": {
+      "source": "enemy-walk-down/frames/00.png",
+      "frame": 0,
+      "local_edits": []
+    },
+    "octorok-down-1": {
+      "source": "enemy-walk-down/frames/03.png",
+      "frame": 3,
+      "local_edits": []
+    },
+    "octorok-right-0": {
+      "source": "enemy-walk-right/frames/00.png",
+      "frame": 0,
+      "local_edits": []
+    },
+    "octorok-right-1": {
+      "source": "enemy-walk-right/frames/01.png",
+      "frame": 1,
+      "local_edits": []
+    },
+    "octorok-up-0": {
+      "source": "enemy-walk-up/frames/00.png",
+      "frame": 0,
+      "local_edits": []
+    },
+    "octorok-up-1": {
+      "source": "enemy-walk-up/frames/03.png",
+      "frame": 3,
+      "local_edits": []
+    },
+    "octorok-left-0": {
+      "source": "octorok-right-0",
+      "local_edits": [
+        "horizontal mirror; symmetric enemy"
+      ]
+    },
+    "octorok-left-1": {
+      "source": "octorok-right-1",
+      "local_edits": [
+        "horizontal mirror; symmetric enemy"
+      ]
+    }
+  },
+  "limits": [
+    "No GBC hardware tile-palette certification",
+    "Visual approval remains subjective",
+    "Hero is preview-only"
+  ]
+}

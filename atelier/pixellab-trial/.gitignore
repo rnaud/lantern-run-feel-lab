@@ -1,0 +1,8 @@
+# Local API receipts and duplicate generation intermediates.
+**/request.json
+**/submission.json
+**/response.json
+**/original-*.png
+**/raw-*.png
+summary.json
+__pycache__/
