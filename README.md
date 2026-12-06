@@ -1,21 +1,21 @@
-# Wayfarer · The Folded Vale
+# Wayfarer · The Manyfold Isle
 
-**[Play Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/)** — a compact, seed-generated 4×4-screen region with continuous movement, a feather that lets you jump gaps, a shrine counterweight puzzle, useful return shortcuts, and encounters composed around cover and open approaches.
+**[Play the procedural island](https://rnaud.github.io/lantern-run-feel-lab/)** · **[Compare all environments with their original references](https://rnaud.github.io/lantern-run-feel-lab/island/quality/)**
 
-Find the feather in the Wind Garden, jump to High Bell Shrine, take its relic and ring the home bell. An optional hidden orchard grants an extra heart. Open the atlas to see the complete region, or use **Compare eight seeds** below the game to compare layouts.
+Every seed contains 24 outdoor environment families across 96 screens: two villages, prairies, forest, swamp, wasteland, cemetery, castle grounds, ruins, desert, beach, bay, lakes, rapids, foothills and distinct mountain regions. Nine dungeon visual themes and three cave environments extend the island indoors.
 
-All five main pages run the same region system with different default seeds: [Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/), [The Far Fields](https://rnaud.github.io/lantern-run-feel-lab/lab/), [Hearthwood](https://rnaud.github.io/lantern-run-feel-lab/rooms/), [Rainbell Isles](https://rnaud.github.io/lantern-run-feel-lab/dungeon/), and [The Fivefold Wilds](https://rnaud.github.io/lantern-run-feel-lab/conservatory/). The same seed gives the same region and shares saved progress across those pages.
+Find the forest feather, collect flippers from the waterfall temple, cross the summit shrine and bring its relic home. Walk through doors, cut bushes, swim, navigate currents, avoid quicksand and explore cave shortcuts. Region sizes, neighbors, paths and scenery vary by seed while all environments remain present.
 
-Arrows/WASD move; **Z / B** swings the sword; **X / Space / A** interacts; **C** jumps after finding the feather; **M** opens the atlas; **R** resets the shrine stone; Escape pauses. Walk through front doorways to enter buildings. Touch controls prevent text selection and cancel held input when interrupted.
+All five main pages share this generator with different default seeds: [Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/), [The Far Fields](https://rnaud.github.io/lantern-run-feel-lab/lab/), [Hearthwood](https://rnaud.github.io/lantern-run-feel-lab/rooms/), [Rainbell Isles](https://rnaud.github.io/lantern-run-feel-lab/dungeon/), and [The Fivefold Wilds](https://rnaud.github.io/lantern-run-feel-lab/conservatory/).
 
-[Region files, design and evidence](region/README.md) · [Full atlas](region/screenshots/atlas.png) · [Seed gallery](region/screenshots/seed-gallery.png)
+**WASD/arrows** move · **J/Z** sword · **K/X/Space** action · **L/C** jump · **M** atlas · **R** reset shrine stone · **Escape** pause. Touch buttons prevent text selection and release interrupted inputs.
 
-The static site needs no build: serve the repository root with `python3 -m http.server 8765 --bind 127.0.0.1`. Run `node region/test-generation.mjs`, `node region/test-controller.mjs` and `node region/test-encounters.mjs`; the browser test uses a dedicated Chrome DevTools endpoint. Validation covers 200 seeded layouts, ten controller-driven complete journeys, and an actual keyboard/touch browser playthrough. Human preference and native iOS Safari still need playtesting.
+[Main files, controls and tests](island/README.md) · [Coverage, sources and limits](island/biome-study.md) · [Generated atlas](island/quality/lantern-valley-atlas.png)
 
-## Previous larger worlds
+The static site needs no build. Serve the repository root with `python3 -m http.server 8765 --bind 127.0.0.1`. Run `node island/test-biomes.mjs`; browser test commands are in the island README. Validation includes 100 seeded islands, complete keyboard progression, focused terrain/combat interactions, responsive layout and emulated touch. Human preference and physical iOS Safari still need playtesting.
 
-The earlier 80×64-tile worlds, their three-shrine adventure, restoration, equipment, pot interactions and procedural/original art comparison remain at **[Previous large worlds](https://rnaud.github.io/lantern-run-feel-lab/world/legacy.html)**. Existing `wayfarer-4` saves are preserved. The compact region uses a separate `region-1` save namespace. The [older seed gallery](world/seeds/) opens those original layouts; [world documentation](world/README.md) covers their implementation and tests.
+## Preserved experiments and saves
 
-The controlled A/B games and room studies remain at each page’s `classic.html`; see [archived experiments](ARCHIVE.md). The new adventure is not a controlled test proving a skill’s effect.
+The [previous compact adventure](region/) retains its `region-1` saves. [Earlier large worlds](world/legacy.html) retain `wayfarer-4` saves. The new island uses `island-1`, with separate survey saves for the comparison page's direct environment links. Controlled A/B games and room studies remain in [archived experiments](ARCHIVE.md).
 
-Original Zelda graphics belong to Nintendo and are credited reference assets, not procedurally authored assets. [Asset provenance](world/reference/README.md) · [Sword, grass and enemy source study](world/action-study.md). No ROM is included.
+Original Zelda graphics belong to Nintendo and are credited reference assets. Layouts are procedural; these pixels are extracted source art. [Original asset provenance](world/reference/README.md) · [New biome study](island/biome-study.md). No ROM is included. This environment implementation is not a full port of the original game or a controlled experiment proving a skill's effect.

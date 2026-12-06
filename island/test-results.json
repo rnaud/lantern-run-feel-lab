@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "version": "island-1",
+  "seeds": 100,
+  "distinctGeographies": 100,
+  "biomes": 24,
+  "reachableDoors": 1995,
+  "rewardChests": 198,
+  "mechanics": [
+    "swimming gate",
+    "automatic water entry",
+    "currents",
+    "quicksand recovery",
+    "persistent equipment reward",
+    "cave shortcut",
+    "clear shrine pushing stance"
+  ]
+}

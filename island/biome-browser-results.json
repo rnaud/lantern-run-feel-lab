@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Waterfall chest grants flippers once, with native sprite, acknowledgment and reload persistence",
+    "D walks into deep water automatically; A returns to land; swimming masks the lower body",
+    "A resting swimmer moves downstream in generated rapids",
+    "Quicksand pulls toward its owned basin center"
+  ],
+  "limits": [
+    "Focused tests start from validated saved states beside generated terrain; full adventure keyboard traversal is tested separately",
+    "Touch testing uses Chrome emulation, not physical iOS Safari"
+  ]
+}

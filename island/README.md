@@ -1,0 +1,48 @@
+# The Manyfold Isle
+
+[Play](https://rnaud.github.io/lantern-run-feel-lab/) · [Compare every environment with its source](https://rnaud.github.io/lantern-run-feel-lab/island/quality/) · [Coverage and source study](biome-study.md)
+
+Every seed contains 24 outdoor environment families, spread over 96 screens (120×64 logical tiles), plus nine dungeon visual themes and three cave environments. This is an original procedural island using native reference graphics. Its layout is generated; it does not assemble copies of the original screens.
+
+Find the feather in the forest, flippers in the waterfall temple, and the relic in the summit shrine. The shrine requires a jump and a sliding counterweight. Bring the relic to the home bell. All other region routes stay open for exploration; equipment adds water access and pit crossings. Caves connect elevations, villages offer rest, and chests contain persistent rewards.
+
+## Controls
+
+WASD or arrows move. **J/Z** swings the sword, **K/X/Space** interacts, **L/C** jumps, **M** opens the atlas, **R** resets the shrine stone, and Escape pauses. Walk into doorways to enter. Flippers let you walk straight into deep water. Rapids carry swimmers downstream; steer toward a bank. Quicksand pulls toward its center; keep moving or jump. Lava and chasms require a safe landing.
+
+Touch controls retain selection, context-menu and interrupted-input guards. Browser touch emulation is tested; physical iOS Safari remains a device playtest.
+
+## Main files
+
+| File | Responsibility |
+| --- | --- |
+| `biomes.mjs` | Complete outdoor catalog, geographic bands, source contexts, design rules, interior themes. |
+| `generate.mjs` | Seeded region widths and neighbors, shared screen routes, terrain masses, complete assemblies, landmarks, interiors, treasure and encounters. |
+| `drainage.mjs` | Connects waterfall basin → rapids → lake → bay around solid footprints; preserves road crossings as bridges. |
+| `physics.mjs` | Continuous movement, jumping, wading/swimming, currents, quicksand, cactus contact, sliding blocks, entrances and cave passages. |
+| `combat.mjs` | Existing native sword phases, bush cutting, verified Moblin/Octorok sprites and adapted patrol behavior, hit response, death effects and drops. |
+| `model.mjs`, `interactions.mjs` | Save validation, inventory, progression and once-only chest rewards with acknowledgment. |
+| `art.mjs` | Context-owned native color tiles and assemblies, reward sprites, swimming occlusion and map labels. |
+| `render-core.mjs` | Terrain cache, depth order, camera, actors, effects and atlas drawing. |
+| `app.mjs`, `style.css`, `index.html` | Controls, play/pause, accessible UI, map, seed comparison, save/load and responsive layout. |
+| `reference/` | Extracted native tiles, 59 reference backgrounds, capture ledger and verified reward sprites. No ROM. |
+| `quality/` | Live side-by-side comparison; two generated outdoor views per family, source scene, interiors and eight seeds. |
+| `test-*.mjs`, `*-results.json` | Generation, watershed, traversal, interaction and browser evidence. |
+
+All five main demos share this runtime and the same seed produces the same island. `island-1` saves are separate from the earlier `region-1` and `wayfarer-4` saves. [The previous compact adventure](../region/) and [earlier large worlds](../world/legacy.html) remain available. Survey links from the comparison page supply both traversal items and use their own save keys.
+
+## Validation
+
+Run from the repository root:
+
+```sh
+node island/test-biomes.mjs
+python3 -m http.server 8765 --bind 127.0.0.1
+# With an isolated Chrome DevTools endpoint already running:
+CDP_URL=http://127.0.0.1:9339 node island/test-browser.mjs
+CDP_URL=http://127.0.0.1:9339 node island/test-interaction-browser.mjs
+CDP_URL=http://127.0.0.1:9339 node island/test-biome-browser.mjs
+CDP_URL=http://127.0.0.1:9339 node island/capture.mjs
+```
+
+Run browser tests sequentially; they share a tab. Generation tests check 100 seeds, every screen center, every environment, chest approaches, building entrances, continuous drainage, equipment and cave transitions. The full keyboard test completes the adventure with encounters active; focused interaction tests use validated prepared saves. Screenshots use the actual renderer and require visual review. Passing these checks establishes coverage and tested behavior, not equality with the original game's authored pacing or fun.

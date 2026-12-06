@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual sword input cuts a generated bush; leaf debris is present, player walks through, and reload preserves the cut",
+    "Two actual sword attacks produce Moblin hit response, native poof/spark frames and final removal",
+    "Chest item rises, actions freeze while acknowledging, pending reward survives reload and reopening cannot duplicate it"
+  ],
+  "limitations": [
+    "Interaction tests load valid prepared saves beside generated objects, then use actual keyboard input; the full-route browser test separately covers natural progression",
+    "Screenshots require visual review; native iOS Safari is not covered"
+  ]
+}

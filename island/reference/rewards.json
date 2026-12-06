@@ -1,0 +1,16 @@
+{
+  "source": "src/code/entities/07_chest_with_item.asm:ChestItemSpriteTable",
+  "context": "ow-00-a1",
+  "verified": {
+    "flippers": {
+      "tile": 148,
+      "attribute": 21,
+      "sha256": "aee5f933e50844e4740afc1cf24f6cc401f06fb3ed77e96c3febd73d3f733e75"
+    },
+    "rupees": {
+      "tile": 166,
+      "attribute": 21,
+      "sha256": "1fb23d52f9af7e94ee2d4e833fe322f81c1ccefb273b59254a173c323be26b9b"
+    }
+  }
+}
