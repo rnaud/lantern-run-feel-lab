@@ -20,6 +20,7 @@ export function tickSpectacle(f,run,events=[]){
    if([5,10,20,30,50].includes(f.chain)||f.chain>50&&f.chain%25===0){f.banner={text:f.chain+' CHAIN',sub:f.chain>=20?'UNSTOPPABLE':f.chain>=10?'ON A ROLL':'KEEP IT GOING',life:90,maxLife:90};f.sounds.push({kind:'chain',rank:f.chain});}
   }
   if(e.kind==='pickup'){f.xpPulse=18;burst(f,'pickup',run.s.x,run.s.y,38,24);spray(f,run.s.x,run.s.y,color.gold,7,.8);label(f,e.pickupKind==='heart'?'HEAL':'+'+(e.value||1)+' XP',run.s.x,run.s.y-.8,color.gold,36);f.sounds.push({kind:'pickup',rank:f.chain});}
+  if(e.kind==='special'){const tint={heart:color.pink,vacuum:color.cyan,frenzy:color.orange,nova:color.pink,treasure:color.gold}[e.specialKind];burst(f,e.specialKind==='nova'?'blast':'level',e.x,e.y,e.specialKind==='nova'?150:90,48);spray(f,e.x,e.y,tint,36,1.8);label(f,e.name.toUpperCase(),e.x,e.y-1,tint,65,true);f.banner={text:e.name.toUpperCase(),sub:e.detail.toUpperCase(),life:120,maxLife:120};f.sounds.push({kind:e.specialKind==='nova'?'blast':'level'});}
   if(e.kind==='hurt'){burst(f,'hurt',run.s.x,run.s.y,40,18);f.sounds.push({kind:'hurt'});}
  }
  // New weapon effects are identified by object identity, so an explosion or

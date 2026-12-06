@@ -60,3 +60,44 @@ chain expiry, effect caps, once-only emission and a 90-second simulation replay
 with/without feedback. `survival/test-spectacle-browser.mjs` checks integrated
 rendering, controls, the preview, asset loading, mobile/reduced motion and audio
 limits. Browser mobile checks use Chrome emulation, not native iOS Safari.
+
+## Reward groves and special pickups
+
+The survival arena now generates a connected trail loop with five outer reward
+clearings and a nearby introductory cache. A separate `seed + ':landmarks'` RNG
+stream varies placement, reward order and routes without consuming wave or
+upgrade randomness. The open trails and clearings add no collision obstacles.
+A small map shows the complete loop, player, viewport and ready/recharging sites;
+at most two edge hints point toward useful offscreen rewards.
+
+| Pickup | Immediate / temporary benefit | Consumption rule |
+| --- | --- | --- |
+| Rupee cache | 6 XP and 30 rupees; normal level-up choice | Walk over it |
+| Heart bloom | Restore up to two hearts; 1s hurt grace | Remains until health is missing |
+| Rupee vortex | 2 XP plus global rupee attraction for 8s | Walk over it; death/drop delays remain intact |
+| Wildfire spark | Faster automatic-attack and equipment cooldowns for 12s | Walk over it; does not raise permanent weapon ranks |
+| Starburst | Defeat visible ordinary enemies, deal 4 HP to the champion, clear shots, 1s hurt grace | Remains until a visible foe or projectile exists |
+
+Sites refill 60 seconds after collection, keep their type and location, and never
+expire while waiting. Standing on a collected site cannot grant duplicates before
+its refill. All clocks pause with gameplay/upgrade choices; a new run resets the
+sites and temporary powers. Starburst is an explicit survival power that bypasses
+ordinary enemy defenses, but does not damage offscreen/hidden enemies or remove
+the champion outright. It uses the existing death, drops, kill counting and XP
+pipelines. Reward feedback, icon meanings, refill labels and active-power timers
+are visible in both Full and Calm effects modes.
+
+`specials.mjs` owns placement and reward state; `special-art.mjs` draws plinths,
+existing native inventory/reward sprites, map and hints. `engine.mjs` applies the
+pickup effects before that frame's attacks/contact; spectacle consumes its real
+reward events. No adventure-world inventory/save data is changed.
+
+Validation: `node survival/test-specials.mjs` checks 250 deterministic seed layouts,
+connected paths, reachable/spaced sites, all five rewards, full-health and empty
+Starburst guards, duplicate/expiry/pause behavior, delayed drops, champion damage,
+and real movement into the introductory cache. `test-specials-browser.mjs` checks
+keyboard collection through the normal upgrade UI, native icon rendering, mobile
+layout and control selection guards. Browser mobile checks use Chrome emulation,
+not a native iOS Safari device. The intended benefit is a reason to change routes
+while kiting; if players ignore the map/pickups or just camp one refill, placement
+and refill pacing need further tuning from playtests.

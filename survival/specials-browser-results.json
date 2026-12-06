@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Real keyboard movement collects cache once, opens normal upgrade choice and resumes; modal pauses refill clock",
+    "390px layout fits; map and legend remain available; touch controls keep text selection disabled",
+    "All five native pickup icons render with full asset set"
+  ],
+  "browserErrors": 0,
+  "limitations": [
+    "Mobile is Chrome emulation, not native iOS Safari"
+  ]
+}
