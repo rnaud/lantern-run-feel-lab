@@ -1,10 +1,10 @@
-import {monsterNear} from './monster-hitboxes.mjs?v=enemy-2';
-import {monster,byId} from './monsters.mjs?v=enemy-2';
-import {monsterResponse,spawnChild} from './monster-ai.mjs?v=enemy-2';
-import {ITEMS,initEquipment,weaponState} from './equipment.mjs?v=enemy-2';
-import {DIRS,objects,tileAt,fits,requestJump} from './physics.mjs?v=enemy-2';
-import {spawnDrop,DEATH_TICKS} from './interactions.mjs?v=enemy-2';
-import {beginTransition} from './transitions.mjs?v=enemy-2';
+import {monsterNear} from './monster-hitboxes.mjs?v=village-1';
+import {monster,byId} from './monsters.mjs?v=village-1';
+import {monsterResponse,spawnChild} from './monster-ai.mjs?v=village-1';
+import {ITEMS,initEquipment,weaponState} from './equipment.mjs?v=village-1';
+import {DIRS,objects,tileAt,fits,requestJump} from './physics.mjs?v=village-1';
+import {spawnDrop,DEATH_TICKS} from './interactions.mjs?v=village-1';
+import {beginTransition} from './transitions.mjs?v=village-1';
 import {hash} from '../world/seed.mjs';
 export function solidShot(w,s,x,y){const t=tileAt(w,s,Math.floor(x+.5),Math.floor(y+.5));return !t||['wall','cliff','foundation','waterfall'].includes(t)||objects(w,s).some(o=>o.solid!==false&&x+.5>=o.x&&x+.5<o.x+o.w&&y+.5>=o.y&&y+.5<o.y+o.h);}
 export function finishEnemy(w,s,c,e){if(e.finished)return;if(c.capture?.enemy===e.id){c.capture=null;c.grace=Math.max(c.grace,32);}e.finished=true;e.hp=0;const root=e.root||e.id;
@@ -28,7 +28,7 @@ export function hitEnemy(w,s,c,e,damage=1,dir=s.facing,stun=12,attack='sword',co
 function breakObject(w,s,c,o){if(s.removed.includes(o.id))return;s.removed.push(o.id);c.effects.push({kind:'leaves',x:o.x,y:o.y,age:0,life:32});c.events.push({kind:'cut'});if(o.type==='bush')spawnDrop(w,s,o.id,o.x,o.y,'bush',8);}
 const nearby=(s,o,r=1.6)=>Math.hypot(o.x-s.x,o.y-s.y)<r;
 function makeShot(c,kind,s,dx,dy,props={}){const g=c.gear??=weaponState();const shot={id:++g.serial,kind,x:s.x+dx*.6,y:s.y+dy*.6,dx,dy,facing:s.facing,age:0,hits:[],area:s.area,...props};g.shots.push(shot);return shot;}
-export function useEquipment(w,s,p,c,id=initEquipment(s).selected){const inv=initEquipment(s),g=c.gear??=weaponState();if(c.capture||c.playerStun||s.reward||s.dead||p.transition||p.jump||p.push||g.cooldown||g.lock||c.hurt||c.sword||s.swimming&&s.mode!=='bestiary'||!inv.owned.includes(id))return false;
+export function useEquipment(w,s,p,c,id=initEquipment(s).selected){const inv=initEquipment(s),g=c.gear??=weaponState();if(c.capture||c.playerStun||s.reward||s.conversation||s.dead||p.transition||p.jump||p.push||g.cooldown||g.lock||c.hurt||c.sword||s.swimming&&s.mode!=='bestiary'||!inv.owned.includes(id))return false;
  const [dx,dy]=DIRS[s.facing],front=objects(w,s).filter(o=>nearby(s,o)&&((o.x-s.x)*dx+(o.y-s.y)*dy)>.2).sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0];
  if(id==='feather')return requestJump(s,p);
  if(id==='shield'){if(c.enemies.some(e=>e.hp>0&&e.stolenShield&&(e.area||'world')===s.area)){s.message='Defeat the Like Like to recover use of your shield.';return false;}g.guard=true;g.guardTimer=20;return true;}

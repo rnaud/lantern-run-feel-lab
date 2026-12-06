@@ -1,4 +1,4 @@
-import {byId} from './monsters.mjs?v=enemy-2';
+import {byId} from './monsters.mjs?v=village-1';
 import {hash} from '../world/seed.mjs';
 export const DESTINATIONS={
  turtle:['Ember Mouth','turtle-room','Read the lava lanes; bring the rod back to frozen obstacles.'],
@@ -13,7 +13,7 @@ export const DESTINATIONS={
  wasteland:['The Hollow Orchard','grotto','Avoid the diving crows. The grotto links back to the mountain cave.'],
  graveyard:['The Silent Steps','color','Read the rows of graves; the color chamber waits at the end of the walk.'],
  rapids:['The Ferryman’s Rest',null,'Follow the current, then steer to a dry bank before collecting the purse.'],
- village:['Hearthside Common','inn','Rest and resupply at the inn. Return the summit relic to the village bell.'],
+ village:['Hearthside Common','inn','Meet Ada at the inn, Nell by the herbs, and Iva and Pip on the common. Return the summit relic to the village bell.'],
  ukuku:['The Old Road','key','The broad grass road leads to the cavern and its boots. Revisit cracked rocks.'],
  field:['The Sunken Orchard',null,'Jump the side holes and cut the outer bushes. Keep the marked lane in sight.'],
  castle:['The Moat Gate','castle-hall','The bridge frames the entrance. Stronger bracelets unlock heavy stones.'],
@@ -23,7 +23,7 @@ export const DESTINATIONS={
  signMaze:['The Lantern Trail',null,'Follow the connected signs. Jump the holes beside the trail to find the reward.'],
  beach:['The Shell Lookout',null,'Stay above the surf. Use the shield to move urchins and watch crabs move sideways.'],
  bay:['The Tidal Gate','catfish','Trace the bank to the entrance; the hookshot reaches anchors beyond gaps.'],
- animalVillage:['The Evening Green','animal-house','Rest at the guesthouse and claim the ocarina. Revisit sleeping monuments.'],
+ animalVillage:['The Evening Green','animal-house','Meet Bera at the guesthouse and Tansy, Moss and Rue on the green. Claim the ocarina; revisit sleeping monuments.'],
  desert:['The Copper Oasis',null,'Circle the quicksand basin. Let the burrower emerge before attacking.']
 };
 export function buildDestinations(w){

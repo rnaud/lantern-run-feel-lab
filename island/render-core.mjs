@@ -1,4 +1,5 @@
-import {objects as visibleObjects} from './physics.mjs?v=enemy-2';
+import {drawVillageProp} from './resident-art.mjs?v=village-1';
+import {objects as visibleObjects} from './physics.mjs?v=village-1';
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
 import {hash,DIRS} from '../world/generate.mjs?v=combat-5';
 import {tileAt,solved,objectsAt} from '../world/game.mjs?v=combat-5';
@@ -125,15 +126,16 @@ export function createRenderer(world,skin=null){
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
   const objects=[...visibleObjects(world,s),...(skin?.decorations?.(a,s)||[])].map(o=>({...o,...(o.type==='stone'&&visual?.area===a.id&&visual.stone?visual.stone:{}),...(o.wildlife&&visual?.actors?.[o.id]?visual.actors[o.id]:{})}));
   if(a.id==='world')for(const bloom of a.blooms||[])if(s.seals.includes(bloom.region)&&!['water','shallows','spring'].includes(tileAt(world,s,bloom.x,bloom.y)))drawObject(c,{type:'flowers',w:1,h:1,...bloom},a,s,time,opts.reduced);
-  for(const o of objects.filter(o=>['rug','socket','inlay'].includes(o.type)))drawObject(c,o,a,s,time,opts.reduced);
+  for(const o of objects.filter(o=>['rug','socket','inlay','village-prop'].includes(o.type))){if(o.type==='village-prop')drawVillageProp(c,o);else drawObject(c,o,a,s,time,opts.reduced);}
   if(combat)objects.push(...combat.enemies.filter(e=>e.hp>0&&(e.area||'world')===a.id).map(e=>({...e,type:'enemy',w:1,h:1})));
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
-  for(const o of objects){if(['rug','socket','inlay'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
+  for(const o of objects){if(['rug','socket','inlay','village-prop'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
    if(o.type==='player'){
     const lift=visual?.height||0;if(lift){rect(c,o.x*16+4,o.y*16+13,9,2,'#3f593d');c.save();c.translate(0,-Math.round(lift));}
     const gait=visual?.moving?visual.gait||0:0,blink=!combat?.deathTimer&&combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
     if(!blink&&!['like-like','anti-kirby'].includes(combat?.capture?.kind)){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait,phase:visual?.moving?visual.distance??gait*8:0});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
     if(swing)combatSprite(c,'sword-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);if(lift)c.restore();
+   }else if(o.type==='npc'){skin.resident(c,o,opts.reduced);
    }else if(o.type==='enemy'){
     if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0){if(skin.monster)skin.monster(c,o);else combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);}
     if(o.state==='pause'&&o.aimed&&o.timer>=10&&o.timer<32){rect(c,o.x*16+7,o.y*16-5,2,3,'#fff0be');rect(c,o.x*16+7,o.y*16-1,2,1,'#fff0be');}

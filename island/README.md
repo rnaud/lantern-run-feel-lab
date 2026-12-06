@@ -10,6 +10,11 @@ Find the feather in the forest, flippers in the waterfall temple, and the relic 
 
 [New: Tideglass Vault](../vault/) · [Procedural asset atelier](../atelier/) · [Journey and fidelity review](journey-quality.md)
 
+[Village life: eight residents, routines and relationships](village-life.md).
+Talk to Ada in the Hearthside inn to begin the bread-delivery errand. The residents
+use the existing extracted NPC sprites and original palettes; their procedural
+homes, activities and dialogue respond to your journey.
+
 ## Controls
 
 WASD or arrows move. **J/Z** swings the sword, **K/X/Space** interacts, **L/C** jumps, **I/V** uses the equipped tool, **O** opens the equipment pack, **Q/E** cycles tools, **M** opens the atlas, **R** resets the shrine stone, and Escape pauses. Walk into doorways to enter with a movement-locked fade to black. Hold and release J/Z to charge a spin attack. Explore dungeon chests for all 13 item categories and three equipment upgrades; the pack lists locations. Village inns sell ammunition refills. Flippers let you walk straight into deep water. Rapids carry swimmers downstream; steer toward a bank. Quicksand pulls toward its center; keep moving or jump. Lava and chasms require a safe landing.
@@ -24,6 +29,8 @@ Touch controls retain selection, context-menu and interrupted-input guards. Brow
 | `generate.mjs` | Seeded region widths and neighbors, shared screen routes, terrain masses, complete assemblies, landmarks, interiors, treasure and encounters. |
 | `vault.mjs` | Eleven-room mission graph, layouts, gates, item lesson, encounters, shortcut and persistent completion. |
 | `destinations.mjs` | Named biome destinations, safe roadside signs, legal reward stances and compatible encounter pairs. |
+| `residents.mjs` | Village cast, households, reachable local routines, player reactions, dialogue, persistent errand and save migration. |
+| `resident-art.mjs`, `reference/residents.*` | Existing extracted NPC frames and palettes, conversation panel, provenance and sprite contact sheet. |
 | `common-enemies.mjs` | Twelve source-informed movement/attack profiles with separate warnings, commitment and recovery. |
 | `../atelier/` | Editable procedural art recipes, palette/shape controls, renderer adapter and export UI. |
 | `drainage.mjs` | Connects waterfall basin → rapids → lake → bay around solid footprints; preserves road crossings as bridges. |

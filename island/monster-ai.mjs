@@ -1,10 +1,10 @@
-import {tickSourceActor} from './source-actors.mjs?v=enemy-2';
-import {tickSourceEnemy} from './source-enemies.mjs?v=enemy-2';
-import {tickSourceBoss} from './source-bosses.mjs?v=enemy-2';
-import {tickCommon} from './common-enemies.mjs?v=enemy-2';
-import {tickSourceMotion} from './source-motion.mjs?v=enemy-2';
-import {monster,byId,makeEnemy} from './monsters.mjs?v=enemy-2';
-import {DIRS,tileAt} from './physics.mjs?v=enemy-2';
+import {tickSourceActor} from './source-actors.mjs?v=village-1';
+import {tickSourceEnemy} from './source-enemies.mjs?v=village-1';
+import {tickSourceBoss} from './source-bosses.mjs?v=village-1';
+import {tickCommon} from './common-enemies.mjs?v=village-1';
+import {tickSourceMotion} from './source-motion.mjs?v=village-1';
+import {monster,byId,makeEnemy} from './monsters.mjs?v=village-1';
+import {DIRS,tileAt} from './physics.mjs?v=village-1';
 export const aim=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';
 const rand=e=>{e.rng=(Math.imul(e.rng,1664525)+1013904223)>>>0;return e.rng/4294967296;};
 const vector=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return [dx/n,dy/n];};

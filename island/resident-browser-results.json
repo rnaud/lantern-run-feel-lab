@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual keyboard journey: speak to Ada, walk outside, find moving Nell, deliver lunch, walk back into inn, receive exactly one reward",
+    "Conversation blocks walking and sword input, survives pause without advancing, and resumes after Escape; reward and resident positions survive reload",
+    "390px touch: long press advances one page, selection/context-menu suppressed, release clears held input, no horizontal overflow"
+  ],
+  "browserErrors": 0,
+  "limitations": [
+    "Chrome keyboard and emulated touch; not native iOS Safari",
+    "Original residents inspired by source patterns, not a complete original NPC cast port"
+  ]
+}

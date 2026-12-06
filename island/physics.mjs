@@ -1,14 +1,15 @@
-import {gateOpen} from './vault.mjs?v=enemy-2';
-import {beginTransition,tickTransition} from './transitions.mjs?v=enemy-2';
+import {residentObjects} from './residents.mjs?v=village-1';
+import {gateOpen} from './vault.mjs?v=village-1';
+import {beginTransition,tickTransition} from './transitions.mjs?v=village-1';
 export const DT=1/60,SPEED=60,JUMP_TICKS=32,JUMP_HEIGHT=12,BUFFER_TICKS=6;
 export const DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const tileAt=(w,s,x,y,area=s.area)=>{const t=w.areas[area]?.tiles[y]?.[x];return t==='tallgrass'&&s.cut.includes(`${area}:${x},${y}`)?'grass':t;};
-export function objects(w,s,area=s.area){return w.areas[area].objects.filter(o=>!s.removed.includes(o.id)&&!(o.type==='gate'&&gateOpen(s,o.requires))&&!(o.type==='seal'&&s.seals.includes(o.seal))).map(o=>o.type==='stone'?{...o,...s.stones[area]}:o);}
+export function objects(w,s,area=s.area){return w.areas[area].objects.filter(o=>!s.removed.includes(o.id)&&!(o.type==='gate'&&gateOpen(s,o.requires))&&!(o.type==='seal'&&s.seals.includes(o.seal))).map(o=>o.type==='stone'?{...o,...s.stones[area]}:o).concat(residentObjects(w,s,area));}
 export function walkable(w,s,x,y,area=s.area,air=false,ignoreStone=false){const t=tileAt(w,s,x,y,area);if(!t||['wall','cliff','foundation','waterfall'].includes(t)||['water','current'].includes(t)&&!s.abilities.includes('flippers')&&!air||['pit','void','lava'].includes(t)&&!air)return false;return !objects(w,s,area).some(o=>o.solid!==false&&!(ignoreStone&&o.type==='stone')&&x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);}
 export function fits(w,s,x,y,air=false,ignoreStone=false){return [[3,7],[12,7],[3,14],[12,14]].every(([dx,dy])=>walkable(w,s,Math.floor(x+dx/16),Math.floor(y+dy/16),s.area,air,ignoreStone));}
 export function controller(s){return {tick:0,height:0,jump:null,jumpBuffer:0,attackBuffer:0,push:null,pushHold:0,distance:s.steps*16,moving:false,doorCooldown:0,safe:{area:s.area,x:s.x,y:s.y},events:[]};}
 export function resetController(p,s){Object.assign(p,controller(s),{doorCooldown:20});}
-export function requestJump(s,p){if(s.reward||s.dead||p.transition)return false;if(!s.abilities.includes('feather')){s.message='Find the feather in the Wind Garden to jump.';return false;}p.jumpBuffer=BUFFER_TICKS;return true;}
+export function requestJump(s,p){if(s.reward||s.conversation||s.dead||p.transition)return false;if(!s.abilities.includes('feather')){s.message='Find the feather in the Wind Garden to jump.';return false;}p.jumpBuffer=BUFFER_TICKS;return true;}
 export function advance(w,s,p,input={},combat={}){
  if(tickTransition(s,p))return;
  if(combat.capture){
@@ -20,7 +21,7 @@ export function advance(w,s,p,input={},combat={}){
  if(combat.playerStun>0){combat.playerStun--;p.moving=false;return;}
  if(combat.suction){const {dx,dy}=combat.suction;combat.suction=null;if(fits(w,s,s.x+dx,s.y))s.x+=dx;if(fits(w,s,s.x,s.y+dy))s.y+=dy;}
  if(s.dead||combat.gear?.lock||combat.gear?.dashCharge||combat.deathTimer)return;
- if(s.reward){p.moving=false;p.jumpBuffer=0;p.attackBuffer=0;p.pushHold=0;return;}
+ if(s.reward||s.conversation){p.moving=false;p.jumpBuffer=0;p.attackBuffer=0;p.pushHold=0;return;}
  p.tick++;p.doorCooldown=Math.max(0,p.doorCooldown-1);p.moving=false;
  if(combat.gear?.dash){input={[combat.gear.dashFacing]:true};}
  if(combat.hurt&&combat.recoil&&!p.jump){const [dx,dy]=combat.recoil;if(fits(w,s,s.x+dx/8,s.y))s.x+=dx/8;if(fits(w,s,s.x,s.y+dy/8))s.y+=dy/8;}

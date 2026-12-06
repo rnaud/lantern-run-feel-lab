@@ -1,16 +1,17 @@
-import {editableSkin} from '../atelier/skin.mjs?v=enemy-2';
-import {loadMonsters} from './monster-art.mjs?v=enemy-2';
-import {ITEMS} from './equipment.mjs?v=enemy-2';
-import {transitionAlpha} from './transitions.mjs?v=enemy-2';
-import {drawWeapons} from './weapon-art.mjs?v=enemy-2';
+import {drawConversation,loadResidents} from './resident-art.mjs?v=village-1';
+import {editableSkin} from '../atelier/skin.mjs?v=village-1';
+import {loadMonsters} from './monster-art.mjs?v=village-1';
+import {ITEMS} from './equipment.mjs?v=village-1';
+import {transitionAlpha} from './transitions.mjs?v=village-1';
+import {drawWeapons} from './weapon-art.mjs?v=village-1';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=enemy-2';
-import {focus} from './model.mjs?v=enemy-2';
-import {BIOMES} from './biomes.mjs?v=enemy-2';
+import {createRenderer} from './render-core.mjs?v=village-1';
+import {focus} from './model.mjs?v=village-1';
+import {BIOMES} from './biomes.mjs?v=village-1';
 import {grassQuarters} from '../world/terrain.mjs';
 export async function loadSkin(options={}){
- const base=await loadBase(),drawMonster=await loadMonsters(),root=new URL('./reference/',import.meta.url);
+ const base=await loadBase(),drawMonster=await loadMonsters(),drawResident=await loadResidents(),root=new URL('./reference/',import.meta.url);
  const rewards=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('rewards.png',root);});
  const equipment=await fetch(new URL('equipment.json',root)).then(r=>r.json());
  const icons=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('equipment.png',root);});
@@ -21,7 +22,7 @@ export async function loadSkin(options={}){
  const assembly=(c,ctx,grid,x,y)=>grid.forEach((row,dy)=>row.forEach((id,dx)=>block(c,ctx,id,x+dx*16,y+dy*16)));
  const source=(a,x,y)=>a.studyContext|| (a.id==='world'?BIOMES[a.biomes[y]?.[x]||'prairie'].source:a.context||'in-01-36');
  const water=(c,x,y,time=0)=>base.block(c,'ow-00-81',0x0e,x,y,time,true);
- const native={...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing,x:e.x,y:e.y,parts:e.parts},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
+ const native={...base,resident:drawResident,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing,x:e.x,y:e.y,parts:e.parts},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
  object(c,o,a,s,time,reduced){const ctx=o.context||source(a,Math.floor(o.x),Math.floor(o.y)),x=o.x*16,y=o.y*16;
   if(o.type==='sign'&&a.role==='vault'){block(c,'ow-00-a1',0xd4,x,y);return;}
   if(o.type==='gate'){c.fillStyle='#293b40';c.fillRect(x,y,16,16);c.fillStyle='#cfaa65';for(let n=2;n<16;n+=4)c.fillRect(x+n,y,2,16);c.fillRect(x,y+4,16,2);return;}
@@ -60,12 +61,13 @@ export async function loadSkin(options={}){
  }};return editableSkin(native,options);
 }
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
- draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
+ draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',npc:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
  drawWeapons(c,skin,s,p,combat,camera,w.areas[s.area]);
  if(s.reward){const q=s.reward;c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);const lift=8+Math.min(16,q.tick)/4;
   if(q.kind==='relic')skin.object(c,{type:'seal',seal:0,x:q.x,y:q.y-lift/16},w.areas[s.area],{...s,seals:[]},0,true);else skin.reward(c,q.kind,q.x*16,q.y*16-lift);c.restore();
   if(q.tick>=38){c.fillStyle='#193c35';c.fillRect(5,87,150,38);c.strokeStyle='#f9efbc';c.strokeRect(6.5,88.5,147,35);text(c,{feather:'FEATHER FOUND',heart:'HEART CONTAINER',relic:'SHRINE RELIC',flippers:'FLIPPERS FOUND',rupees:'50 RUPEES'}[q.kind]||(ITEMS[q.kind.replace(/2$/, '')]?.name||q.kind).toUpperCase().slice(0,22),13,95,'#fff2c3');text(c,q.kind==='feather'?'C JUMPS ACROSS GAPS':q.kind==='heart'?'MAX HEALTH INCREASED':q.kind==='flippers'?'WALK INTO WATER TO SWIM':q.kind==='rupees'?'A TREASURE FOR THE ROAD':q.kind==='relic'?'BRING IT HOME':'O: OPEN EQUIPMENT PACK',13,105,'#fff2c3');text(c,'A: CONTINUE',13,115,'#fff2c3');}
  }if(s.swimming&&!p.height){const a=w.areas[s.area];c.save();c.beginPath();c.rect(Math.round(s.x*16-camera.x),Math.round(s.y*16-camera.y)+9,16,7);c.clip();skin.water(c,Math.round(s.x*16-camera.x),Math.round(s.y*16-camera.y));c.restore();}
+ drawConversation(c,s);
  const alpha=transitionAlpha(p);if(alpha){c.fillStyle=`rgba(0,0,0,${alpha})`;c.fillRect(0,0,160,144);}
  if(combat.deathTimer||s.dead){c.fillStyle=`rgba(0,0,0,${s.dead?.85:(60-combat.deathTimer)/80})`;c.fillRect(0,0,160,128);if(s.dead){text(c,'THE JOURNEY RESTS',31,52,'#fff2c3');text(c,'A: RETURN HOME',37,67,'#fff2c3');}}
  return camera;},

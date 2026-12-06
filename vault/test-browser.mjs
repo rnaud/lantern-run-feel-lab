@@ -4,7 +4,7 @@ async function shot(name){const clip=await b.ev('(()=>{const r=document.querySel
 try{
  await b.navigate(base+'vault/?seed=journey-proof');await b.ev('document.querySelector("#restart").click();document.querySelector("#start").click()');
  await b.ev(`window.vaultTest=(async()=>{
- const {pathTo}=await import('../island/route-tools.mjs?v=enemy-2');const held=new Set(),codes={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',toolHeld:'KeyI'};let frames=0;const trace=[];
+ const {pathTo}=await import('../island/route-tools.mjs?v=village-1');const held=new Set(),codes={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',toolHeld:'KeyI'};let frames=0;const trace=[];
  const snap=()=>wayfarer.snapshot(),frame=()=>new Promise(requestAnimationFrame),press=code=>{document.querySelector('#game').dispatchEvent(new KeyboardEvent('keydown',{code,bubbles:true}));document.querySelector('#game').dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}));};
  function input(data={}){const next=new Set(Object.keys(data).filter(k=>data[k]).map(k=>codes[k]).filter(Boolean));for(const code of held)if(!next.has(code)){document.querySelector('#game').dispatchEvent(new KeyboardEvent('keyup',{code,bubbles:true}));held.delete(code);}for(const code of next)if(!held.has(code)){document.querySelector('#game').dispatchEvent(new KeyboardEvent('keydown',{code,bubbles:true}));held.add(code);}}
  function equip(id){const a=snap();if(a.state.equipment.selected===id)return;input();press('KeyO');const labels=[...document.querySelectorAll('#item-grid button')],button=labels.find(b=>b.querySelector('strong')?.textContent.toLowerCase().startsWith(id==='hookshot'?'hookshot':'shield'));if(!button||button.disabled)throw Error('Cannot equip '+id);button.click();}

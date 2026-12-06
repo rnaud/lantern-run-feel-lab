@@ -1,11 +1,11 @@
 import {installControlGuards} from '../shared/controls.mjs';
 installControlGuards();
-import {CATALOG,PALETTES,KNOBS,controlsFor,varyRecipe,normalize,readRecipe,settings,palette,drawAsset,STORAGE_KEY,MODE_KEY} from './recipes.mjs?v=enemy-2';
-import {loadSkin,renderer} from '../island/art.mjs?v=enemy-2';
-import {generate} from '../island/generate.mjs?v=enemy-2';
-import {initial} from '../island/model.mjs?v=enemy-2';
-import {controller} from '../island/physics.mjs?v=enemy-2';
-import {createCombat} from '../island/combat.mjs?v=enemy-2';
+import {CATALOG,PALETTES,KNOBS,controlsFor,varyRecipe,normalize,readRecipe,settings,palette,drawAsset,STORAGE_KEY,MODE_KEY} from './recipes.mjs?v=village-1';
+import {loadSkin,renderer} from '../island/art.mjs?v=village-1';
+import {generate} from '../island/generate.mjs?v=village-1';
+import {initial} from '../island/model.mjs?v=village-1';
+import {controller} from '../island/physics.mjs?v=village-1';
+import {createCombat} from '../island/combat.mjs?v=village-1';
 const $=id=>document.getElementById(id);let recipe=readRecipe(),selected='hero',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,tick=0,revision=0;
 const skin=await loadSkin({controls:false}),w=generate('atelier-lookbook'),s=initial(w),p=controller(s),combat=createCombat(w,s);let scene=renderer(w,skin);
 const option=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};

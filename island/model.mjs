@@ -1,11 +1,13 @@
-import {initVault} from './vault.mjs?v=enemy-2';
-import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=enemy-2';
-import {grantReward,acknowledgeReward} from './interactions.mjs?v=enemy-2';
-import {VERSION} from './generate.mjs?v=enemy-2';
-import {objects,fits,DIRS,resetController} from './physics.mjs?v=enemy-2';
-export function initial(w){const s={version:VERSION,seed:w.seed,area:'world',...w.start,facing:'down',dead:false,health:6,maxHealth:6,abilities:[],interactionVersion:1,equipmentVersion:1,rupees:0,pickups:[],reward:null,opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};initEquipment(s);if(w.vault)initVault(w,s);return s;}
-export function focus(w,s){const [dx,dy]=DIRS[s.facing];return objects(w,s).filter(o=>['chest','keeper','sign','bed','bell','seal','stone','well','grave'].includes(o.type)).map(o=>({...o,d:Math.hypot(o.x-s.x,o.y-s.y),dot:(o.x-s.x)*dx+(o.y-s.y)*dy})).filter(o=>o.d<1.65&&o.dot>.2&&(o.type!=='chest'||s.facing==='up'&&Math.abs(s.x-o.x)<.55&&s.y>o.y+.5)).sort((a,b)=>a.d-b.d)[0];}
-export function interact(w,s){if(s.reward){acknowledgeReward(s);return '';}const o=focus(w,s);if(!o){s.message='Face a chest, villager, sign, bed or bell and press A.';return '';}
+import {initResidents,talkResident,advanceConversation} from './residents.mjs?v=village-1';
+import {initVault} from './vault.mjs?v=village-1';
+import {initEquipment,giveEquipment,REWARD_ITEMS,EQUIPMENT_REWARDS,ITEMS} from './equipment.mjs?v=village-1';
+import {grantReward,acknowledgeReward} from './interactions.mjs?v=village-1';
+import {VERSION} from './generate.mjs?v=village-1';
+import {objects,fits,DIRS,resetController} from './physics.mjs?v=village-1';
+export function initial(w){const s={version:VERSION,seed:w.seed,area:'world',...w.start,facing:'down',dead:false,health:6,maxHealth:6,abilities:[],interactionVersion:1,equipmentVersion:1,rupees:0,pickups:[],reward:null,opened:[],removed:[],seals:[],solved:[],cut:[],lit:[],levers:[],defeated:[],visited:['world'],seen:[],steps:0,won:false,carrying:null,wildlife:{},stones:{shrine:{x:4,y:4}},message:'Find the Wind Garden chest. Its feather opens the way to High Bell Shrine. Bring the relic home to the bell.'};initEquipment(s);if(w.vault)initVault(w,s);initResidents(w,s);return s;}
+export function focus(w,s){const [dx,dy]=DIRS[s.facing];return objects(w,s).filter(o=>['chest','keeper','npc','sign','bed','bell','seal','stone','well','grave'].includes(o.type)).map(o=>({...o,d:Math.hypot(o.x-s.x,o.y-s.y),dot:(o.x-s.x)*dx+(o.y-s.y)*dy})).filter(o=>o.d<1.65&&o.dot>.2&&(o.type!=='chest'||s.facing==='up'&&Math.abs(s.x-o.x)<.55&&s.y>o.y+.5)).sort((a,b)=>a.d-b.d)[0];}
+export function interact(w,s){if(s.conversation)return advanceConversation(w,s);if(s.reward){acknowledgeReward(s);return '';}const o=focus(w,s);if(!o){s.message='Face a chest, villager, sign, bed or bell and press A.';return '';}
+ if(o.type==='npc')return talkResident(w,s,o.residentId)?'talk':'';
  if(o.type==='chest'){if(s.opened.includes(o.id)){s.message=o.reward==='feather'?'You already collected this feather. C jumps across gaps.':'You already collected this treasure.';return '';}return grantReward(w,s,o)?'chest':'';}
  if(o.type==='seal'){if(!s.abilities.includes('feather')){s.message='The feather opens the shrine crossing.';return '';}if(!s.solved.includes('shrine')){s.message='Push the square stone onto its matching socket. R resets the stone.';return '';}return grantReward(w,s,o,'relic')?'seal':'';}
  if(o.type==='bell'){if(!s.seals.length){s.message='The bell waits for the shrine relic.';return 'bell';}s.won=true;s.message='The island rings again. You brought the relic home. Explore the other environments and caves, or try another seed.';return 'win';}
@@ -36,6 +38,7 @@ export function restoreSave(w,old){
  if(!old.equipmentVersion&&w.areas[s.area]?.objects.some(o=>['ocarina-reward','sleeping-monument'].includes(o.id)&&Math.abs(s.x-o.x)<.9&&Math.abs(s.y-o.y)<.9)){
   const a=w.areas[s.area],spots=[];for(let y=1;y<a.h-1;y++)for(let x=1;x<a.w-1;x++)if(fits(w,s,x,y))spots.push({x,y,d:Math.hypot(x-s.x,y-s.y)});spots.sort((a,b)=>a.d-b.d);if(spots[0]){s.x=spots[0].x;s.y=spots[0].y;}}
  if(w.areas[s.area]&&!fits(w,s,s.x,s.y)){const spots=[];for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const x=Math.round(s.x)+dx,y=Math.round(s.y)+dy;if(fits(w,s,x,y))spots.push({x,y,d:dx*dx+dy*dy});}spots.sort((a,b)=>a.d-b.d);if(spots[0]){s.x=spots[0].x;s.y=spots[0].y;}}
+ initResidents(w,s);
  s.equipmentVersion=1;
  s.interactionVersion=1;return validSave(w,s)?s:null;
 }

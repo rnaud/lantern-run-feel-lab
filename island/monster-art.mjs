@@ -1,7 +1,7 @@
-import {monster} from './monsters.mjs?v=enemy-2';
-import {MONSTER_PARTS} from './native-monster-parts.mjs?v=enemy-2';
-export async function loadMonsters(){const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=new URL('./reference/monsters.png?v=enemy-2',import.meta.url);});
- const pieces=new Image();await new Promise((resolve,reject)=>{pieces.onload=resolve;pieces.onerror=reject;pieces.src=new URL('./reference/monster-parts.png?v=enemy-2',import.meta.url);});
+import {monster} from './monsters.mjs?v=village-1';
+import {MONSTER_PARTS} from './native-monster-parts.mjs?v=village-1';
+export async function loadMonsters(){const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=new URL('./reference/monsters.png?v=village-1',import.meta.url);});
+ const pieces=new Image();await new Promise((resolve,reject)=>{pieces.onload=resolve;pieces.onerror=reject;pieces.src=new URL('./reference/monster-parts.png?v=village-1',import.meta.url);});
  return function draw(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){const m=monster(e.kind);if(!m)return false;const warning=e.state==='warning';
   c.save();
   if(warning&&!preview){c.strokeStyle='#ffe8a0';c.setLineDash([2,2]);c.beginPath();c.ellipse(x+8,y+13,10,5,0,0,Math.PI*2);c.stroke();c.setLineDash([]);c.fillStyle='#fff2bf';c.fillRect(x+7,y-7,2,4);c.fillRect(x+7,y-1,2,1);}

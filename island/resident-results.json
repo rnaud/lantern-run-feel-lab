@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "seeds": 100,
+  "activityStops": 2200,
+  "simulationTicks": 72000,
+  "checks": [
+    "100 deterministic layouts: 8 identities, real homes, reachable activity stops, two visible herb gardens, no blocked thresholds",
+    "Ten two-minute simulations: residents stay on walkable ground, remain separated, and visit multiple places",
+    "Fractional routes survive reload deterministically; old saves acquire residents; corrupt optional resident state is repaired",
+    "Real model interaction faces and pauses residents/player; cancel, reload, skipped steps, healing, delivery and exactly-once reward pass",
+    "Feather, flippers, relic and homecoming change dialogue; homecoming changes routes and activity; relationship progress persists"
+  ]
+}

@@ -1,13 +1,13 @@
-import {monsterContact} from './monster-hitboxes.mjs?v=enemy-2';
-import {monster,makeEnemy} from './monsters.mjs?v=enemy-2';
-import {tickMonster} from './monster-ai.mjs?v=enemy-2';
-import {weaponState,initEquipment} from './equipment.mjs?v=enemy-2';
-import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=enemy-2';
-import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=enemy-2';
+import {monsterContact} from './monster-hitboxes.mjs?v=village-1';
+import {monster,makeEnemy} from './monsters.mjs?v=village-1';
+import {tickMonster} from './monster-ai.mjs?v=village-1';
+import {weaponState,initEquipment} from './equipment.mjs?v=village-1';
+import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=village-1';
+import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=village-1';
 // Adaptation of LADX AnimateRoamingEnemy (03:583C), with bounded local patrols.
 // Original 4-bit fractional velocities: $08 = .5 px/tick; $20 = 2 px/tick.
-import {DIRS} from './generate.mjs?v=enemy-2';
-import {walkable,tileAt,objects} from './physics.mjs?v=enemy-2';
+import {DIRS} from './generate.mjs?v=village-1';
+import {walkable,tileAt,objects} from './physics.mjs?v=village-1';
 import {SWORD_BOXES} from '../world/action-data.mjs?v=combat-5';
 export const TICK_MS=1000/60,SWING_TICKS=14;
 export const swordPhase=t=>t<3?0:t<6?1:2;
@@ -15,7 +15,7 @@ const direction=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx>=0?'right':'left':dy>=0?'d
 const random=e=>{e.rng=(Math.imul(e.rng,1664525)+1013904223)>>>0;return e.rng>>>24;};
 export function createCombat(w,s){return {gear:weaponState(),area:s.area,tick:0,sword:null,hurt:0,hurtFlash:0,grace:60,projectiles:[],effects:[],events:[],enemies:(w.encounters||[]).filter(e=>!s.defeated.includes(e.id)).map(makeEnemy)};}
 export function clearCombat(c,area){c.area=area;c.capture=null;c.playerStun=0;c.suction=null;c.gear=weaponState();c.sword=null;c.projectiles=[];c.effects=[];c.hurt=0;c.hurtFlash=0;c.grace=60;for(const e of c.enemies)e.onScreen=false;}
-export function startSword(s,c){if(c.capture||c.playerStun||s.swimming&&s.mode!=='bestiary'||s.reward||c.sword||c.hurt||s.carrying||s.dead||c.deathTimer)return false;c.sword={tick:0,x:s.x,y:s.y,facing:s.facing,hits:[],cut:false};c.events.push({kind:'swing'});swordBeam(s,c);return true;}
+export function startSword(s,c){if(c.capture||c.playerStun||s.swimming&&s.mode!=='bestiary'||s.reward||s.conversation||c.sword||c.hurt||s.carrying||s.dead||c.deathTimer)return false;c.sword={tick:0,x:s.x,y:s.y,facing:s.facing,hits:[],cut:false};c.events.push({kind:'swing'});swordBeam(s,c);return true;}
 export function swordBox(c){if(!c.sword)return null;const a=c.sword,[x,y,w,h]=SWORD_BOXES[a.facing][swordPhase(a.tick)];return {x:a.x*16+x,y:a.y*16+y,w,h};}
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const body=(x,y)=>({x:x*16+3,y:y*16+4,w:10,h:12});

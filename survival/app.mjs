@@ -1,7 +1,7 @@
 import {playCue} from '../world/audio.mjs';
-import {createRun,step,choose,POWERS,DURATION} from './engine.mjs?v=enemy-2';
-import {loadSkin,renderer} from '../island/art.mjs?v=enemy-2';
-import {requestJump} from '../island/physics.mjs?v=enemy-2';
+import {createRun,step,choose,POWERS,DURATION} from './engine.mjs?v=village-1';
+import {loadSkin,renderer} from '../island/art.mjs?v=village-1';
+import {requestJump} from '../island/physics.mjs?v=village-1';
 import {installControlGuards} from '../shared/controls.mjs';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),held=new Map(),skin=await loadSkin();
 let sound=false,audio;

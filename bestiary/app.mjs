@@ -1,12 +1,12 @@
-import {MONSTERS,monster} from '../island/monsters.mjs?v=enemy-2';
-import {ITEMS,cycleEquipment} from '../island/equipment.mjs?v=enemy-2';
-import {loadSkin,renderer} from '../island/art.mjs?v=enemy-2';
-import {practice,stepStudy} from './engine.mjs?v=enemy-2';
+import {MONSTERS,monster} from '../island/monsters.mjs?v=village-1';
+import {ITEMS,cycleEquipment} from '../island/equipment.mjs?v=village-1';
+import {loadSkin,renderer} from '../island/art.mjs?v=village-1';
+import {practice,stepStudy} from './engine.mjs?v=village-1';
 import {installControlGuards} from '../shared/controls.mjs';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),held=new Map();let skin,run,draw,started=false,paused=false,last=performance.now(),acc=0,queued={},cards=[];
 const release=()=>{held.clear();queued={};};installControlGuards(release);
 try{skin=await loadSkin();}catch(e){$('heading').textContent='Artwork could not load';$('intro').textContent='Reload the page to try again.';throw e;}
-const fidelity=await fetch(new URL('../island/enemy-port-audit.json?v=enemy-2',import.meta.url)).then(r=>{if(!r.ok)throw Error('Behavior audit failed to load');return r.json();});
+const fidelity=await fetch(new URL('../island/enemy-port-audit.json?v=village-1',import.meta.url)).then(r=>{if(!r.ok)throw Error('Behavior audit failed to load');return r.json();});
 const active=()=>started&&!paused&&run.status==='playing';
 function load(kind){run=practice(kind);draw=renderer(run.w,skin);started=false;paused=false;acc=0;release();const m=monster(run.kind);$('name').textContent=m.name;$('species').textContent=m.name.toUpperCase();$('category').textContent=m.category+' · source 0x'+m.id.toString(16).toUpperCase();$('hint').textContent=m.hint;const entry=fidelity.monsters.find(e=>e.id===m.id);$('fidelity').textContent=entry?.implementation==='monster-ai.mjs'?'Behavior: legacy approximation. Individual source port still pending.':'Behavior: source-informed translation. Full native equivalence is not yet verified.';$('source').href='https://github.com/zladx/LADX-Disassembly/blob/2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03/'+m.source;$('overlay').hidden=false;$('heading').textContent='Find the opening.';$('intro').textContent=m.hint;$('start').textContent='Begin encounter →';$('pause').textContent='Pause · Esc';$('equipment').value=run.s.equipment.selected;
  const u=new URL(location.href);u.searchParams.set('enemy',run.kind);history.replaceState({},'',u);for(const card of cards)card.button.setAttribute('aria-pressed',card.kind===run.kind);update();}
