@@ -4,6 +4,17 @@
 
 Every seed contains 24 outdoor environment families, spread over 96 screens (120×64 logical tiles), plus nine dungeon visual themes and three cave environments. This is an original procedural island using native reference graphics. Its layout is generated; it does not assemble copies of the original screens.
 
+The original overworld is 16×16 screens (256), or 160×128 logical tiles. Our
+current 12×8-screen world has 37.5% as many screens; full original map size has
+not yet been implemented.
+
+Adventure pages now **start in Hearthside by default on every launch**, including
+when loading an existing journey. Equipment, money, opened treasures, quests and
+resident relationships are retained. Pending rewards can still be acknowledged.
+An explicit `?start=resume` link restores the saved position; the focused vault
+entry is `vault/?start=entrance`. Explicit biome survey links keep their survey
+location. Combat-only modes retain their own arenas.
+
 Find the feather in the forest, flippers in the waterfall temple, and the relic in the summit shrine. The shrine requires a jump and a sliding counterweight. Bring the relic to the home bell. All other region routes stay open for exploration; equipment adds water access and pit crossings. Caves connect elevations, villages offer rest, and chests contain persistent rewards.
 
 [New: Rupee Rush survival mode](../survival/) · [Equipment coverage and remaining logic gaps](logic-audit.md)
