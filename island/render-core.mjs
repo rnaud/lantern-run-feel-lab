@@ -1,6 +1,7 @@
+import {objects as visibleObjects} from './physics.mjs?v=journey-1';
 import {sprite,text,PALETTES} from '../dungeon/tiles.mjs';
 import {hash,DIRS} from '../world/generate.mjs?v=combat-5';
-import {tileAt,solved,objectsAt,visibleObjects} from '../world/game.mjs?v=combat-5';
+import {tileAt,solved,objectsAt} from '../world/game.mjs?v=combat-5';
 import {swordPhase,swordBox} from '../world/combat.mjs?v=combat-5';
 import {shoreQuarters} from '../world/terrain.mjs?v=combat-5';
 import {biomeAt} from '../world/biomes.mjs?v=combat-5';
@@ -112,7 +113,7 @@ export function createRenderer(world,skin=null){
  function combatSprite(c,name,x,y){if(skin?.action)skin.action(c,name,x*16,y*16);else if(name.startsWith('sword-')){const [,f,p]=name.split('-'),box=swordBox({sword:{facing:f,tick:[0,3,6][Number(p)],x,y}});rect(c,box.x,box.y,box.w,box.h,'#e8eee3');}else if(name.startsWith('hero-'))drawHero(c,x*16,y*16,{facing:name.split('-')[1]});else if(name==='rock')sprite(c,'stone',x*16,y*16,{palette:PALETTES.root});else if(name.startsWith('arrow')){const horizontal=['left','right'].includes(name.slice(6));rect(c,x*16+4,y*16+6,horizontal?12:2,horizontal?2:12,'#ecd9aa');}else{rect(c,x*16+2,y*16+3,12,12,name.startsWith('moblin')?'#547caa':'#cc6157');rect(c,x*16+4,y*16+6,3,2,'#fff0be');rect(c,x*16+10,y*16+6,3,2,'#fff0be');}}
 
  // Static terrain is cached; water and puzzle bridges are redrawn at runtime.
- function floor(a,s,time){const stamp=s.seals.join(',')+':'+s.cut.length;let cached=floors.get(a.id);if(!cached||cached.stamp!==stamp){const cv=document.createElement('canvas');cv.width=a.w*16;cv.height=a.h*16;const c=cv.getContext('2d');for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)drawTile(c,a,s,world,x,y,0);if(a.id==='world')for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)shoreline(c,a,x,y);cached={stamp,cv};floors.set(a.id,cached);}return cached.cv;}
+ function floor(a,s,time){const stamp=s.seals.join(',')+':'+s.cut.length+':'+(skin?.revision||0);let cached=floors.get(a.id);if(!cached||cached.stamp!==stamp){const cv=document.createElement('canvas');cv.width=a.w*16;cv.height=a.h*16;const c=cv.getContext('2d');for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)drawTile(c,a,s,world,x,y,0);if(a.id==='world')for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)shoreline(c,a,x,y);cached={stamp,cv};floors.set(a.id,cached);}return cached.cv;}
 
  function draw(c,s,time,visual,opts={}){
   const combat=opts.combat,swing=combat?.sword;const a=world.areas[s.area],px=visual?.x??s.x,py=visual?.y??s.y;
@@ -131,7 +132,7 @@ export function createRenderer(world,skin=null){
    if(o.type==='player'){
     const lift=visual?.height||0;if(lift){rect(c,o.x*16+4,o.y*16+13,9,2,'#3f593d');c.save();c.translate(0,-Math.round(lift));}
     const gait=visual?.moving?visual.gait||0:0,blink=!combat?.deathTimer&&combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
-    if(!blink){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
+    if(!blink){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait,phase:visual?.moving?visual.distance??gait*8:0});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
     if(swing)combatSprite(c,'sword-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);if(lift)c.restore();
    }else if(o.type==='enemy'){
     if(!o.stun||opts.reduced||Math.floor(combat.tick/2)%2===0){if(skin.monster)skin.monster(c,o);else combatSprite(c,o.kind+'-'+o.facing+'-'+(Math.floor(o.gait/8)%2),o.x,o.y);}
@@ -145,7 +146,7 @@ export function createRenderer(world,skin=null){
   if(opts.effect?.kind==='throw'&&time-opts.effect.at<260&&!opts.reduced){const t=Math.max(0,(time-opts.effect.at)/260),from=opts.effect.from,to=opts.effect.to;drawObject(c,{type:'urn',x:from[0]+(to[0]-from[0])*t,y:from[1]+(to[1]-from[1])*t-Math.sin(t*Math.PI)*.8,w:1,h:1},a,s,time,true);}
   if(opts.effect&&opts.effect.kind!=='throw'&&time-opts.effect.at<280&&!opts.reduced){const life=(time-opts.effect.at)/280,ex=opts.effect.x*16+8,ey=opts.effect.y*16+6;for(let i=0;i<6;i++){const angle=i*Math.PI/3;rect(c,Math.round(ex+Math.cos(angle)*(4+life*13)),Math.round(ey+Math.sin(angle)*(4+life*13)),2,2,opts.effect.kind==='cut'?'#a7d45c':opts.effect.kind==='splash'?'#b9e6eb':CREAM);}}
   if(opts.lens){c.strokeStyle='#fff0ba';c.lineWidth=1;for(const l of a.links)c.strokeRect(l.x*16+.5,l.y*16+.5,15,15);}
-  if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
+  if(a.id==='world'&&s.waypoint){const mark=world.landmarks.find(p=>p.id===s.waypoint)||world.destinations?.find(p=>p.id===s.waypoint);if(mark){c.strokeStyle=CREAM;c.strokeRect(mark.x*16-2,mark.y*16-2,20,20);}}
   const [dx,dy]=DIRS[s.facing],target=objectsAt(world,s,s.x,s.y).find(o=>o.type==='waystone')||objectsAt(world,s,s.x+dx,s.y+dy).find(o=>o.solid!==false||o.type==='waystone'||o.type==='cat'),verb=target&&({keeper:'TALK',sign:'READ',bell:'RING',brazier:'LIGHT',lever:'PRESS',chest:'OPEN',seal:'TAKE',return:'RETURN',well:'REST',bed:'REST',urn:'LIFT',waystone:'TRAVEL',cat:'GREET'}[target.type]);
   c.restore();rect(c,0,128,160,16,'#263e3e');rect(c,0,128,160,1,'#a3bb92');text(c,opts.hudLeft??(s.carrying?'A: THROW':s.won?'VALLEY AWAKE':target?.to&&s.facing==='up'&&s.x===target.doorX&&s.y+dy===target.doorY?'WALK IN':target?.type==='stone'?'WALK: PUSH':verb?`A: ${verb}`:tileAt(world,s,s.x+dx,s.y+dy)==='tallgrass'?'A: CUT':['water','shallows','spring'].includes(tileAt(world,s,s.x+dx,s.y+dy))?'A: SPLASH':'B: SWORD'),4,133,'#f1d999');text(c,opts.hudRight??`RELICS ${s.seals.length}/3`,95,133,'#f5e7bd');return camera;
  }

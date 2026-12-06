@@ -1,7 +1,7 @@
-import {MONSTERS,monster} from '../island/monsters.mjs?v=monsters-1';
-import {ITEMS,cycleEquipment} from '../island/equipment.mjs?v=monsters-1';
-import {loadSkin,renderer} from '../island/art.mjs?v=monsters-1';
-import {practice,stepStudy} from './engine.mjs?v=monsters-1';
+import {MONSTERS,monster} from '../island/monsters.mjs?v=journey-1';
+import {ITEMS,cycleEquipment} from '../island/equipment.mjs?v=journey-1';
+import {loadSkin,renderer} from '../island/art.mjs?v=journey-1';
+import {practice,stepStudy} from './engine.mjs?v=journey-1';
 import {installControlGuards} from '../shared/controls.mjs';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),held=new Map();let skin,run,draw,started=false,paused=false,last=performance.now(),acc=0,queued={},cards=[];
 const release=()=>{held.clear();queued={};};installControlGuards(release);

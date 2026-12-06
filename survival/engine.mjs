@@ -1,10 +1,10 @@
-import {byId,makeEnemy} from '../island/monsters.mjs?v=monsters-1';
+import {byId,makeEnemy} from '../island/monsters.mjs?v=journey-1';
 import {rng,hash} from '../world/seed.mjs';
-import {initial} from '../island/model.mjs?v=monsters-1';
-import {controller,advance,fits,DIRS} from '../island/physics.mjs?v=monsters-1';
-import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=monsters-1';
-import {giveEquipment} from '../island/equipment.mjs?v=monsters-1';
-import {useEquipment,tickWeapons} from '../island/weapons.mjs?v=monsters-1';
+import {initial} from '../island/model.mjs?v=journey-1';
+import {controller,advance,fits,DIRS} from '../island/physics.mjs?v=journey-1';
+import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=journey-1';
+import {giveEquipment} from '../island/equipment.mjs?v=journey-1';
+import {useEquipment,tickWeapons} from '../island/weapons.mjs?v=journey-1';
 export const DURATION=60*300;
 export const POWERS={
  sword:{name:'Whirling blade',desc:'An automatic sword swing. Each rank swings faster.',max:5},

@@ -6,6 +6,8 @@ Before this pass, exploration used Moblins and Octoroks; survival's champion was
 
 Every entry has a playable practice encounter. 107 have captured native actor sprites; Fireball Shooter is an invisible controller and is represented by a native dungeon statue. All six Nightmare combat forms have captured body frames. New overworld species are chosen by habitat; aquatic species require connected water. Village safe zones remain free of hostiles. Dungeon studies have themed guards. The entire roster is available through the field guide, **not randomly mixed into every island or survival wave**.
 
+The subsequent [journey pass](journey-quality.md) refines twelve common profiles and adds a complete generated item dungeon, including a new Gohma scuttle/open-eye sequence.
+
 ## What comes from the source
 
 - Entity IDs, handler paths, health groups, initial health, contact damage and the 13 known attack-response columns are read from the pinned build's symbol-addressed tables. [Damage tables and response semantics](https://github.com/zladx/LADX-Disassembly/blob/2a5c2c0d6df93a54df81ae9e1fe28b5c2fd60d03/src/code/entities/bank3.asm). Special responses distinguish stun, burn and transformation; handler-specific defenses are layered on top.

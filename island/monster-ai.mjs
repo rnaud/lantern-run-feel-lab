@@ -1,5 +1,6 @@
-import {monster,byId,makeEnemy} from './monsters.mjs?v=monsters-1';
-import {DIRS,tileAt} from './physics.mjs?v=monsters-1';
+import {tickCommon} from './common-enemies.mjs?v=journey-1';
+import {monster,byId,makeEnemy} from './monsters.mjs?v=journey-1';
+import {DIRS,tileAt} from './physics.mjs?v=journey-1';
 export const aim=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';
 const rand=e=>{e.rng=(Math.imul(e.rng,1664525)+1013904223)>>>0;return e.rng/4294967296;};
 const vector=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return [dx/n,dy/n];};
@@ -13,7 +14,7 @@ const JUMP=new Set(['hopper','gel','slime','water-hop','lava-hop','hopper-bomb']
 const DIVE=new Set(['bat','crow','winged','vire','eagle']);
 const LUNGE=new Set(['duelist','snake','statue','spiked','grabber','hinox','boxer','moblin-king','turtle']);
 const BOSS=new Set(['moldorm','facade','slime-eye','genie','slime-eel','gohma','master-stalfos','dodongo','hot-head','angler','rolling-bones','armos-knight','cue-ball','smasher','creeper','avalaunch','giant-electric','hardhit','nightmare']);
-export function tickMonster(w,s,c,e,p,io){const m=monster(e.kind),b=m.behavior;if(b==='shooter')return false;
+export function tickMonster(w,s,c,e,p,io){if(tickCommon(w,s,c,e,p,io))return true;const m=monster(e.kind),b=m.behavior;if(b==='shooter')return false;
  e.age++;e.phaseAge++;e.gait++;e.timer--;e.iframe=Math.max(0,(e.iframe||0)-1);e.flipped=Math.max(0,(e.flipped||0)-1);e.exposed=Math.max(0,(e.exposed||0)-1);
  const distance=Math.hypot(e.x-p.x,e.y-p.y),v=vector(e,p),move=(dx,dy,speed)=>io.move(e,dx*speed,dy*speed),walk=(speed=.025)=>{e.facing=aim(...v);return move(...v,speed);},warn=(ticks=28)=>{lock(e,p);enter(e,'warning',ticks);},hit=()=>{if(!e.hidden&&e.height<6&&distance<(e.size||1)*.55+.25)io.damage(e);};
  e.height??=0;e.hidden=false;if(b==='creeper'&&!e.formationStarted){e.formationStarted=true;for(let i=0;i<3;i++)spawnChild(c,e,0x19,i);}if(e.carried){e.hidden=true;return true;}if(e.collapsed)e.collapsed--;
@@ -95,6 +96,13 @@ export function tickMonster(w,s,c,e,p,io){const m=monster(e.kind),b=m.behavior;i
   else if(e.state==='warning'&&e.timer<=0){enter(e,'attack',phase===0?36:50);if(phase===1)volley(c,e,1,0,{reflectable:true,speed:.075});if(phase===3)volley(c,e,3,.55,{speed:.09});}
   else if(e.state==='attack'){if(phase===0){e.height=Math.sin(Math.PI*(36-e.timer)/36)*14;move(...e.aim,.05);}if(phase===3)move(...e.aim,.04);if(e.timer<=0){e.height=0;enter(e,'recover',75);}}
   else if(e.state==='recover'&&e.timer<=0)enter(e,'pause',40);hit();return true;
+ }
+ if(b==='gohma'){
+  if(e.state==='pause'&&e.timer<=0)warn(36);
+  else if(e.state==='warning'&&e.timer<=0){e.aim=[Math.sign(e.target.x-e.x)||1,0];enter(e,'charge',48);}
+  else if(e.state==='charge'){if(!move(...e.aim,.075)||e.timer<=0){enter(e,'recover',100);e.open=true;}}
+  else if(e.state==='recover'){if(e.timer===65){lock(e,p);volley(c,e,1,0,{speed:.07});}if(e.timer<=0){e.open=false;enter(e,'pause',55);}}
+  hit();return true;
  }
  if(BOSS.has(b)){
   if(e.state==='pause'&&e.timer<=0)warn(40);

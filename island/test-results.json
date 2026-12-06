@@ -5,7 +5,7 @@
   "distinctGeographies": 100,
   "biomes": 24,
   "reachableDoors": 1995,
-  "rewardChests": 198,
+  "rewardChests": 844,
   "mechanics": [
     "swimming gate",
     "automatic water entry",

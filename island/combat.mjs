@@ -1,12 +1,12 @@
-import {monster,makeEnemy} from './monsters.mjs?v=monsters-1';
-import {tickMonster} from './monster-ai.mjs?v=monsters-1';
-import {weaponState,initEquipment} from './equipment.mjs?v=monsters-1';
-import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=monsters-1';
-import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=monsters-1';
+import {monster,makeEnemy} from './monsters.mjs?v=journey-1';
+import {tickMonster} from './monster-ai.mjs?v=journey-1';
+import {weaponState,initEquipment} from './equipment.mjs?v=journey-1';
+import {hitEnemy,finishEnemy,swordBeam,solidShot} from './weapons.mjs?v=journey-1';
+import {spawnDrop,tickPickups,REWARD_READY,DEATH_TICKS} from './interactions.mjs?v=journey-1';
 // Adaptation of LADX AnimateRoamingEnemy (03:583C), with bounded local patrols.
 // Original 4-bit fractional velocities: $08 = .5 px/tick; $20 = 2 px/tick.
-import {DIRS} from './generate.mjs?v=monsters-1';
-import {walkable,tileAt,objects} from './physics.mjs?v=monsters-1';
+import {DIRS} from './generate.mjs?v=journey-1';
+import {walkable,tileAt,objects} from './physics.mjs?v=journey-1';
 import {SWORD_BOXES} from '../world/action-data.mjs?v=combat-5';
 export const TICK_MS=1000/60,SWING_TICKS=14;
 export const swordPhase=t=>t<3?0:t<6?1:2;
@@ -23,7 +23,7 @@ function enemyCanMove(w,s,e,x,y){const m=monster(e.kind),a=e.arena;if(x<a.x||y<a
  if(['boss','miniboss'].includes(m?.category)){const b=m.bounds;if(x+b.left/16<a.x||x+b.right/16>a.x+a.w||y+b.top/16<a.y||y+b.bottom/16>a.y+a.h)return false;}
  if(s.mode!=='survival'&&s.mode!=='bestiary'&&Math.hypot(x-e.homeX,y-e.homeY)>3)return false;
  return [[.2,.35],[.8,.35],[.2,.9],[.8,.9]].every(([dx,dy])=>{const t=tileAt(w,s,Math.floor(x+dx),Math.floor(y+dy),s.area);if(m?.domain==='water')return ['water','current','shallows'].includes(t);if(m?.domain==='air')return !!t&&!['wall','cliff','foundation','void'].includes(t);return !['water','current','void','quicksand','pit','lava'].includes(t)&&walkable(w,s,Math.floor(x+dx),Math.floor(y+dy),s.area);});}
-function moveEnemy(w,s,e,dx,dy){let moved=false;if(enemyCanMove(w,s,e,e.x+dx,e.y)){e.x+=dx;moved=true;}if(enemyCanMove(w,s,e,e.x,e.y+dy)){e.y+=dy;moved=true;}return moved;}
+function moveEnemy(w,s,e,dx,dy){let moved=false;if(dx&&enemyCanMove(w,s,e,e.x+dx,e.y)){e.x+=dx;moved=true;}if(dy&&enemyCanMove(w,s,e,e.x,e.y+dy)){e.y+=dy;moved=true;}return moved;}
 
 function clearStrike(w,s,a,e,ignoreTarget=false){const dx=e.x-a.x,dy=e.y-a.y,n=Math.ceil(Math.hypot(dx,dy)*4);for(let i=1;i<n;i++){const x=Math.floor(a.x+.5+dx*i/n),y=Math.floor(a.y+.5+dy*i/n);if(ignoreTarget&&x===Math.floor(e.x+.5)&&y===Math.floor(e.y+.5))continue;if(solidShot(w,s,x,y))return false;}return true;}
 function damage(w,s,c,player,from){if(from.contactDamage===0)return;if(c.grace||c.hurt||player.height>=5||s.dead||c.deathTimer||c.gear?.shots.some(q=>q.pull))return;if(c.gear?.guard&&!from.unblockable){const [dx,dy]=DIRS[s.facing];if((from.x-player.x)*dx+(from.y-player.y)*dy>.15){if(!c.gear.blockCooldown)c.events.push({kind:'parry'});c.gear.blockCooldown=8;if(monster(from.kind)?.behavior==='spiked'){from.flipped=150;from.state='exposed';}if(monster(from.kind)?.behavior==='urchin'){from.recoil=DIRS[s.facing];from.recoilTicks=12;from.stun=12;}return 'blocked';}}c.grace=60;c.hurt=8;c.recoil=DIRS[direction(player.x-from.x,player.y-from.y)];c.hurtFlash=60;c.sword=null;s.health=Math.max(0,s.health-(from.contactDamage??1));if(monster(from.kind)?.behavior==='grabber'&&s.equipment?.owned.includes('shield')){from.stolenShield=true;s.equipment.selected='sword';s.message='The Like Like swallowed your shield. Defeat it to recover it.';}c.events.push({kind:'hurt'});c.effects.push({kind:'hurt',x:player.x,y:player.y,life:12});
@@ -44,16 +44,16 @@ export function tickCombat(w,s,c,player={x:s.x,y:s.y}){
   for(let y=Math.max(0,Math.floor(box.y/16));y<=Math.floor((box.y+box.h-1)/16);y++)for(let x=Math.max(0,Math.floor(box.x/16));x<=Math.floor((box.x+box.w-1)/16);x++)if(tileAt(w,s,x,y)==='tallgrass'&&clearStrike(w,s,sword,{x,y},true))cut(`grass:${s.area}:${x},${y}`,x,y,false);
  }
  {
-  const visible=c.enemies.filter(e=>e.hp>0&&(e.area||'world')===s.area&&(['survival','bestiary'].includes(s.mode)||Math.abs(e.x-player.x)<5&&Math.abs(e.y-player.y)<4));
+  const visible=c.enemies.filter(e=>e.hp>0&&(e.area||'world')===s.area&&(s.area!=='world'||['survival','bestiary'].includes(s.mode)||Math.abs(e.x-player.x)<5&&Math.abs(e.y-player.y)<4));
   for(const e of c.enemies)if(!visible.includes(e))e.onScreen=false;
   for(const e of visible){
-   if(!e.onScreen){e.onScreen=true;e.state='pause';e.timer=55;e.facing=direction(player.x-e.x,player.y-e.y);}
+   if(!e.onScreen){e.onScreen=true;e.state='pause';e.timer=e.activationGrace||55;e.facing=direction(player.x-e.x,player.y-e.y);}
    // A sentry owns a firing lane; its aim locks before its visible warning.
    if(e.role==='sentry'&&e.state==='walk'){e.state='pause';e.timer=45;e.facing=direction(player.x-e.x,player.y-e.y);}
    if(box&&!e.hidden&&!sword.hits.includes(e.id)&&overlaps(box,body(e.x,e.y))&&clearStrike(w,s,sword,e)){sword.hits.push(e.id);hitEnemy(w,s,c,e,initEquipment(s).levels.sword,sword.facing,12,'sword');c.hitstop=3;if(e.hp<=0)continue;
    }
    if(e.stun){if(e.collapsed)e.collapsed--;if(e.flipped)e.flipped--;if(e.exposed)e.exposed--;if(e.iframe)e.iframe--;if(e.recoilTicks>0){e.recoilTicks--;const [dx,dy]=e.recoil,x=e.x+dx*2/16,y=e.y+dy*2/16;if(monster(e.kind)?.behavior==='beetle'&&[[.2,.35],[.8,.35],[.2,.9],[.8,.9]].some(([ox,oy])=>tileAt(w,s,Math.floor(x+ox),Math.floor(y+oy))==='pit')){hitEnemy(w,s,c,e,e.hp,e.facing,0,'pit');continue;}if(enemyCanMove(w,s,e,x,y)){e.x=x;e.y=y;}}e.stun--;continue;}
-   const handled=tickMonster(w,s,c,e,player,{move:(o,dx,dy)=>moveEnemy(w,s,o,dx,dy),canMove:(o,x,y)=>enemyCanMove(w,s,o,x,y),damage:from=>damage(w,s,c,player,from)});
+   const handled=tickMonster(w,s,c,e,player,{move:(o,dx,dy)=>moveEnemy(w,s,o,dx,dy),canMove:(o,x,y)=>enemyCanMove(w,s,o,x,y),clear:(a,b)=>!safeZone(w,b.x,b.y,s.area)&&clearStrike(w,s,a,b),damage:from=>damage(w,s,c,player,from)});
    if(handled){if(e.hp<=0)finishEnemy(w,s,c,e);continue;}
    if(s.mode==='survival'){
     const dx=player.x-e.x,dy=player.y-e.y,n=Math.hypot(dx,dy)||1;e.facing=direction(dx,dy);e.gait++;e.timer--;

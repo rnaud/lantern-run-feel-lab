@@ -1,8 +1,10 @@
-import {encounterKind,byId} from './monsters.mjs?v=monsters-1';
-import {REWARD_ITEMS} from './equipment.mjs?v=monsters-1';
-import {connectDrainage} from './drainage.mjs?v=monsters-1';
+import {buildDestinations,composeEncounters} from './destinations.mjs?v=journey-1';
+import {installVault} from './vault.mjs?v=journey-1';
+import {encounterKind,byId} from './monsters.mjs?v=journey-1';
+import {REWARD_ITEMS} from './equipment.mjs?v=journey-1';
+import {connectDrainage} from './drainage.mjs?v=journey-1';
 import {rng,hash} from '../world/seed.mjs';
-import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=monsters-1';
+import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=journey-1';
 export const VERSION='island-1',COLS=12,ROWS=8,W=COLS*10,H=ROWS*8,DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const shuffle=(a,r)=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 const key=(x,y)=>x+','+y;
@@ -144,5 +146,5 @@ export function generate(seed='lantern-valley'){
  for(const id of ['tail','bottle','key','catfish','turtle-room','grotto']){const room=w.areas[id];room.tiles[3][2]='floor';room.objects.push({id:id+'-practice',type:id==='turtle-room'?'ice':id==='grotto'?'brazier':id==='catfish'?'anchor':'rock',x:2,y:3,w:1,h:1,breakable:id==='tail',heavy:id==='key',solid:true});}
  w.areas.cave.objects.push({id:'sleeping-monument',type:'anchor',x:7,y:5,w:1,h:1,dormant:true});
  for(const id of ['tail','face','turtle-room','bottle','key','angler','catfish','eagle','color','grotto']){w.areas[id].tiles[3][7]='floor';w.encounters.push({id:'guard-'+id,area:id,x:7,y:3,kind:byId({tail:0x1a,face:0x1f,'turtle-room':0xa1,bottle:0x19,key:0x1e,angler:0x9c,catfish:0x21,eagle:0xbd,color:0xec,grotto:0x29}[id]),seed:hash(seed+id),arena:{x:1,y:1,w:8,h:6},role:'sentry'});}
- a.water=a.tiles.map(row=>row.map(t=>['water','current'].includes(t)));w.signature=w.regions.map(g=>g.biome+':'+g.x+','+g.w).join('|')+';'+w.edges.map(e=>e.id).join(',');return w;
+ installVault(w);buildDestinations(w);composeEncounters(w);a.water=a.tiles.map(row=>row.map(t=>['water','current'].includes(t)));w.signature=w.regions.map(g=>g.biome+':'+g.x+','+g.w).join('|')+';'+w.edges.map(e=>e.id).join(',');return w;
 }

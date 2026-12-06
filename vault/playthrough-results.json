@@ -1,0 +1,702 @@
+{
+  "passed": true,
+  "controls": "Observation-driven simulation controller; normal player health, no invulnerability or state unlocks",
+  "results": [
+    {
+      "seed": "journey-proof",
+      "ticks": 3475,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 317,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 442,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 596,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 688,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1497,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1610,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 1827,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2054,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2221,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2296,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2600,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 2768,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2951,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3077,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3203,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3329,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3455,
+          "health": 8
+        }
+      ],
+      "complete": true
+    },
+    {
+      "seed": "vault-0",
+      "ticks": 3772,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 358,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 502,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 659,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 767,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1751,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1853,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 2051,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2275,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2489,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2593,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2897,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 3065,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 3248,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3374,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3500,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3626,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3752,
+          "health": 8
+        }
+      ],
+      "complete": true
+    },
+    {
+      "seed": "vault-1",
+      "ticks": 3700,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 317,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 461,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 618,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 726,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1710,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1812,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 2010,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2234,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2448,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2521,
+          "health": 5
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2825,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 2993,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 3176,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3302,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3428,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3554,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3680,
+          "health": 8
+        }
+      ],
+      "complete": true
+    },
+    {
+      "seed": "vault-2",
+      "ticks": 3700,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 317,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 461,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 618,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 726,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1710,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1812,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 2010,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2234,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2448,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2521,
+          "health": 5
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2825,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 2993,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 3176,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3302,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3428,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3554,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3680,
+          "health": 8
+        }
+      ],
+      "complete": true
+    },
+    {
+      "seed": "fern-chain",
+      "ticks": 3475,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 317,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 442,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 596,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 688,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1497,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1610,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 1827,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2054,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2221,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2296,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2600,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 2768,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2951,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3077,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3203,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3329,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3455,
+          "health": 8
+        }
+      ],
+      "complete": true
+    },
+    {
+      "seed": "copper-causeway",
+      "ticks": 3700,
+      "health": 8,
+      "trace": [
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 109,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 317,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-guard",
+          "tick": 461,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-guard",
+          "tick": 618,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-sentinel",
+          "tick": 726,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-sentinel",
+          "tick": 1710,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-item",
+          "tick": 1812,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-practice",
+          "tick": 2010,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 2234,
+          "health": 6
+        },
+        {
+          "event": "clear",
+          "area": "vault-lock",
+          "tick": 2448,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 2521,
+          "health": 5
+        },
+        {
+          "event": "clear",
+          "area": "vault-boss",
+          "tick": 2825,
+          "health": 5
+        },
+        {
+          "event": "enter",
+          "area": "vault-reward",
+          "tick": 2993,
+          "health": 6
+        },
+        {
+          "event": "enter",
+          "area": "vault-boss",
+          "tick": 3176,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lock",
+          "tick": 3302,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-hub",
+          "tick": 3428,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-lesson",
+          "tick": 3554,
+          "health": 8
+        },
+        {
+          "event": "enter",
+          "area": "vault-foyer",
+          "tick": 3680,
+          "health": 8
+        }
+      ],
+      "complete": true
+    }
+  ]
+}

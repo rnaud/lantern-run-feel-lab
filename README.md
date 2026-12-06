@@ -1,3 +1,5 @@
+[Play Tideglass Vault — the complete dungeon](https://rnaud.github.io/lantern-run-feel-lab/vault/) · [Open the procedural asset atelier](https://rnaud.github.io/lantern-run-feel-lab/atelier/) · [Journey changes and fidelity notes](island/journey-quality.md)
+
 [Play the new Field Guide — 108 encounter entries](https://rnaud.github.io/lantern-run-feel-lab/bestiary/) · [Monster coverage and fidelity](island/monster-coverage.md)
 
 [Play Rupee Rush — the new survival mode](https://rnaud.github.io/lantern-run-feel-lab/survival/) · [Equipment and logic audit](island/logic-audit.md)
@@ -6,9 +8,9 @@
 
 **[Play the procedural island](https://rnaud.github.io/lantern-run-feel-lab/)** · **[Compare all environments with their original references](https://rnaud.github.io/lantern-run-feel-lab/island/quality/)**
 
-Every seed contains 24 outdoor environment families across 96 screens: two villages, prairies, forest, swamp, wasteland, cemetery, castle grounds, ruins, desert, beach, bay, lakes, rapids, foothills and distinct mountain regions. Nine dungeon visual themes and three cave environments extend the island indoors.
+Every seed contains 24 outdoor environment families across 96 screens: two villages, prairies, forest, swamp, wasteland, cemetery, castle grounds, ruins, desert, beach, bay, lakes, rapids, foothills and distinct mountain regions. Nine dungeon visual themes and three cave environments extend the island indoors. Tail Cave now leads into the eleven-room Tideglass Vault: a stone lesson, shield fight, miniboss, hookshot, traversal trial, mixed encounter, boss and persistent return shortcut.
 
-Find the forest feather, collect flippers from the waterfall temple, cross the summit shrine and bring its relic home. Walk through doors, cut bushes, swim, navigate currents, avoid quicksand and explore cave shortcuts. Region sizes, neighbors, paths and scenery vary by seed while all environments remain present.
+Find the forest feather, collect flippers from the waterfall temple, cross the summit shrine and bring its relic home. Walk through doors, cut bushes, swim, navigate currents, avoid quicksand and explore cave shortcuts. Region sizes, neighbors, paths and scenery vary by seed while all environments remain present. Every biome has a named destination and approach instructions; choose one to trace a traversable atlas route. Twelve common enemy profiles have distinct source-informed movement and counterplay.
 
 All five main pages share this generator with different default seeds: [Lantern Vale](https://rnaud.github.io/lantern-run-feel-lab/), [The Far Fields](https://rnaud.github.io/lantern-run-feel-lab/lab/), [Hearthwood](https://rnaud.github.io/lantern-run-feel-lab/rooms/), [Rainbell Isles](https://rnaud.github.io/lantern-run-feel-lab/dungeon/), and [The Fivefold Wilds](https://rnaud.github.io/lantern-run-feel-lab/conservatory/).
 
@@ -22,4 +24,4 @@ The static site needs no build. Serve the repository root with `python3 -m http.
 
 The [previous compact adventure](region/) retains its `region-1` saves. [Earlier large worlds](world/legacy.html) retain `wayfarer-4` saves. The new island uses `island-1`, with separate survey saves for the comparison page's direct environment links. Controlled A/B games and room studies remain in [archived experiments](ARCHIVE.md).
 
-Original Zelda graphics belong to Nintendo and are credited reference assets. Layouts are procedural; these pixels are extracted source art. [Original asset provenance](world/reference/README.md) · [New biome study](island/biome-study.md). No ROM is included. This environment implementation is not a full port of the original game or a controlled experiment proving a skill's effect.
+Original Zelda graphics belong to Nintendo and are credited reference assets. Layouts are procedural. The reference mode uses extracted source art; the optional procedural first batch uses new editable recipes for common actors, terrain, props, icons and effects, retaining native fallback for unconverted assets. [Original asset provenance](world/reference/README.md) · [New biome study](island/biome-study.md). No ROM is included. This environment implementation is not a full port of the original game or a controlled experiment proving a skill's effect.

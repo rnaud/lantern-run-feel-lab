@@ -1,4 +1,4 @@
-import {NATIVE_MONSTERS} from './native-monsters.mjs?v=monsters-1';
+import {NATIVE_MONSTERS} from './native-monsters.mjs?v=journey-1';
 // Each source entity is assigned explicitly. These are top-down encounter
 // adaptations, not an emulation of the assembly handlers or dungeon scripts.
 // format: IDs | behavior | habitat | counterplay

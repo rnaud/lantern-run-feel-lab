@@ -1,4 +1,4 @@
-import {DIRS} from './physics.mjs?v=monsters-1';
+import {DIRS} from './physics.mjs?v=journey-1';
 // Native inventory/action sprites, with independently drawn chains and effect particles.
 export function drawWeapons(ctx,skin,s,p,c,camera,area){const g=c.gear;if(!g)return;ctx.save();ctx.beginPath();ctx.rect(0,0,160,128);ctx.clip();ctx.translate(-camera.x,-camera.y);
  const item=(id,x,y)=>skin.item(ctx,id,x*16,y*16);

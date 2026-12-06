@@ -1,14 +1,15 @@
-import {loadMonsters} from './monster-art.mjs?v=monsters-1';
-import {ITEMS} from './equipment.mjs?v=monsters-1';
-import {transitionAlpha} from './transitions.mjs?v=monsters-1';
-import {drawWeapons} from './weapon-art.mjs?v=monsters-1';
+import {editableSkin} from '../atelier/skin.mjs?v=journey-1';
+import {loadMonsters} from './monster-art.mjs?v=journey-1';
+import {ITEMS} from './equipment.mjs?v=journey-1';
+import {transitionAlpha} from './transitions.mjs?v=journey-1';
+import {drawWeapons} from './weapon-art.mjs?v=journey-1';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=monsters-1';
-import {focus} from './model.mjs?v=monsters-1';
-import {BIOMES} from './biomes.mjs?v=monsters-1';
+import {createRenderer} from './render-core.mjs?v=journey-1';
+import {focus} from './model.mjs?v=journey-1';
+import {BIOMES} from './biomes.mjs?v=journey-1';
 import {grassQuarters} from '../world/terrain.mjs';
-export async function loadSkin(){
+export async function loadSkin(options={}){
  const base=await loadBase(),drawMonster=await loadMonsters(),root=new URL('./reference/',import.meta.url);
  const rewards=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=new URL('rewards.png',root);});
  const equipment=await fetch(new URL('equipment.json',root)).then(r=>r.json());
@@ -20,8 +21,10 @@ export async function loadSkin(){
  const assembly=(c,ctx,grid,x,y)=>grid.forEach((row,dy)=>row.forEach((id,dx)=>block(c,ctx,id,x+dx*16,y+dy*16)));
  const source=(a,x,y)=>a.studyContext|| (a.id==='world'?BIOMES[a.biomes[y]?.[x]||'prairie'].source:a.context||'in-01-36');
  const water=(c,x,y,time=0)=>base.block(c,'ow-00-81',0x0e,x,y,time,true);
- return {...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
+ const native={...base,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
  object(c,o,a,s,time,reduced){const ctx=o.context||source(a,Math.floor(o.x),Math.floor(o.y)),x=o.x*16,y=o.y*16;
+  if(o.type==='sign'&&a.role==='vault'){block(c,'ow-00-a1',0xd4,x,y);return;}
+  if(o.type==='gate'){c.fillStyle='#293b40';c.fillRect(x,y,16,16);c.fillStyle='#cfaa65';for(let n=2;n<16;n+=4)c.fillRect(x+n,y,2,16);c.fillRect(x,y+4,16,2);return;}
   if(o.grid&&o.type!=='rock'){assembly(c,ctx,o.grid,x,y);return;}
   if(o.type==='house'){assembly(c,ctx,[[0x55,0x5a,0x56],[0x57,0x59,0x58],[0x5b,0xe2,0x5b]],x,y);return;}
   if(o.type==='bush'){block(c,ctx,0x5c,x,y);return;}
@@ -54,10 +57,10 @@ export async function loadSkin(){
   if(t==='lush'){for(const part of grassQuarters(a,x,y)){c.save();c.beginPath();c.rect(xx+part.q%2*8,yy+Math.floor(part.q/2)*8,8,8);c.clip();draw(part.id);c.restore();}return;}
   if(t==='tallgrass'&&!s.cut.includes(a.id+':'+x+','+y)){draw(0x0a);return;}
   if(t==='paving'){block(c,'ow-00-a1',0x0c,xx,yy);return;}draw(t==='path'?0x0b:0x04);
- }};
+ }};return editableSkin(native,options);
 }
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
- draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8)},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
+ draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});
  drawWeapons(c,skin,s,p,combat,camera,w.areas[s.area]);
  if(s.reward){const q=s.reward;c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);const lift=8+Math.min(16,q.tick)/4;
   if(q.kind==='relic')skin.object(c,{type:'seal',seal:0,x:q.x,y:q.y-lift/16},w.areas[s.area],{...s,seals:[]},0,true);else skin.reward(c,q.kind,q.x*16,q.y*16-lift);c.restore();

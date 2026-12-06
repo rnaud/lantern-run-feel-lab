@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "frames": 3490,
+  "trace": [
+    "vault-lesson",
+    "vault-hub",
+    "vault-guard",
+    "vault-sentinel",
+    "vault-item",
+    "vault-practice",
+    "vault-lock",
+    "vault-boss",
+    "vault-reward",
+    "vault-boss",
+    "vault-lock",
+    "vault-hub",
+    "vault-lesson",
+    "vault-foyer"
+  ],
+  "health": 8
+}

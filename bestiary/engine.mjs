@@ -1,9 +1,9 @@
-import {MONSTERS,monster,makeEnemy,byId} from '../island/monsters.mjs?v=monsters-1';
-import {initial} from '../island/model.mjs?v=monsters-1';
-import {ITEMS,giveEquipment} from '../island/equipment.mjs?v=monsters-1';
-import {controller,advance,requestJump} from '../island/physics.mjs?v=monsters-1';
-import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=monsters-1';
-import {tickWeapons,useEquipment,finishEnemy} from '../island/weapons.mjs?v=monsters-1';
+import {MONSTERS,monster,makeEnemy,byId} from '../island/monsters.mjs?v=journey-1';
+import {initial} from '../island/model.mjs?v=journey-1';
+import {ITEMS,giveEquipment} from '../island/equipment.mjs?v=journey-1';
+import {controller,advance,requestJump} from '../island/physics.mjs?v=journey-1';
+import {createCombat,startSword,tickCombat} from '../island/combat.mjs?v=journey-1';
+import {tickWeapons,useEquipment,finishEnemy} from '../island/weapons.mjs?v=journey-1';
 import {hash} from '../world/seed.mjs';
 export function practice(kind='moblin'){const m=monster(kind)||MONSTERS[0],W=10,H=8;
  const a={id:'world',name:m.name+' · encounter study',w:W,h:H,theme:'garden',tiles:[],biomes:[],regions:[],objects:[],links:[],native:{},cliffParts:{},bridgeAxis:{},currents:{},quicksand:[]};

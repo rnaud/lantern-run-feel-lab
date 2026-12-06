@@ -1,5 +1,5 @@
-import {monster} from './monsters.mjs?v=monsters-1';
-export async function loadMonsters(){const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=new URL('./reference/monsters.png?v=monsters-1',import.meta.url);});
+import {monster} from './monsters.mjs?v=journey-1';
+export async function loadMonsters(){const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=new URL('./reference/monsters.png?v=journey-1',import.meta.url);});
  return function draw(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){const m=monster(e.kind);if(!m)return false;const warning=e.state==='warning';
   c.save();
   if(warning&&!preview){c.strokeStyle='#ffe8a0';c.setLineDash([2,2]);c.beginPath();c.ellipse(x+8,y+13,10,5,0,0,Math.PI*2);c.stroke();c.setLineDash([]);c.fillStyle='#fff2bf';c.fillRect(x+7,y-7,2,4);c.fillRect(x+7,y-1,2,1);}
@@ -11,7 +11,7 @@ export async function loadMonsters(){const image=new Image();await new Promise((
   // Body frames, not detached projectiles or an initial invisible/shadow pose.
   const area=f=>(f.box[2]-f.box[0])*(f.box[3]-f.box[1]),largest=Math.max(...frames.map(area));const substantial=frames.filter(f=>area(f)>(['boss','miniboss'].includes(m.category)?largest*.55:60));if(substantial.length)frames=substantial;
   const facing={right:0,left:1,up:2,down:3}[e.facing],direct=frames.filter(f=>f.direction===facing);if(direct.length>=2)frames=direct;
-  const f=frames[Math.floor(tick/10)%frames.length];
+  const pose=e.kind==='tektite'?(e.state==='jump'?0:1):e.kind==='keese'?(e.state==='flight'?Math.floor(tick/8)%2:0):e.kind==='stalfos-aggressive'?(e.state==='jump'?2:Math.floor(tick/8)%2):m.behavior==='gohma'?(e.open?2:0):null;const f=(pose===null?null:frames.find(f=>f.variant===pose))||frames[Math.floor(tick/10)%frames.length];
   if(f){const n=f.index;if(e.flipped){c.translate(x+8,y+8);c.scale(1,-1);x=-8;y=-8;}
    c.drawImage(image,n%16*96,Math.floor(n/16)*96,96,96,Math.round(x)-40,Math.round(y)-40,96,96);
   }else if(m.behavior==='emitter'){c.fillStyle='#6b7570';c.fillRect(x+1,y+1,14,14);c.fillStyle='#303f40';c.fillRect(x+4,y+5,8,5);}

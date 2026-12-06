@@ -50,14 +50,14 @@ These are our generated-world rewards, not a reconstruction of the original acqu
 
 ## Remaining substantial gaps
 
-1. **Dungeon progression:** generated multi-room dependency graphs, small/boss keys, locked doors, room-clear shutters, persistent switch groups, reset rules, compass/map, miniboss and boss rewards. Current dungeon themes are chiefly single-room studies; the shrine is the more complete puzzle.
+1. **Dungeon progression:** [Tideglass Vault](../vault/) now supplies an eleven-room dependency graph, permanent gates, room-clear shutters, a resettable stone, room map, miniboss, hookshot teaching/traversal, boss reward and return shortcut. Small/boss-key budgets, additional dungeon grammars and multi-switch puzzle groups remain unimplemented. The older themed interiors remain single-room studies.
 2. **Enemy and boss fidelity:** the [108-entry roster pass](monster-coverage.md) adds native body art, the original base weapon-response table, distinct behavior families, defenses, transformations and adapted boss counters. Remaining work includes exact source state machines, multipart hitboxes, room scripts, wind/knockout mechanics and side-view physics. Broad roster coverage is not complete assembly parity.
 3. **Player-state parity:** ledge hops, swimming attacks/diving, drowning/fall animation parity, ladders and side-view physics, weapon cancellation exceptions, exact hurt/invulnerability ownership, original camera scrolling and full equipment animation tables.
 4. **World reactions:** bombable wall passages, burnable-tree secrets, dark-room illumination, all room-specific powder transformations, push direction/one-way rules, timed floors and room-specific scripts. Current rocks, ice and braziers are reusable primitives, not complete puzzle networks.
 5. **Campaign:** story flags, trade sequence, follower behavior, dungeon instruments, NPC schedules/dialogue, original shops/minigames, song quests, save/death menus and ending. A new procedural quest graph needs its own design rather than copying flags into unrelated rooms.
 6. **Presentation fidelity:** complete source sound/music/animation sequencing and palette fade arithmetic. This pass adds readable behavior but does not make every effect a native asset or every tick cycle-accurate.
 
-Recommended next work: build one complete generated dungeon with keys, shutters, a weapon-teaching room and a boss, then use its reachability and state-reset contracts to expand the generator. This closes a larger structural gap than adding more decorative rooms.
+Next dungeon work: playtest the completed Tideglass sequence for readability and pacing, then expand the grammar with tested key budgets and additional item dependencies. See [the journey review](journey-quality.md) for the implemented enemy, encounter and overworld changes.
 
 ## Rupee Rush
 

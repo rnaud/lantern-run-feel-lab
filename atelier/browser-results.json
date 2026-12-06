@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "recipes": 67,
+  "checks": [
+    "All 67 recipes render with alpha pixels and no exceptions",
+    "Visible silhouette slider changes pixels; seeded variation updates the selected recipe",
+    "Preset JSON and native-resolution PNG sheet export valid nonempty artifacts",
+    "Preset import validates version and clamps numeric controls",
+    "Same-layout reference comparison differs; apply saves the procedural preset",
+    "Applied art reaches the playable dungeon; switching art leaves the game state unchanged; 390/320px layout and long-press guards"
+  ],
+  "limitations": [
+    "Chrome and emulated narrow layouts, not physical iOS Safari",
+    "Visual preference and remaining native fallback are documented separately"
+  ]
+}

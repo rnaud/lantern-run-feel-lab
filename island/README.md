@@ -8,6 +8,8 @@ Find the feather in the forest, flippers in the waterfall temple, and the relic 
 
 [New: Rupee Rush survival mode](../survival/) · [Equipment coverage and remaining logic gaps](logic-audit.md)
 
+[New: Tideglass Vault](../vault/) · [Procedural asset atelier](../atelier/) · [Journey and fidelity review](journey-quality.md)
+
 ## Controls
 
 WASD or arrows move. **J/Z** swings the sword, **K/X/Space** interacts, **L/C** jumps, **I/V** uses the equipped tool, **O** opens the equipment pack, **Q/E** cycles tools, **M** opens the atlas, **R** resets the shrine stone, and Escape pauses. Walk into doorways to enter with a movement-locked fade to black. Hold and release J/Z to charge a spin attack. Explore dungeon chests for all 13 item categories and three equipment upgrades; the pack lists locations. Village inns sell ammunition refills. Flippers let you walk straight into deep water. Rapids carry swimmers downstream; steer toward a bank. Quicksand pulls toward its center; keep moving or jump. Lava and chasms require a safe landing.
@@ -20,11 +22,15 @@ Touch controls retain selection, context-menu and interrupted-input guards. Brow
 | --- | --- |
 | `biomes.mjs` | Complete outdoor catalog, geographic bands, source contexts, design rules, interior themes. |
 | `generate.mjs` | Seeded region widths and neighbors, shared screen routes, terrain masses, complete assemblies, landmarks, interiors, treasure and encounters. |
+| `vault.mjs` | Eleven-room mission graph, layouts, gates, item lesson, encounters, shortcut and persistent completion. |
+| `destinations.mjs` | Named biome destinations, safe roadside signs, legal reward stances and compatible encounter pairs. |
+| `common-enemies.mjs` | Twelve source-informed movement/attack profiles with separate warnings, commitment and recovery. |
+| `../atelier/` | Editable procedural art recipes, palette/shape controls, renderer adapter and export UI. |
 | `drainage.mjs` | Connects waterfall basin → rapids → lake → bay around solid footprints; preserves road crossings as bridges. |
 | `physics.mjs` | Continuous movement, jumping, wading/swimming, currents, quicksand, cactus contact, sliding blocks, entrances and cave passages. |
 | `equipment.mjs`, `weapons.mjs`, `weapon-art.mjs` | Item ownership, ammunition, active tools, projectile state and visible effects. |
 | `transitions.mjs` | Fade-out, black-room swap, fade-in and input ownership. |
-| `combat.mjs` | Existing native sword phases, bush cutting, verified Moblin/Octorok sprites and adapted patrol behavior, hit response, death effects and drops. |
+| `combat.mjs` | Existing native sword phases, bush cutting, native roster sprites, twelve refined common profiles, indoor room activation, grouped pressure, hit response, death effects and drops. |
 | `model.mjs`, `interactions.mjs` | Save validation, inventory, progression and once-only chest rewards with acknowledgment. |
 | `art.mjs` | Context-owned native color tiles and assemblies, reward sprites, swimming occlusion and map labels. |
 | `render-core.mjs` | Terrain cache, depth order, camera, actors, effects and atlas drawing. |
