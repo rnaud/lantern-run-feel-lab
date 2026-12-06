@@ -1,0 +1,96 @@
+{
+  "source": "ChestItemSpriteTable; BoomerangSpriteVariants; shared VRAM byte verification",
+  "rom_sha256": "5dee5816ed9b46cfc4a2d94f275e555dd3c5080eca00ded975a41a881a6d4c06",
+  "sprites": {
+    "sword": {
+      "index": 0,
+      "tile": 132,
+      "attribute": 16,
+      "sha256": "eb07984880908284613448a882093b03dfe15745fbea21ea6882d4e77755b093"
+    },
+    "bombs": {
+      "index": 1,
+      "tile": 128,
+      "attribute": 21,
+      "sha256": "699fea7dc6add360a8addec24d90407d9f877e3236245715a5af46f4cc02d809"
+    },
+    "bracelet": {
+      "index": 2,
+      "tile": 130,
+      "attribute": 21,
+      "sha256": "eb21edf9a10e1b69d23d73dff41d32c3495974ca664edaa7f3c0aa23851620b4"
+    },
+    "shield": {
+      "index": 3,
+      "tile": 134,
+      "attribute": 21,
+      "sha256": "9ef18cc2779a6a6757d779ed7f2bd03ed19ac06d64d11af1cd135b92158e4fea"
+    },
+    "bow": {
+      "index": 4,
+      "tile": 136,
+      "attribute": 16,
+      "sha256": "2f732ca9e1faee417929cf40efccce7785ae4e7a5a32ec01a9036b8dfd342e60"
+    },
+    "hookshot": {
+      "index": 5,
+      "tile": 138,
+      "attribute": 16,
+      "sha256": "1c1293cab0a6ad9f1297541cf2a50195bcfaa943cd21d75a7d0fb65f75d57054"
+    },
+    "rod": {
+      "index": 6,
+      "tile": 140,
+      "attribute": 20,
+      "sha256": "fd9834e301aadc9d7b0d6a4dc74fa7589ce7b7f2a329b1c774982fbb4b007963"
+    },
+    "boots": {
+      "index": 7,
+      "tile": 152,
+      "attribute": 22,
+      "sha256": "1346804849e36b2a8b99dc37b0209a6013fcdc93dae6cfab1adc2b4680016c00"
+    },
+    "ocarina": {
+      "index": 8,
+      "tile": 144,
+      "attribute": 23,
+      "sha256": "a528069573ca8a2e770d2dbff80570dca66caf3515a3c625f44c4db485df8fb5"
+    },
+    "feather": {
+      "index": 9,
+      "tile": 146,
+      "attribute": 22,
+      "sha256": "89f72f88c570124b89eb59aa424f72e83d1ab513dbd8de15a9699c8d77911d04"
+    },
+    "shovel": {
+      "index": 10,
+      "tile": 150,
+      "attribute": 16,
+      "sha256": "c727f708705f9e390fd726308eba18ee1f0b14a89d705265dc83e72c7d72673c"
+    },
+    "powder": {
+      "index": 11,
+      "tile": 142,
+      "attribute": 16,
+      "sha256": "7867a6f4b42081d7c512bd87416b4cf9111d7aa44753ac73ffc375619b575a51"
+    },
+    "boomerang": {
+      "index": 12,
+      "tile": 164,
+      "attribute": 20,
+      "sha256": "fe6bc7b0bf42416e3e1f47135ca43a2ecce7c853b83d5eca45480eff72f9de8a"
+    },
+    "flippers": {
+      "index": 13,
+      "tile": 148,
+      "attribute": 21,
+      "sha256": "aee5f933e50844e4740afc1cf24f6cc401f06fb3ed77e96c3febd73d3f733e75"
+    },
+    "rupees": {
+      "index": 14,
+      "tile": 166,
+      "attribute": 21,
+      "sha256": "1fb23d52f9af7e94ee2d4e833fe322f81c1ccefb273b59254a173c323be26b9b"
+    }
+  }
+}

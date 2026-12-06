@@ -120,17 +120,17 @@ export function createRenderer(world,skin=null){
   c.imageSmoothingEnabled=false;rect(c,0,0,160,144,INK);c.save();c.beginPath();c.rect(0,0,160,128);c.clip();c.translate(-camera.x,-camera.y);c.drawImage(floor(a,s,time),0,0);
   const minX=Math.floor(camera.x/16),maxX=Math.min(a.w,Math.ceil((camera.x+160)/16)),minY=Math.floor(camera.y/16),maxY=Math.min(a.h,Math.ceil((camera.y+128)/16));
   for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)if(['water','current','bridge','door'].includes(a.tiles[y][x]))drawTile(c,a,s,world,x,y,opts.reduced?0:time);
-  if(skin?.pickup)for(const pickup of s.pickups||[])if(pickup.area===a.id)skin.pickup(c,pickup);
+  if(skin?.pickup)for(const pickup of s.pickups||[])if(pickup.area===a.id)skin.pickup(c,s.mode==='survival'?{...pickup,age:Math.min(300,pickup.age)}:pickup);
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
   const objects=[...visibleObjects(world,s),...(skin?.decorations?.(a,s)||[])].map(o=>({...o,...(o.type==='stone'&&visual?.area===a.id&&visual.stone?visual.stone:{}),...(o.wildlife&&visual?.actors?.[o.id]?visual.actors[o.id]:{})}));
   if(a.id==='world')for(const bloom of a.blooms||[])if(s.seals.includes(bloom.region)&&!['water','shallows','spring'].includes(tileAt(world,s,bloom.x,bloom.y)))drawObject(c,{type:'flowers',w:1,h:1,...bloom},a,s,time,opts.reduced);
   for(const o of objects.filter(o=>['rug','socket','inlay'].includes(o.type)))drawObject(c,o,a,s,time,opts.reduced);
-  if(a.id==='world'&&combat)objects.push(...combat.enemies.filter(e=>e.hp>0).map(e=>({...e,type:'enemy',w:1,h:1})));
+  if(combat)objects.push(...combat.enemies.filter(e=>e.hp>0&&(e.area||'world')===a.id).map(e=>({...e,type:'enemy',w:1,h:1})));
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
   for(const o of objects){if(['rug','socket','inlay'].includes(o.type))continue;if(o.x*16>camera.x+176||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+144||o.y*16+o.h*16<camera.y-16)continue;
    if(o.type==='player'){
     const lift=visual?.height||0;if(lift){rect(c,o.x*16+4,o.y*16+13,9,2,'#3f593d');c.save();c.translate(0,-Math.round(lift));}
-    const gait=visual?.moving?visual.gait||0:0,blink=combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
+    const gait=visual?.moving?visual.gait||0:0,blink=!combat?.deathTimer&&combat?.hurtFlash>0&&!opts.reduced&&Math.floor(combat.tick/3)%2;
     if(!blink){if(swing)combatSprite(c,'hero-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);else drawHero(c,o.x*16,o.y*16,{facing:s.facing,frame:gait});if(!lift)foregroundGrass(c,a,s,o.x,o.y,gait);}
     if(swing)combatSprite(c,'sword-'+swing.facing+'-'+swordPhase(swing.tick),o.x,o.y);if(lift)c.restore();
    }else if(o.type==='enemy'){
@@ -138,7 +138,7 @@ export function createRenderer(world,skin=null){
     if(o.state==='pause'&&o.aimed&&o.timer>=10&&o.timer<32){rect(c,o.x*16+7,o.y*16-5,2,3,'#fff0be');rect(c,o.x*16+7,o.y*16-1,2,1,'#fff0be');}
    }else drawObject(c,o,a,s,time,opts.reduced);
   }
-  if(a.id==='world'&&combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
+  if(combat){for(const p of combat.projectiles)combatSprite(c,p.kind==='arrow'?'arrow-'+p.facing:'rock',p.x,p.y);for(const e of combat.effects){if(skin?.effect?.(c,e))continue;const x=e.x*16+8,y=e.y*16+8;c.strokeStyle=e.kind==='hurt'?'#f1816b':'#fff4c3';c.lineWidth=1;c.strokeRect(x-5,y-5,10,10);}}
   if(opts.lens&&swing){const b=swordBox(combat);c.strokeStyle='#ed718b';c.strokeRect(b.x,b.y,b.w,b.h);}
   if(s.carrying)drawObject(c,{type:'urn',x:px,y:py-.8,w:1,h:1},a,s,time,true);
   if(opts.effect?.kind==='throw'&&time-opts.effect.at<260&&!opts.reduced){const t=Math.max(0,(time-opts.effect.at)/260),from=opts.effect.from,to=opts.effect.to;drawObject(c,{type:'urn',x:from[0]+(to[0]-from[0])*t,y:from[1]+(to[1]-from[1])*t-Math.sin(t*Math.PI)*.8,w:1,h:1},a,s,time,true);}

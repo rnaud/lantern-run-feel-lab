@@ -1,6 +1,7 @@
-import {connectDrainage} from './drainage.mjs';
+import {REWARD_ITEMS} from './equipment.mjs?v=arsenal-1';
+import {connectDrainage} from './drainage.mjs?v=arsenal-1';
 import {rng,hash} from '../world/seed.mjs';
-import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs';
+import {BIOMES,BANDS,INTERIORS,BARREN} from './biomes.mjs?v=arsenal-1';
 export const VERSION='island-1',COLS=12,ROWS=8,W=COLS*10,H=ROWS*8,DIRS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const shuffle=(a,r)=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 const key=(x,y)=>x+','+y;
@@ -85,10 +86,11 @@ export function generate(seed='lantern-valley'){
  }
  const inn=entrance(region('village'),'inn','Hearthside Inn','in-10-a3');inn.objects=[{id:'bed',type:'bed',x:2,y:2,w:1,h:2},{id:'innkeeper',type:'keeper',x:7,y:2,w:1,h:1}];
  const shrine=entrance(region('summit'),'shrine','High Bell Shrine','in-05-d4','puzzle','egg');shrine.objects=[{id:'counterweight',type:'stone',x:4,y:4,w:1,h:1},{id:'socket',type:'socket',x:6,y:4,w:1,h:1,solid:false},{id:'relic',type:'seal',x:5,y:2,w:1,h:1,seal:0}];shrine.stone={id:'counterweight',x:4,y:4};for(let x=1;x<9;x++)shrine.tiles[5][x]='pit';
- for(const spec of INTERIORS){const room=entrance(region(spec.biome),spec.id,spec.name,spec.context,spec.style,spec.id==='eagle'?'tower':['cave','water-cave','turtle-room'].includes(spec.id)?'cave':'temple');room.objects.push({id:spec.id+'-reward',type:'chest',x:5,y:2,w:1,h:1,reward:spec.id==='angler'?'flippers':'rupees'});w.dungeons.push({id:spec.id,name:spec.name,biome:spec.biome});}
+ for(const spec of INTERIORS){const room=entrance(region(spec.biome),spec.id,spec.name,spec.context,spec.style,spec.id==='eagle'?'tower':['cave','water-cave','turtle-room'].includes(spec.id)?'cave':'temple');room.objects.push({id:spec.id+'-reward',type:'chest',x:5,y:2,w:1,h:1,reward:spec.id==='angler'?'flippers':REWARD_ITEMS[spec.id]||'rupees'});w.dungeons.push({id:spec.id,name:spec.name,biome:spec.biome});}
  for(const [from,to]of [['cave','grotto'],['grotto','cave']]){w.areas[from].tiles[0][5]='door';w.areas[from].links.push({x:5,y:0,dir:'up',to,spawn:[5,1]});}
  const animal=entrance(region('animalVillage'),'animal-house','Village Guesthouse','in-10-dd');animal.objects=[{id:'animal-bed',type:'bed',x:2,y:2,w:1,h:2},{id:'animal-keeper',type:'keeper',x:7,y:2,w:1,h:1}];
- const castle=entrance(region('castle'),'castle-hall','Castle Hall','in-02-52','pillars','castle');castle.objects=[{id:'castle-reward',type:'chest',x:5,y:2,w:1,h:1,reward:'rupees'}];
+ animal.objects.push({id:'ocarina-reward',type:'chest',x:5,y:2,w:1,h:1,reward:'ocarina'});
+ const castle=entrance(region('castle'),'castle-hall','Castle Hall','in-02-52','pillars','castle');castle.objects=[{id:'castle-reward',type:'chest',x:5,y:2,w:1,h:1,reward:'bracelet2'}];
  const start=w.cells[w.homeCell];w.start={x:start.x,y:start.y};w.home={x:start.x+2,y:start.y-1};clear(start.x-1,start.y-1,5,3);w.bell=obj('bell',w.home.x,w.home.y,{home:true});
  const garden=w.cells[w.abilityCell];clear(garden.cx*10+1,garden.cy*8+1,7,5);w.feather=obj('chest',garden.cx*10+2,garden.cy*8+2,{reward:'feather'});garden.role='feather';
  obj('sign',start.x+2,start.y+1,{text:'The forest holds a feather; the waterfall temple holds flippers. Explore every region, take the high shrine relic, and bring it to this bell.'});
@@ -135,5 +137,9 @@ export function generate(seed='lantern-valley'){
  connectDrainage(w,reserved);
  // Do not place hostile villagers: combat uses only the byte-verified enemy sheets.
  for(const c of w.cells.filter(c=>!['village','animalVillage','graveyard','summit'].includes(c.biome))){const x=c.cx*10+7,y=c.cy*8+6;if(free(x,y)&&r()<.65)w.encounters.push({id:'enemy-'+c.id,x,y,kind:['swamp','bay','lake','rapids'].includes(c.biome)?'octorok':'moblin',seed:hash(seed+':enemy:'+c.id),arena:{x:c.cx*10+1,y:c.cy*8+1,w:8,h:6},role:'patrol',intent:'A clear approach and room to dodge.'});}
+ for(const o of a.objects)if(o.type==='rock')o.breakable=true;
+ for(const id of ['tail','bottle','key','catfish','turtle-room','grotto']){const room=w.areas[id];room.tiles[3][2]='floor';room.objects.push({id:id+'-practice',type:id==='turtle-room'?'ice':id==='grotto'?'brazier':id==='catfish'?'anchor':'rock',x:2,y:3,w:1,h:1,breakable:id==='tail',heavy:id==='key',solid:true});}
+ w.areas.cave.objects.push({id:'sleeping-monument',type:'anchor',x:7,y:5,w:1,h:1,dormant:true});
+ for(const id of ['tail','face','turtle-room']){w.areas[id].tiles[3][7]='floor';w.encounters.push({id:'guard-'+id,area:id,x:7,y:3,kind:'moblin',seed:hash(seed+id),arena:{x:1,y:1,w:8,h:6},role:'sentry'});}
  a.water=a.tiles.map(row=>row.map(t=>['water','current'].includes(t)));w.signature=w.regions.map(g=>g.biome+':'+g.x+','+g.w).join('|')+';'+w.edges.map(e=>e.id).join(',');return w;
 }

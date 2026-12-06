@@ -1,3 +1,5 @@
+[Play Rupee Rush — the new survival mode](https://rnaud.github.io/lantern-run-feel-lab/survival/) · [Equipment and logic audit](island/logic-audit.md)
+
 # Wayfarer · The Manyfold Isle
 
 **[Play the procedural island](https://rnaud.github.io/lantern-run-feel-lab/)** · **[Compare all environments with their original references](https://rnaud.github.io/lantern-run-feel-lab/island/quality/)**

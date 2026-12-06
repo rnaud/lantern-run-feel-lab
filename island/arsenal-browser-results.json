@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "Prepared valid all-item save; real O opens pack, click equips bow, I fires and consumes one arrow",
+    "Walk-in entrance locks controls, reaches rendered black at room replacement, and finishes fade-in",
+    "Village supplies charge once, refill ammunition, and Escape closes pack",
+    "Equipment, ammo and purchases survive page reload",
+    "Actual survival play kills enemies, collects delayed rupees, opens three upgrade choices, pauses time and applies keyboard choice",
+    "Pause and resume preserve the survival run",
+    "Actual contact damage reaches defeat; retry resets health, level and run state",
+    "390px touch movement releases correctly; selection disabled; 320px layout fits"
+  ],
+  "limitations": [
+    "Prepared exploration save tests equipment; ordinary route is tested separately",
+    "Browser touch emulation is not physical Safari",
+    "Balance still needs human playtesting"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "seeds": 100,
+  "stressKills": 605,
+  "finishTick": 18000,
+  "checks": [
+    "determinism",
+    "walkable spawn footprints",
+    "bounded entities and drops",
+    "upgrade pauses time",
+    "choice once only",
+    "all power caps",
+    "full length all weapon simulation",
+    "champion and timer gate",
+    "death and clean retry"
+  ]
+}
