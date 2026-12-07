@@ -21,16 +21,23 @@ async function loadModel() {
   ort.env.wasm.wasmPaths = runtime;
   const session = await ort.InferenceSession.create(model, {executionProviders: ['wasm']});
   const {steps = 16, cfg = 1.5, cfg_alpha = cfg, t_stop = 0.05} = config.sampler;
-  return async function draw({seed, type, prompt}) {
-    const rand = rng(seed + '/mini-pixel/' + type);
+  return async function draw({seed, type, prompt, identity=type}) {
+    const rand = rng(seed + '/mini-pixel/' + identity);
+    const frameRand = rng(seed + '/frame/' + type);
     const z = new Float32Array(1024);
     for (let i = 0; i < z.length; i += 2) {
       const magnitude = Math.sqrt(-2 * Math.log(1 - rand())), angle = rand() * 2 * Math.PI;
       z[i] = magnitude * Math.cos(angle);
       z[i+1] = magnitude * Math.sin(angle);
+      if (identity !== type) {
+        // Correlate poses for one actor while preserving unit-variance noise.
+        const r = Math.sqrt(-2 * Math.log(1-frameRand())), a = frameRand()*2*Math.PI;
+        z[i] = Math.sqrt(0.96)*z[i] + 0.2*r*Math.cos(a);
+        z[i+1] = Math.sqrt(0.96)*z[i+1] + 0.2*r*Math.sin(a);
+      }
     }
     const ids = new BigInt64Array(24);
-    prompt.trim().split(/\s+/).slice(0,12).forEach((word, i) => { ids[i] = BigInt(vocab[word] ?? 1); });
+    (prompt.toLowerCase().match(/[a-z0-9]+(?:[-'][a-z0-9]+)*/g)||[]).slice(0,12).forEach((word, i) => { ids[i] = BigInt(vocab[word] ?? 1); });
     ids[12] = 2n;
     const cap_ids = new ort.Tensor('int64', ids, [2,12]);
     const paired = new Float32Array(2048);
