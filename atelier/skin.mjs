@@ -1,7 +1,9 @@
 import {normalize,readRecipe,palette,settings,actor,terrain,prop,item,ACTORS,PROPS,MODE_KEY,STORAGE_KEY} from './recipes.mjs?v=world16-1';
 export function editableSkin(native,{controls=true,pixellab=null,miniPixel=null}={}){
- let seed,mode=miniPixel?'mini-pixel':'reference',recipe=readRecipe(),revision=0;
- try{mode=new URLSearchParams(location.search).get('art')||localStorage.getItem(MODE_KEY)||mode;}catch{}
+ const defaultMode=miniPixel?'mini-pixel':'reference';
+ const modeKey=miniPixel?'wayfarer:island-world-art-mode':MODE_KEY;
+ let seed,mode=defaultMode,recipe=readRecipe(),revision=0;
+ try{mode=new URLSearchParams(location.search).get('art')||localStorage.getItem(modeKey)||mode;}catch{}
  const base=()=>mode==='mini-pixel'&&miniPixel?miniPixel:mode==='pixellab'&&pixellab?pixellab:native;
  const skin={...native,setSeed(next){seed=next;if(mode==='mini-pixel')miniPixel?.generate(seed);},get generationStatus(){return mode==='mini-pixel'?miniPixel?.status:'';},get mode(){return mode==='mini-pixel'&&miniPixel?'mini-pixel':mode==='recipes'?'recipes':mode==='pixellab'&&pixellab?'pixellab':'reference';},get revision(){return mode==='mini-pixel'&&miniPixel ? revision+'/'+miniPixel.revision : revision; },setStyle(next,preset=recipe){mode=next==='mini-pixel'&&miniPixel?'mini-pixel':next==='recipes'?'recipes':next==='pixellab'&&pixellab?'pixellab':'reference';recipe=normalize(preset);revision++;if(mode==='mini-pixel'&&seed)miniPixel.generate(seed);else miniPixel?.stop();},
  resident(c,o,reduced){return base().resident(c,o,reduced);},
@@ -23,8 +25,9 @@ export function editableSkin(native,{controls=true,pixellab=null,miniPixel=null}
  };
  if(controls&&typeof document!=='undefined'&&!document.getElementById('art-mode')){
   const bar=document.createElement('div');bar.className='art-controls';bar.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;font:12px system-ui';const label=document.createElement('label');label.textContent='Artwork ';const select=document.createElement('select');select.id='art-mode';select.setAttribute('aria-label','Artwork mode');for(const [value,name]of [...(miniPixel?[['mini-pixel','Mini Pixel Art · seeded world']]:[]),['reference','Original reference'],...(pixellab?[['pixellab','PixelLab · selected batch']]:[]),['recipes','Procedural · first batch']]){const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o);}select.value=skin.mode;label.append(select);const link=document.createElement('a');link.href=new URL('./',import.meta.url);link.textContent='Tune shapes & colors ↗';const gallery=document.createElement('a');gallery.href=new URL('./pixellab-expansion/',import.meta.url);gallery.textContent='PixelLab assets & animation ↗';const note=document.createElement('span');note.textContent=miniPixel?'Seeded artwork appears as it is generated.':'Unconverted assets retain reference art.';bar.append(label,link,...(pixellab?[gallery]:[]),note);const main=document.querySelector('main');main?.insertBefore(bar,main.children[1]||null);
-  select.onchange=()=>{skin.setStyle(select.value,readRecipe());try{localStorage.setItem(MODE_KEY,skin.mode);}catch{}};
-  window.addEventListener('storage',e=>{if([STORAGE_KEY,MODE_KEY].includes(e.key)){skin.setStyle(localStorage.getItem(MODE_KEY),readRecipe());select.value=skin.mode;}});
+  select.onchange=()=>{skin.setStyle(select.value,readRecipe());try{localStorage.setItem(modeKey,skin.mode);}catch{}};
+  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)skin.setStyle(skin.mode,readRecipe());
+   if(e.key===modeKey){skin.setStyle(e.newValue||defaultMode,readRecipe());select.value=skin.mode;}});
  }
  return skin;
 }
