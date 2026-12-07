@@ -1,21 +1,23 @@
-// The renderer asks for art as it encounters each asset. Keep one inference in
-// flight so foreground requests can jump ahead of the island-wide terrain pass.
 const cacheKey = 'wayfarer:mini-pixel-world-v3';
 const words = value => String(value).replace(/[-_:]/g, ' ');
 const names = {hero:'young adventurer', bush:'green bush', chest:'wooden treasure chest',
   sign:'wooden sign', seal:'golden crystal', socket:'stone pressure plate', anchor:'iron anchor',
-  lush:'green grass', current:'flowing water', paving:'stone pavement', foundation:'stone floor',
-  void:'dark stone', assembly:'stone ruins', keeper:'old villager', rupees:'green gem', keese:'bat', tektite:'jumping spider',
-  tallgrass:'tall green grass', shallows:'shallow water', rocky:'rocky ground',
+  keeper:'old villager', rupees:'green gem', keese:'bat', tektite:'jumping spider',
   boots:'leather boots', bombs:'round bomb', hookshot:'metal grappling hook'};
 
+// Opt in discrete objects. Tile assemblies and new surface decorations use native art.
+const spriteObjects = new Set([
+  'anchor','banner','bed','bell','brazier','bush','cactus','cat','chest','flowers',
+  'gate','grave','house','ice','keeper','lever','moth','return','rock','seal','shrine',
+  'sign','socket','stone','table','tree','urn','waystone','well'
+]);
 const view = facing => ({left:'side-view',right:'side-view',up:'back-view',down:'front-view'})[facing] || 'three-quarter-view';
 const occupations = {ada:'baker',nell:'gardener',ivo:'caretaker with broom',pip:'young child',
   bera:'innkeeper',tansy:'herbalist',moss:'village guard',rue:'young child'};
 
 export function miniPixelSkin(base) {
   const sprites = new Map(), queue = new Map(), empty = new Set(), bounds = new WeakMap();
-  let seed, worker, active, failed, revision = 0, saved = {}, timer, floorTimer;
+  let seed, worker, active, failed, revision = 0, saved = {}, timer;
   function persist() {
     clearTimeout(timer); timer = null;
     try { localStorage.setItem(cacheKey, JSON.stringify({seed, art:saved})); } catch {}
@@ -24,7 +26,6 @@ export function miniPixelSkin(base) {
     worker?.terminate();
     worker = active = null;
     queue.clear();
-    clearTimeout(floorTimer); floorTimer = null;
     if (timer != null) persist();
     timer = null;
   }
@@ -40,6 +41,7 @@ export function miniPixelSkin(base) {
     try {
       const cache = JSON.parse(localStorage.getItem(cacheKey));
       if (cache?.seed === seed) for (const [type,encoded] of Object.entries(cache.art)) {
+        if (type.startsWith('tile/') || type.startsWith('grass-')) continue;
         const raw = atob(encoded);
         if (raw.length !== 1024) continue;
         paint(type,Uint8ClampedArray.from(raw,c => c.charCodeAt(0)));
@@ -64,21 +66,18 @@ export function miniPixelSkin(base) {
           paint(data.type,data.pixels);
           saved[data.type] = btoa(String.fromCharCode(...data.pixels));
           timer ??= setTimeout(persist,1000);
-          if (active.floor) floorTimer ??= setTimeout(() => {
-            revision++; floorTimer = null;
-          },1000);
           active = null; advance();
         };
       }
-      active = Array.from(queue.values()).find(q => !q.floor) || queue.values().next().value;
+      active = queue.values().next().value;
       queue.delete(active.type);
       worker.postMessage({seed,...active});
     } catch { fail(); }
   }
-  function get(type,prompt,floor=false,identity=type) {
+  function get(type,prompt,identity=type) {
     const sprite = sprites.get(type);
     if (!sprite && seed != null && !empty.has(type) && !failed && active?.type !== type && !queue.has(type)) {
-      queue.set(type,{type,prompt,floor,identity});
+      queue.set(type,{type,prompt,identity});
       advance();
     }
     return sprite;
@@ -108,7 +107,7 @@ export function miniPixelSkin(base) {
     const ctx = new Proxy(c,{get(target,key){
       if(key==='drawImage') return (image,sx,sy,sw,sh,x,y,w,h) => {
         const frame = [image.src?.split('/').pop(),sx,sy,sw,sh].join(',');
-        const sprite = get(label+'/'+frame,prompt,false,identity);
+        const sprite = get(label+'/'+frame,prompt,identity);
         if (!sprite) return c.drawImage(image,sx,sy,sw,sh,x,y,w,h);
         const [l,t,width,height]=extent(image,sx,sy,sw,sh);
         if(width>0 && height>0)c.drawImage(sprite,x+l*w/sw,y+t*h/sh,width*w/sw,height*h/sh);
@@ -117,41 +116,20 @@ export function miniPixelSkin(base) {
     },set(target,key,value){target[key]=value;return true;}});
     return base[method](ctx,...args);
   }
-  function terrain(c,type,x,y,fallback,variant='',time=0) {
-    const prompt=names[type]||words(type), sprite=get('tile/'+type+'/'+variant,'top-down '+prompt+' tile',true);
-    if (!sprite) return fallback();
-    // Opaque backing prevents cutout-model transparency from revealing the canvas.
-    c.fillStyle=({water:'#347fa6',current:'#347fa6',sand:'#cfb578',grass:'#86a863',lush:'#69894e',pit:'#302e38',lava:'#bb503a'})[type]||'#80795e';
-    c.fillRect(x,y,16,16); c.drawImage(sprite,x,y,16,16);
-    if(type==='current'){c.fillStyle='#ceeaff';c.fillRect(x+6,y+Math.floor(time/150)%12,4,1);}
-  }
   return {...base,generate,stop,get revision(){return revision;},
     get status(){return failed?'Generation unavailable. Using built-in sprites where needed.':active?'Generating island artwork…':'Island artwork ready for this view.';},
-    tile(c,a,s,w,x,y,time){
-      let type=a.tiles[y][x];
-      if(type==='tallgrass'&&s.cut.includes(a.id+':'+x+','+y))type='grass';
-      const pos=x+','+y;
-      const variant=[a.biomes?.[y]?.[x]||a.role,a.native?.[pos]?.id??'',a.cliffParts?.[pos]??'',a.bridgeAxis?.[pos]||''].join('/');
-      terrain(c,type,x*16,y*16,()=>base.tile(c,a,s,w,x,y,time),variant,time);
-    },
-    water(c,x,y,time){terrain(c,'water',x,y,()=>base.water(c,x,y,time));},
-    shore(c,a,x,y){
-      // Match adjacent water edges with a narrow bank, including corner tiles.
-      if(!['grass','meadow','sand','lush','path','dirt','shallows','tallgrass','rocky'].includes(a.tiles[y][x]))return;
-      for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]])if(['water','current'].includes(a.tiles[y+dy]?.[x+dx])){
-        c.fillStyle='#b6ac79'; c.fillRect(x*16+(dx===1?14:0),y*16+(dy===1?14:0),dx?2:16,dy?2:16);
-      }
-    },
     object(c,o,a,s,time,reduced){
+      const villageSprite=o.type==='village-prop' && ['bread','herbs'].includes(o.kind);
+      if (!spriteObjects.has(o.type) && !villageSprite) return base.object(c,o,a,s,time,reduced);
       if(o.type==='seal'&&s.seals.includes(o.seal))return;
       const type=o.type==='village-prop'?o.kind:o.type;
       const state=type==='chest'?(s.opened.includes(o.id)?'open empty':'closed'):
         type==='lever'&&s.levers?.includes(a.id)?'pulled':
         type==='waystone'&&s.seals.includes(o.shrine)?'glowing':
         type==='bell'&&s.won?'ringing':o.heavy?'heavy':o.breakable?'cracked':o.always||s.lit.includes(o.id)?'lit':
-        type==='socket'&&s.solved.includes(a.id)?'active':type==='assembly'?(o.to||'ruins'):'';
+        type==='socket'&&s.solved.includes(a.id)?'active':'';
       const label=[type,state,o.grid?.join('|')||'',o.roof||''].join('/');
-      const sprite=get('object/'+label,['three-quarter-view',type==='assembly'?'':state,o.roof,names[type]||words(type)].filter(Boolean).join(' '));
+      const sprite=get('object/'+label,['three-quarter-view',state,o.roof,names[type]||words(type)].filter(Boolean).join(' '));
       if (!sprite)return base.object(c,o,a,s,time,reduced);
       c.drawImage(sprite,Math.round(o.x*16),Math.round(o.y*16),(o.w||1)*16,(o.h||1)*16);
     },
@@ -159,6 +137,7 @@ export function miniPixelSkin(base) {
     resident(c,o,reduced){return framed('resident',c,[o,reduced],'resident/'+o.residentId+'/'+o.facing,view(o.facing)+' '+(occupations[o.residentId]||'villager'),'resident/'+o.residentId);},
     monster(c,e,...args){return framed('monster',c,[e,...args],e.kind,view(e.facing)+' '+(names[e.kind]||words(e.kind)+' monster'));},
     action(c,name,x,y){const [subject,facing]=name.split('-');
+      if(subject==='grass')return base.action(c,name,x,y);
       const prompt=subject==='hero'?view(facing)+' young adventurer with shield attacking':names[subject]||words(subject);
       return framed('action',c,[name,x,y],name,prompt,subject);},
     item(c,id,x,y){return framed('item',c,[id,x,y],id,names[id]||id);},

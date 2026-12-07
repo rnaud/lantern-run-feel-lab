@@ -91,6 +91,6 @@ Run browser tests sequentially; they share a tab. Generation tests check 100 see
 
 ### Seed-generated world artwork
 
-In **Mini Pixel Art · seeded world**, AnticPan’s M-P1 generates terrain, landmarks, props, residents, enemies, hero poses, weapons, items and sprite effects. The island seed and asset identity determine the image. The game fits generated frames to their gameplay positions and keeps drawing movement, combat indicators and HUD text normally.
+In **Mini Pixel Art · seeded world**, AnticPan’s M-P1 generates standalone props, residents, enemies, hero poses, weapons, items and sprite effects. Terrain, water, shorelines, foreground grass, tile assemblies and floor decorations use the original renderer. The island seed and asset identity determine the image. The game fits generated frames to their gameplay positions and keeps drawing movement, combat indicators and HUD text normally.
 
 The game starts with built-in artwork and replaces assets as inference completes. New assets are requested when the renderer encounters them. The first run downloads the model and ONNX Runtime Web. A worker runs inference locally and the browser caches generated frames for the most recent seed when storage permits. The island defaults to seeded world art for new and returning players. Choosing another mode in the island’s Artwork menu saves an island-specific preference. An explicit art query parameter overrides the saved choice at startup.
