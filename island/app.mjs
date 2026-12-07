@@ -32,7 +32,7 @@ const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('
 let w,s,p,c,r,started=false,paused=false,last=0,acc=0,savedAt=0,textAt=0,lastFoot=0,skin,sound=false,audio;
 function release(){held.clear();if(c?.gear)c.gear.charge=0;if(p){p.jumpBuffer=0;p.attackBuffer=0;}}
 installControlGuards(release);
-try{skin=await loadSkin({generateProps:true});}catch(error){$('welcome').textContent='Artwork could not load';$('overlay').querySelector('p:not(.eyebrow)').textContent='Reload this page to try again.';throw error;}
+try{skin=await loadSkin({generateWorldArt:true});}catch(error){$('welcome').textContent='Artwork could not load';$('overlay').querySelector('p:not(.eyebrow)').textContent='Reload this page to try again.';throw error;}
 const survey=new URLSearchParams(location.search).get('survey');
 const saveKey=()=>`wayfarer:${VERSION}:${w.seed}${survey?':survey:'+survey:''}${vaultMode?':vault-1':''}`;
 function save(){if(p.push||p.transition)return;try{const copy=structuredClone(s);copy.conversation=null;if(p.jump||c?.gear?.shots.some(q=>q.pull))Object.assign(copy,p.safe);localStorage.setItem(saveKey(),JSON.stringify(copy));$('save-status').textContent='Saved on this device. Earlier large-world journeys remain available below.';}catch{$('save-status').textContent='Storage unavailable. Keep this page open to continue your journey.';}}

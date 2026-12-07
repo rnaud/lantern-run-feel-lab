@@ -89,8 +89,8 @@ CDP_URL=http://127.0.0.1:9339 node island/capture.mjs
 
 Run browser tests sequentially; they share a tab. Generation tests check 100 seeds, every screen center, every environment, chest approaches, building entrances, continuous drainage, equipment and cave transitions. The full keyboard test completes the adventure with encounters active; focused interaction tests use validated prepared saves. Screenshots use the actual renderer and require visual review. Passing these checks establishes coverage and tested behavior, not equality with the original game's authored pacing or fun.
 
-### Seed-generated props
+### Seed-generated world artwork
 
-The island’s **Mini Pixel Art · seeded props** artwork mode uses [AnticPan’s M-P1 model](https://huggingface.co/AnticPan/mini-pixel-art) to draw 16×16 bushes, wooden signs and closed treasure chests. Each prop has its own random stream derived from the island seed. The game opens with built-in art and replaces each sprite as it arrives. Open chests keep their distinct looted appearance.
+In **Mini Pixel Art · seeded world**, AnticPan’s M-P1 generates terrain, landmarks, props, residents, enemies, hero poses, weapons, items and sprite effects. The island seed and asset identity determine the image. The game fits generated frames to their gameplay positions and keeps drawing movement, combat indicators and HUD text normally.
 
-New sessions default to this mode. Existing artwork preferences take precedence. The first generation needs network access for the model, vocabulary, palette and pinned ONNX Runtime Web. Inference runs on the device in a WebAssembly worker. The most recent completed seed’s three sprites are cached locally.
+The game starts with built-in artwork and replaces assets as inference completes. New assets are requested when the renderer encounters them. The first run downloads the model and ONNX Runtime Web. A worker runs inference locally and the browser caches generated frames for the most recent seed when storage permits. Existing artwork preferences take precedence.

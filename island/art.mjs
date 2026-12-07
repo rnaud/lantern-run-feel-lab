@@ -1,5 +1,5 @@
 import {miniPixelSkin} from './mini-pixel.mjs';
-import {drawConversation,loadResidents} from './resident-art.mjs?v=world16-1';
+import {drawConversation,drawVillageProp,loadResidents} from './resident-art.mjs?v=world16-1';
 import {editableSkin} from '../atelier/skin.mjs?v=pixellab-1';
 import {loadPixelLabSkin} from '../atelier/pixellab-skin.mjs?v=pixellab-1';
 import {loadMonsters} from './monster-art.mjs?v=world16-1';
@@ -26,6 +26,7 @@ export async function loadSkin(options={}){
  const water=(c,x,y,time=0)=>base.block(c,'ow-00-81',0x0e,x,y,time,true);
  const native={...base,resident:drawResident,monster(c,e,x=e.x*16,y=e.y*16,tick=e.age||0,preview=false){if(e.kind==='fireball-shooter'){block(c,'in-00-17',0x20,x,y);return true;}return drawMonster(c,e,x,y,tick,preview);},effect(c,e){if(e.kind==='death'&&e.enemyKind){if(e.age<12){drawMonster(c,{kind:e.enemyKind,facing:e.facing,x:e.x,y:e.y,parts:e.parts},e.x*16,e.y*16,e.age,true);return true;}return base.effect(c,{...e,age:Math.max(12,e.age),enemyKind:'moblin'});}return base.effect(c,e);},block,data,water,item,reward(c,kind,x,y){if(['flippers','rupees'].includes(kind))c.drawImage(rewards,kind==='flippers'?0:16,0,16,16,Math.round(x),Math.round(y),16,16);else if(equipment.sprites[kind.replace(/2$/, '')])item(c,kind,x,y);else base.interaction(c,'reward-'+kind,x,y);},decorations:()=>[],
  object(c,o,a,s,time,reduced){const ctx=o.context||source(a,Math.floor(o.x),Math.floor(o.y)),x=o.x*16,y=o.y*16;
+  if(o.type==='village-prop'){drawVillageProp(c,o);return;}
   if(o.type==='sign'&&a.role==='vault'){block(c,'ow-00-a1',0xd4,x,y);return;}
   if(o.type==='gate'){c.fillStyle='#293b40';c.fillRect(x,y,16,16);c.fillStyle='#cfaa65';for(let n=2;n<16;n+=4)c.fillRect(x+n,y,2,16);c.fillRect(x,y+4,16,2);return;}
   if(o.grid&&o.type!=='rock'){assembly(c,ctx,o.grid,x,y);return;}
@@ -60,7 +61,7 @@ export async function loadSkin(options={}){
   if(t==='lush'){for(const part of grassQuarters(a,x,y)){c.save();c.beginPath();c.rect(xx+part.q%2*8,yy+Math.floor(part.q/2)*8,8,8);c.clip();draw(part.id);c.restore();}return;}
   if(t==='tallgrass'&&!s.cut.includes(a.id+':'+x+','+y)){draw(0x0a);return;}
   if(t==='paving'){block(c,'ow-00-a1',0x0c,xx,yy);return;}draw(t==='path'?0x0b:0x04);
- }};const pixellab=await loadPixelLabSkin(native);return editableSkin(native,{...options,pixellab,miniPixel:options.generateProps?miniPixelSkin(native):null});
+ }};const pixellab=await loadPixelLabSkin(native);return editableSkin(native,{...options,pixellab,miniPixel:options.generateWorldArt?miniPixelSkin(native):null});
 }
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
  draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',npc:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});

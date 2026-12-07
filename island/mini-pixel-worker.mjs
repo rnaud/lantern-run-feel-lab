@@ -4,13 +4,12 @@ import {rng} from '../world/seed.mjs';
 
 const root = 'https://huggingface.co/AnticPan/mini-pixel-art/resolve/main/';
 const runtime = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
-const prompts = {bush: 'green bush', sign: 'wooden sign', chest: 'wooden treasure chest'};
 async function resource(path) {
   const response = await fetch(root + path);
   if (!response.ok) throw Error('Could not load ' + path);
   return response;
 }
-async function generate(seed) {
+async function loadModel() {
   const [ort, vocab, palette, config, model] = await Promise.all([
     import(runtime + 'ort.wasm.min.mjs'),
     resource('vocab.json').then(r => r.json()),
@@ -22,7 +21,7 @@ async function generate(seed) {
   ort.env.wasm.wasmPaths = runtime;
   const session = await ort.InferenceSession.create(model, {executionProviders: ['wasm']});
   const {steps = 16, cfg = 1.5, cfg_alpha = cfg, t_stop = 0.05} = config.sampler;
-  for (const [type, prompt] of Object.entries(prompts)) {
+  return async function draw({seed, type, prompt}) {
     const rand = rng(seed + '/mini-pixel/' + type);
     const z = new Float32Array(1024);
     for (let i = 0; i < z.length; i += 2) {
@@ -31,7 +30,7 @@ async function generate(seed) {
       z[i+1] = magnitude * Math.sin(angle);
     }
     const ids = new BigInt64Array(24);
-    prompt.split(' ').forEach((word, i) => { ids[i] = BigInt(vocab[word] ?? 1); });
+    prompt.trim().split(/\s+/).slice(0,12).forEach((word, i) => { ids[i] = BigInt(vocab[word] ?? 1); });
     ids[12] = 2n;
     const cap_ids = new ort.Tensor('int64', ids, [2,12]);
     const paired = new Float32Array(2048);
@@ -60,9 +59,16 @@ async function generate(seed) {
       }
       pixels.set([palette[best], palette[best+1], palette[best+2], 255], i*4);
     }
+    if (!pixels.some((value, index) => index % 4 === 3 && value)) { self.postMessage({type,empty:true}); return; }
     self.postMessage({type, pixels}, [pixels.buffer]);
-  }
-  await session.release();
+  };
 }
-self.onmessage = ({data}) => generate(data).then(() => self.postMessage({done:true}),
-  error => self.postMessage({error:String(error)}));
+let model;
+self.onmessage = async ({data}) => {
+  try {
+    model ??= loadModel();
+    await (await model)(data);
+  } catch (error) {
+    self.postMessage({error:String(error)});
+  }
+};

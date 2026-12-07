@@ -127,7 +127,7 @@ export function createRenderer(world,skin=null){
   // Rugs and sockets are floor objects. Trees/roofs and actors sort by their feet.
   const objects=[...visibleObjects(world,s),...(skin?.decorations?.(a,s)||[])].map(o=>({...o,...(o.type==='stone'&&visual?.area===a.id&&visual.stone?visual.stone:{}),...(o.wildlife&&visual?.actors?.[o.id]?visual.actors[o.id]:{})}));
   if(a.id==='world')for(const bloom of a.blooms||[])if(s.seals.includes(bloom.region)&&!['water','shallows','spring'].includes(tileAt(world,s,bloom.x,bloom.y)))drawObject(c,{type:'flowers',w:1,h:1,...bloom},a,s,time,opts.reduced);
-  for(const o of objects.filter(o=>['rug','socket','inlay','village-prop'].includes(o.type))){if(o.type==='village-prop')drawVillageProp(c,o);else drawObject(c,o,a,s,time,opts.reduced);}
+  for(const o of objects.filter(o=>['rug','socket','inlay','village-prop'].includes(o.type))){if(o.type==='village-prop'&&skin?.mode!=='mini-pixel')drawVillageProp(c,o);else drawObject(c,o,a,s,time,opts.reduced);}
   if(combat)objects.push(...combat.enemies.filter(e=>e.hp>0&&(e.area||'world')===a.id).map(e=>({...e,type:'enemy',w:1,h:1})));
   objects.push({type:'player',x:px,y:py,w:1,h:1});objects.sort((l,r)=>(l.y+l.h)-(r.y+r.h));
   for(const o of objects){if(['rug','socket','inlay','village-prop'].includes(o.type))continue;if(o.x*16>camera.x+width+16||o.x*16+o.w*16<camera.x-16||o.y*16>camera.y+height+16||o.y*16+o.h*16<camera.y-16)continue;
