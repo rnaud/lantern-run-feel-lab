@@ -1,0 +1,65 @@
+{
+ "feather": {
+  "pitch": 17.0,
+  "size": [
+   28,
+   28
+  ]
+ },
+ "shovel": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   32
+  ]
+ },
+ "powder": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   30
+  ]
+ },
+ "boomerang": {
+  "pitch": 17.0,
+  "size": [
+   29,
+   29
+  ]
+ },
+ "flippers": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   29
+  ]
+ },
+ "rupees": {
+  "pitch": 17.0,
+  "size": [
+   28,
+   27
+  ]
+ },
+ "pickup-heart": {
+  "pitch": 17.0,
+  "size": [
+   20,
+   18
+  ]
+ },
+ "pickup-rupee": {
+  "pitch": 17.0,
+  "size": [
+   24,
+   24
+  ]
+ },
+ "reward-heart": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   28
+  ]
+ }
+}

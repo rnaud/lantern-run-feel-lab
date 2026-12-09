@@ -1,0 +1,29 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is one sprite canvas; each canvas is exactly 64x64 pixels and EACH CHECKER SQUARE IS EXACTLY ONE PIXEL. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at small size matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.\n\nPalette (use ONLY these exact colors, nothing else): outline #142426, leaf dark #3e6b45, leaf mid #5d8a50, leaf light #7fa860, bark #7a4626, bark dark #4f2e1c.\n\nOne large round leafy tree seen from a three-quarter top-down view: stepped clusters of leaves in three greens, a short visible trunk with roots at the bottom. It fills the whole canvas, 64 by 64 pixels, trunk on the bottom row.",
+  "template": "tree-template.png",
+  "usage": {
+    "promptTokenCount": 1421,
+    "candidatesTokenCount": 5139,
+    "totalTokenCount": 10507,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 301
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1120
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1680
+      }
+    ],
+    "thoughtsTokenCount": 3947,
+    "serviceTier": "standard"
+  },
+  "seconds": 52.0
+}

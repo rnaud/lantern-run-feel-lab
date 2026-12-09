@@ -1,0 +1,180 @@
+{
+  "model": "gemini-nano-banana-3",
+  "style": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is one sprite canvas; draw each sprite at 32x32 pixel resolution, where EACH CHECKER SQUARE IS A 2x2 BLOCK OF PIXELS. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at small size matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.",
+  "sheets": {
+    "hero": {
+      "grid": [
+        4,
+        4
+      ],
+      "pixels": 16,
+      "palette": {
+        "outline": "#142426",
+        "jacket": "#6f9a6a",
+        "scarf": "#c4602d",
+        "skin": "#f2d7a8",
+        "hair and boots": "#7a4626"
+      },
+      "order": [
+        "down/walk-0",
+        "down/walk-1",
+        "down/attack-0",
+        "down/attack-1",
+        "down/attack-2",
+        "up/walk-0",
+        "up/walk-1",
+        "up/attack-0",
+        "up/attack-1",
+        "up/attack-2",
+        "right/walk-0",
+        "right/walk-1",
+        "right/attack-0",
+        "right/attack-1",
+        "right/attack-2",
+        "down/idle"
+      ],
+      "prompt": "Character: a young traveller with short messy brown hair, a rust-orange scarf, a sage-green jacket, brown boots, and a small round shield held on one arm; no sword is drawn. Canvases left to right, top to bottom: (1-2) facing the viewer, two walking steps with legs alternating; (3-5) facing the viewer, three phases of a sword swing with an empty hand: arm raised to one side, arm reaching forward, arm swept across; (6-7) facing away from the viewer (back of head, scarf ends visible), two walking steps; (8-10) facing away, three phases of the same swing; (11-12) side profile facing right, two walking steps; (13-15) facing right, three phases of the same swing with the arm reaching right; (16) facing the viewer, standing still. The character fills each canvas: about 15 pixels tall with feet on the bottom row, 12 to 14 pixels wide, identical design and proportions in every canvas."
+    },
+    "enemy-shooter": {
+      "grid": [
+        2,
+        3
+      ],
+      "pixels": 16,
+      "palette": {
+        "outline": "#142426",
+        "shell": "#c8693a",
+        "shell shadow": "#8f3f22",
+        "belly": "#3f8a86",
+        "eyes and highlight": "#f3e3b8"
+      },
+      "order": [
+        "down/walk-0",
+        "down/walk-1",
+        "up/walk-0",
+        "up/walk-1",
+        "right/walk-0",
+        "right/walk-1"
+      ],
+      "prompt": "Creature: a common enemy that spits pebbles, a squat round potter-beetle with a cracked terracotta shell, teal underbelly, two cream eyes, a short tube-shaped nozzle snout and four stubby legs. Canvases left to right, top to bottom: (1-2) facing the viewer with the nozzle pointing down at the viewer, two walking steps with legs alternating; (3-4) seen from behind (shell back, no face), two walking steps; (5-6) side profile facing right with the nozzle pointing right, two walking steps. The creature fills about 28 of 32 pixels wide and 26 tall, feet on the bottom row, identical design in every canvas."
+    },
+    "props": {
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": 16,
+      "palette": {
+        "outline": "#142426",
+        "leaf dark": "#3e6b45",
+        "leaf light": "#7fa860",
+        "bark": "#7a4626",
+        "stone": "#8a9a96",
+        "stone light": "#c3cfc8",
+        "wood": "#b06a3a",
+        "copper": "#c8693a",
+        "cream": "#f3e3b8",
+        "teal": "#3f8a86"
+      },
+      "order": [
+        "bush",
+        "rock",
+        "well",
+        "sign",
+        "flowers",
+        "chest-closed",
+        "chest-open",
+        "urn",
+        "spare"
+      ],
+      "prompt": "World props seen from a three-quarter top-down view, one per canvas, left to right, top to bottom: (1) a small round leafy shrub; (2) a grey boulder with a light highlight; (3) a round stone well with a little wooden roof; (4) a small wooden signpost with a blank board; (5) a tuft of grass with three small cream flowers; (6) a closed wooden treasure chest with copper bands; (7) the same chest with its lid open and empty; (8) a round clay urn with a teal glaze band; (9) a single small grey pebble. Each prop fills most of its canvas, standing on the bottom row."
+    },
+    "tree": {
+      "grid": [
+        1,
+        1
+      ],
+      "pixels": 64,
+      "palette": {
+        "outline": "#142426",
+        "leaf dark": "#3e6b45",
+        "leaf mid": "#5d8a50",
+        "leaf light": "#7fa860",
+        "bark": "#7a4626",
+        "bark dark": "#4f2e1c"
+      },
+      "order": [
+        "tree"
+      ],
+      "prompt": "One large round leafy tree seen from a three-quarter top-down view: stepped clusters of leaves in three greens, a short visible trunk with roots at the bottom. It fills the whole canvas, 64 by 64 pixels, trunk on the bottom row.",
+      "pitch": 17,
+      "one_pixel_squares": true
+    },
+    "items-1": {
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": 32,
+      "pitch": 17,
+      "one_pixel_squares": true,
+      "palette": {
+        "outline": "#142426",
+        "steel": "#b9c4c0",
+        "copper": "#c8693a",
+        "copper shadow": "#8f3f22",
+        "wood": "#7a4626",
+        "teal": "#3f8a86",
+        "cream": "#f3e3b8",
+        "red": "#c43a3a",
+        "sage": "#6f9a6a",
+        "gold": "#e0a63a"
+      },
+      "order": [
+        "sword",
+        "bombs",
+        "bracelet",
+        "shield",
+        "bow",
+        "hookshot",
+        "rod",
+        "boots",
+        "ocarina"
+      ],
+      "prompt": "Inventory icons, one per canvas, left to right, top to bottom: (1) a short steel sword with a copper crossguard pointing up; (2) a round dark bomb with a short lit fuse; (3) a chunky copper bracelet with a teal stone; (4) a small round wooden buckler with a copper rim; (5) a curved wooden short bow with a cream string; (6) a copper grappling launcher with a three-pronged hook; (7) a gnarled wooden staff topped with a glowing gold stone; (8) a pair of brown leather boots; (9) a small teal clay ocarina flute shaped like a rounded egg with a short mouthpiece and three dark finger holes. Each icon fills most of its 32x32 canvas."
+    },
+    "items-2": {
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": 32,
+      "pitch": 17,
+      "one_pixel_squares": true,
+      "palette": {
+        "outline": "#142426",
+        "steel": "#b9c4c0",
+        "copper": "#c8693a",
+        "copper shadow": "#8f3f22",
+        "wood": "#7a4626",
+        "teal": "#3f8a86",
+        "cream": "#f3e3b8",
+        "red": "#c43a3a",
+        "sage": "#6f9a6a",
+        "gold": "#e0a63a"
+      },
+      "order": [
+        "feather",
+        "shovel",
+        "powder",
+        "boomerang",
+        "flippers",
+        "rupees",
+        "pickup-heart",
+        "pickup-rupee",
+        "reward-heart"
+      ],
+      "prompt": "Inventory icons, one per canvas, left to right, top to bottom: (1) a single cream feather with a copper quill; (2) a shovel with a steel blade and wooden handle; (3) a small cloth pouch spilling gold sparkles; (4) a wooden throwing boomerang shaped like a wide V; (5) a pair of teal webbed swim fins; (6) a stack of three copper coins with square holes; (7) a small red heart; (8) a single copper coin with a square hole; (9) a big red heart with a cream highlight. Each icon fills most of its 32x32 canvas."
+    }
+  }
+}

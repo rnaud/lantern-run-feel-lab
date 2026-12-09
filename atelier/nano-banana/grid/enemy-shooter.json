@@ -1,0 +1,29 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is one sprite canvas; draw each sprite at 32x32 pixel resolution, where EACH CHECKER SQUARE IS A 2x2 BLOCK OF PIXELS. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at small size matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.\n\nPalette (use ONLY these exact colors, nothing else): outline #142426, shell #c8693a, shell shadow #8f3f22, belly #3f8a86, eyes and highlight #f3e3b8.\n\nCreature: a common enemy that spits pebbles, a squat round potter-beetle with a cracked terracotta shell, teal underbelly, two cream eyes, a short tube-shaped nozzle snout and four stubby legs. Canvases left to right, top to bottom: (1-2) facing the viewer with the nozzle pointing down at the viewer, two walking steps with legs alternating; (3-4) seen from behind (shell back, no face), two walking steps; (5-6) side profile facing right with the nozzle pointing right, two walking steps. The creature fills about 28 of 32 pixels wide and 26 tall, feet on the bottom row, identical design in every canvas.",
+  "template": "enemy-shooter-template.png",
+  "usage": {
+    "promptTokenCount": 1512,
+    "candidatesTokenCount": 3341,
+    "totalTokenCount": 8330,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1120
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 392
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1680
+      }
+    ],
+    "thoughtsTokenCount": 3477,
+    "serviceTier": "standard"
+  },
+  "seconds": 45.2
+}

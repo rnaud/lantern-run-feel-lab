@@ -1,0 +1,29 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is a sprite canvas of exactly 16 by 16 pixels, and EACH SINGLE CHECKER SQUARE IS EXACTLY ONE PIXEL. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at 16x16 matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.\n\nPalette (use ONLY these exact colors, nothing else): outline #142426, jacket #6f9a6a, scarf #c4602d, skin #f2d7a8, hair and boots #7a4626.\n\nCharacter: a young traveller with short messy brown hair, a rust-orange scarf, a sage-green jacket, brown boots, and a small round shield held on one arm; no sword is drawn. Canvases left to right, top to bottom: (1-2) facing the viewer, two walking steps with legs alternating; (3-5) facing the viewer, three phases of a sword swing with an empty hand: arm raised to one side, arm reaching forward, arm swept across; (6-7) facing away from the viewer (back of head, scarf ends visible), two walking steps; (8-10) facing away, three phases of the same swing; (11-12) side profile facing right, two walking steps; (13-15) facing right, three phases of the same swing with the arm reaching right; (16) facing the viewer, standing still. The character fills each canvas: about 15 pixels tall with feet on the bottom row, 12 to 14 pixels wide, identical design and proportions in every canvas.",
+  "template": "hero-template.png",
+  "usage": {
+    "promptTokenCount": 1587,
+    "candidatesTokenCount": 2779,
+    "totalTokenCount": 8976,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 467
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1120
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1680
+      }
+    ],
+    "thoughtsTokenCount": 4610,
+    "serviceTier": "standard"
+  },
+  "seconds": 42.4
+}

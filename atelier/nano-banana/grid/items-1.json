@@ -1,0 +1,29 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is one sprite canvas; each canvas is exactly 32x32 pixels and EACH CHECKER SQUARE IS EXACTLY ONE PIXEL. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at small size matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.\n\nPalette (use ONLY these exact colors, nothing else): outline #142426, steel #b9c4c0, copper #c8693a, copper shadow #8f3f22, wood #7a4626, teal #3f8a86, cream #f3e3b8, red #c43a3a, sage #6f9a6a, gold #e0a63a.\n\nInventory icons, one per canvas, left to right, top to bottom: (1) a short steel sword with a copper crossguard pointing up; (2) a round dark bomb with a short lit fuse; (3) a chunky copper bracelet with a teal stone; (4) a small round wooden buckler with a copper rim; (5) a curved wooden short bow with a cream string; (6) a copper grappling launcher with a three-pronged hook; (7) a gnarled wooden staff topped with a glowing gold stone; (8) a pair of brown leather boots; (9) a small teal clay ocarina flute shaped like a rounded egg with a short mouthpiece and three dark finger holes. Each icon fills most of its 32x32 canvas.",
+  "template": "items-1-template.png",
+  "usage": {
+    "promptTokenCount": 1562,
+    "candidatesTokenCount": 2982,
+    "totalTokenCount": 7743,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1120
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 442
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1680
+      }
+    ],
+    "thoughtsTokenCount": 3199,
+    "serviceTier": "standard"
+  },
+  "seconds": 46.0
+}

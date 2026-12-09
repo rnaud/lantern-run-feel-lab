@@ -1,0 +1,114 @@
+{
+ "down/walk-0": {
+  "pitch": 13.0,
+  "size": [
+   22,
+   32
+  ]
+ },
+ "down/walk-1": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   32
+  ]
+ },
+ "down/attack-0": {
+  "pitch": 13.0,
+  "size": [
+   25,
+   32
+  ]
+ },
+ "down/attack-1": {
+  "pitch": 13.0,
+  "size": [
+   24,
+   32
+  ]
+ },
+ "down/attack-2": {
+  "pitch": 13.0,
+  "size": [
+   23,
+   32
+  ]
+ },
+ "up/walk-0": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   32
+  ]
+ },
+ "up/walk-1": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   32
+  ]
+ },
+ "up/attack-0": {
+  "pitch": 13.0,
+  "size": [
+   25,
+   32
+  ]
+ },
+ "up/attack-1": {
+  "pitch": 13.0,
+  "size": [
+   23,
+   32
+  ]
+ },
+ "up/attack-2": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   32
+  ]
+ },
+ "right/walk-0": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   32
+  ]
+ },
+ "right/walk-1": {
+  "pitch": 13.0,
+  "size": [
+   19,
+   32
+  ]
+ },
+ "right/attack-0": {
+  "pitch": 13.0,
+  "size": [
+   24,
+   32
+  ]
+ },
+ "right/attack-1": {
+  "pitch": 13.0,
+  "size": [
+   24,
+   32
+  ]
+ },
+ "right/attack-2": {
+  "pitch": 13.0,
+  "size": [
+   21,
+   31
+  ]
+ },
+ "down/idle": {
+  "pitch": 13.0,
+  "size": [
+   22,
+   32
+  ]
+ }
+}

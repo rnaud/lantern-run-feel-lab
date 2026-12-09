@@ -1,0 +1,29 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "You are a professional Game Boy Color era pixel artist. The attached image is a template: each checkered square region is one sprite canvas; draw each sprite at 32x32 pixel resolution, where EACH CHECKER SQUARE IS A 2x2 BLOCK OF PIXELS. Paint one sprite into every checkered canvas by filling individual checker squares with a single flat color each, so the sprite is built from exactly those squares, perfectly aligned to them. Squares that are not part of the sprite stay magenta. Keep every canvas in exactly the same position and size, and keep the solid magenta gutters between canvases. No anti-aliasing, no gradients, no dithering, no partial squares, no text, no extra marks. Readability at small size matters most: bold silhouette, a continuous one-pixel dark outline around the whole sprite, big simple shapes, large head, eyes as single dark pixels.\n\nPalette (use ONLY these exact colors, nothing else): outline #142426, leaf dark #3e6b45, leaf light #7fa860, bark #7a4626, stone #8a9a96, stone light #c3cfc8, wood #b06a3a, copper #c8693a, cream #f3e3b8, teal #3f8a86.\n\nWorld props seen from a three-quarter top-down view, one per canvas, left to right, top to bottom: (1) a small round leafy shrub; (2) a grey boulder with a light highlight; (3) a round stone well with a little wooden roof; (4) a small wooden signpost with a blank board; (5) a tuft of grass with three small cream flowers; (6) a closed wooden treasure chest with copper bands; (7) the same chest with its lid open and empty; (8) a round clay urn with a teal glaze band; (9) a single small grey pebble. Each prop fills most of its canvas, standing on the bottom row.",
+  "template": "props-template.png",
+  "usage": {
+    "promptTokenCount": 1553,
+    "candidatesTokenCount": 2926,
+    "totalTokenCount": 7065,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 433
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1120
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1680
+      }
+    ],
+    "thoughtsTokenCount": 2586,
+    "serviceTier": "standard"
+  },
+  "seconds": 25.4
+}

@@ -1,0 +1,65 @@
+{
+ "bush": {
+  "pitch": 17.5,
+  "size": [
+   24,
+   23
+  ]
+ },
+ "rock": {
+  "pitch": 17.5,
+  "size": [
+   24,
+   21
+  ]
+ },
+ "well": {
+  "pitch": 17.5,
+  "size": [
+   23,
+   32
+  ]
+ },
+ "sign": {
+  "pitch": 17.5,
+  "size": [
+   16,
+   22
+  ]
+ },
+ "flowers": {
+  "pitch": 17.5,
+  "size": [
+   24,
+   22
+  ]
+ },
+ "chest-closed": {
+  "pitch": 17.5,
+  "size": [
+   24,
+   24
+  ]
+ },
+ "chest-open": {
+  "pitch": 17.5,
+  "size": [
+   27,
+   31
+  ]
+ },
+ "urn": {
+  "pitch": 17.5,
+  "size": [
+   18,
+   23
+  ]
+ },
+ "spare": {
+  "pitch": 35.0,
+  "size": [
+   6,
+   5
+  ]
+ }
+}

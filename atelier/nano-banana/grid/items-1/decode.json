@@ -1,0 +1,65 @@
+{
+ "sword": {
+  "pitch": 17.0,
+  "size": [
+   16,
+   32
+  ]
+ },
+ "bombs": {
+  "pitch": 17.0,
+  "size": [
+   29,
+   29
+  ]
+ },
+ "bracelet": {
+  "pitch": 17.0,
+  "size": [
+   28,
+   27
+  ]
+ },
+ "shield": {
+  "pitch": 17.0,
+  "size": [
+   28,
+   28
+  ]
+ },
+ "bow": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   32
+  ]
+ },
+ "hookshot": {
+  "pitch": 17.0,
+  "size": [
+   32,
+   32
+  ]
+ },
+ "rod": {
+  "pitch": 17.0,
+  "size": [
+   30,
+   31
+  ]
+ },
+ "boots": {
+  "pitch": 17.0,
+  "size": [
+   30,
+   29
+  ]
+ },
+ "ocarina": {
+  "pitch": 17.0,
+  "size": [
+   25,
+   23
+  ]
+ }
+}

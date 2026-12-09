@@ -107,6 +107,9 @@ export function paintObject(c,o,a,s,time,reduced=false){
  let type=o.type,on=false;if(type==='brazier'){type='hearth';on=o.always||s.lit.includes(o.id);}if(type==='well')type='spring';if(type==='seal'){if(s.seals.includes(o.seal))return;type='amber';}if(type==='chest')on=s.opened.includes(o.id);if(type==='bell')on=s.won;if(type==='socket')on=s.solved.includes(a.id);
  sprite(c,type,x,y-(o.type==='seal'&&!reduced?frame%2:0),{palette:p,on,frame,facing:'down'});
 }
+// High-density skins draw sprites at 2x detail into the same logical
+// 160x144 view. Gameplay coordinates stay logical; only the backing store grows.
+function density(c,d=1){const cv=c.canvas;cv.__logical??=[cv.width,cv.height];const [w,h]=cv.__logical;if(cv.width!==w*d||cv.height!==h*d){cv.width=w*d;cv.height=h*d;}c.setTransform(d,0,0,d,0,0);c.imageSmoothingEnabled=false;}
 export function createRenderer(world,skin=null){
  const drawTile=skin?.tile||paintTile,drawObject=skin?.object||paintObject,drawHero=skin?.hero||character;
  const floors=new Map();
@@ -117,7 +120,7 @@ export function createRenderer(world,skin=null){
  // Static terrain is cached; water and puzzle bridges are redrawn at runtime.
  function floor(a,s,time){const stamp=s.seals.join(',')+':'+s.cut.length+':'+(skin?.revision||0);let cached=floors.get(a.id);if(!cached||cached.stamp!==stamp){const cv=document.createElement('canvas');cv.width=a.w*16;cv.height=a.h*16;const c=cv.getContext('2d');for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)drawTile(c,a,s,world,x,y,0);if(a.id==='world')for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)shoreline(c,a,x,y);cached={stamp,cv};floors.set(a.id,cached);}return cached.cv;}
 
- function draw(c,s,time,visual,opts={}){
+ function draw(c,s,time,visual,opts={}){density(c,skin?.density||1);
   const combat=opts.combat,swing=combat?.sword;const a=world.areas[s.area],px=visual?.x??s.x,py=visual?.y??s.y;
   const camera=cameraFor(a,px,py,world.view),{width,height}=camera;
   c.imageSmoothingEnabled=false;rect(c,0,0,width,height+16,INK);c.save();c.beginPath();c.rect(0,0,width,height);c.clip();c.translate(-camera.x,-camera.y);c.drawImage(floor(a,s,time),0,0);

@@ -1,14 +1,15 @@
 import {miniPixelSkin} from './mini-pixel.mjs';
 import {drawConversation,drawVillageProp,loadResidents} from './resident-art.mjs?v=world16-1';
-import {editableSkin} from '../atelier/skin.mjs?v=pixellab-1';
+import {editableSkin} from '../atelier/skin.mjs?v=nano-banana-2';
 import {loadPixelLabSkin} from '../atelier/pixellab-skin.mjs?v=pixellab-1';
+import {loadNanoBananaSkin} from '../atelier/nano-banana-skin.mjs?v=2';
 import {loadMonsters} from './monster-art.mjs?v=world16-1';
 import {ITEMS} from './equipment.mjs?v=world16-1';
 import {transitionAlpha} from './transitions.mjs?v=world16-1';
 import {drawWeapons} from './weapon-art.mjs?v=survival-2';
 import {text} from '../dungeon/tiles.mjs';
 import {loadSkin as loadBase} from '../region/art.mjs?v=logic-3';
-import {createRenderer} from './render-core.mjs?v=survival-2';
+import {createRenderer} from './render-core.mjs?v=nano-banana-1';
 import {focus} from './model.mjs?v=world16-1';
 import {BIOMES} from './biomes.mjs?v=world16-1';
 import {grassQuarters} from '../world/terrain.mjs';
@@ -61,7 +62,7 @@ export async function loadSkin(options={}){
   if(t==='lush'){for(const part of grassQuarters(a,x,y)){c.save();c.beginPath();c.rect(xx+part.q%2*8,yy+Math.floor(part.q/2)*8,8,8);c.clip();draw(part.id);c.restore();}return;}
   if(t==='tallgrass'&&!s.cut.includes(a.id+':'+x+','+y)){draw(0x0a);return;}
   if(t==='paving'){block(c,'ow-00-a1',0x0c,xx,yy);return;}draw(t==='path'?0x0b:0x04);
- }};const pixellab=await loadPixelLabSkin(native);return editableSkin(native,{...options,pixellab,miniPixel:options.generateWorldArt?miniPixelSkin(native):null});
+ }};const pixellab=await loadPixelLabSkin(native),nanoBanana=await loadNanoBananaSkin(native).catch(e=>{console.warn(e);return null;});return editableSkin(native,{...options,pixellab,nanoBanana,miniPixel:options.generateWorldArt?miniPixelSkin(native):null});
 }
 export function renderer(w,skin){const r=createRenderer(w,skin);return {
  draw(c,s,p,combat,time,reduced=false,lens=false){const target=focus(w,s),verb=target&&({chest:s.opened.includes(target?.id)?'TAKEN':'OPEN',keeper:'TALK',npc:'TALK',sign:'READ',bed:'REST',bell:'RING',seal:'TAKE',stone:'PUSH'}[target.type]);const camera=r.draw(c,s,time,{x:s.x,y:s.y,height:p.height,moving:p.moving,gait:Math.floor(p.distance/8),distance:p.distance},{combat,reduced,lens,hudLeft:s.mode==='bestiary'?'J: SWORD':verb?'A: '+verb:s.abilities.includes('feather')?'C: JUMP':'Z: SWORD',hudRight:s.mode==='bestiary'?'I: TOOL':s.area.startsWith('vault-')?s.solved.includes('vault-complete')?'RESTORED':'TIDEGLASS':s.won?'HOME AGAIN':s.seals.length?'RELIC 1/1':'RELIC 0/1'});

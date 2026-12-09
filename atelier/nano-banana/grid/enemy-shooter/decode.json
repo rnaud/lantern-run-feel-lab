@@ -1,0 +1,44 @@
+{
+ "down/walk-0": {
+  "pitch": 17.5,
+  "size": [
+   28,
+   29
+  ]
+ },
+ "down/walk-1": {
+  "pitch": 17.5,
+  "size": [
+   28,
+   29
+  ]
+ },
+ "up/walk-0": {
+  "pitch": 17.5,
+  "size": [
+   28,
+   29
+  ]
+ },
+ "up/walk-1": {
+  "pitch": 17.5,
+  "size": [
+   28,
+   29
+  ]
+ },
+ "right/walk-0": {
+  "pitch": 17.5,
+  "size": [
+   32,
+   28
+  ]
+ },
+ "right/walk-1": {
+  "pitch": 17.5,
+  "size": [
+   32,
+   28
+  ]
+ }
+}
